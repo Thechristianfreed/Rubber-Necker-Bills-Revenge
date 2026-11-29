@@ -26,7 +26,7 @@ const PIECES: Piece[] = [
       { key: `catbath_cat${i}_${how}`, file: `cat${i}-${how}.png`, h: how === 'dry' ? 160 : 150, border: 2.2, anchor: CATS[i][how] as [number, number] })),
     { key: `catbath_cat${i}_soak`, file: `cat${i}-wet.png`, h: 150, border: 2.2, anchor: [0.5, 0.4] },
     { key: `catbath_cat${i}_line`, file: `cat${i}-wet.png`, h: 150, border: 2.2, anchor: CATS[i].line as [number, number] },
-    { key: `catbath_cat${i}_wrung`, file: `cat${i}-wrung.png`, w: 200, border: 2.2, anchor: [0.5, 0.5] },
+    { key: `catbath_cat${i}_wrung`, file: `cat${i}-wrung.png`, w: 230, border: 2.2, anchor: [0.5, 0.5] },
   ]),
   // what is at the sink
   { key: 'catbath_board', file: 'board.png', h: 176, border: 2.2, anchor: [0.5, 1] },

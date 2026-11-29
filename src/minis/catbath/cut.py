@@ -39,7 +39,7 @@ PEOPLE = {
     "CB4f-pappy-hang": ("CB4-pappy.jpg", (1120, 196, 1344, 560), "the man"),
 }
 WHOLE = ["CB3-sink.jpg", "CB5-cats.jpg", "CB6a-tabby.jpg", "CB6b-black.jpg", "CB6c-grey.jpg", "CB7-peg.jpg"]
-# (and CB8-wrung.jpg, when it comes: the three cats twisted like towels, sent whole for its background)
+# (and CB8, the three cats twisted like towels: sent whole, as a JPEG copy of CB8-wrung.webp, for its background)
 # (he is small on his sheet, a head about 40 pixels tall: three times the size)
 DOUBLED = 3
 
@@ -210,13 +210,15 @@ def cats():
 def wrung():
     """CB8, if it has come: the three cats twisted like towels, one above another (the orange tabby,
     the black, the grey), in place of the fourth of each one's five, which came lying limp on its
-    side. Its background off by Adobe like the rest, as CB8-wrung-cutout.png."""
+    side (sent in the chat, and kept as CB8-wrung.webp). Its background off by Adobe like the rest,
+    as CB8-wrung-cutout.png."""
     if not has("CB8-wrung-cutout.png"):
         return
     three = sorted(mc.pieces(mc.load("CB8-wrung-cutout.png"), 3000), key=lambda p: p[1])
     assert len(three) == 3, f"{len(three)} cats on CB8: there should be three"
     for i, (_, _, piece) in enumerate(three):
-        mc.save(f"cat{i}-wrung.png", mc.smaller(piece, 0.7))
+        # (it is drawn about 220 wide: kept at a little over twice that)
+        mc.save(f"cat{i}-wrung.png", mc.smaller(piece, min(1, 520 / piece.shape[1])))
 
 
 def peg():

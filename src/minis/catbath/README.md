@@ -117,8 +117,9 @@ page that cannot fetch its pictures plays in paper.
 | CB3 | `catbath_board`, `catbath_sprayer`, `catbath_tap`, `catbath_suds` |
 | CB4 | `catbath_pappy_stand`, `_grab`, `_choke`, `_scrub`, `_wring`, `_hang`, heads off, held by a spot under the chin; and his two fists in the four that hold a cat (`catbath_fist_choke_0` ...), cut out again to go in front of it |
 | CB5 | `catbath_cat0_sit` to `catbath_cat2_sit` |
-| CB6a, b, c | each cat's `_mad`, `_out`, `_wet` (held at the top of its head), `_soak` (the same picture, held by the middle, at the washboard), `_wrung` and `_dry` |
+| CB6a, b, c | each cat's `_mad`, `_out`, `_wet` (held by the neck), `_soak` (the same picture, held by the middle, at the washboard), `_line` (the same, pegged by the top of its head) and `_dry` |
 | CB7 | `catbath_peg` |
+| CB8 | `catbath_cat0_wrung` to `catbath_cat2_wrung`: the three of them twisted like towels |
 
 **What changes with the photos.** His hands in the scrubbing picture are at
 his belt, which is the height of the counter: so at the washboard a cat is
@@ -129,10 +130,14 @@ On the kiss he only stands up a little, or the foot of his picture (his
 thighs) would show over the counter.
 
 How they came: CB4 is six photos side by side, each with its own framing.
-The fourth of each cat's five came lying limp on its side, not twisted like
-a towel: it is held up by his two fists, and squeezed and turned over as he
-twists. CB8 (below) asks for the three of them again, twisted, and `cut.py`
-uses it in their place as soon as it is here.
+The fourth of each cat's five in CB6 came lying limp on its side, not
+twisted like a towel, so the three were asked for again: CB8 (below), which
+the owner sent in the chat on 29 November 2026. It is kept as it came (a PNG,
+kept as a lossless WebP: `CB8-wrung.webp`, the same pixels), with Adobe's
+cutout of it beside it, and `cut.py` cuts the three twisted cats from it,
+top to bottom, in place of the three lying down. Each is held through his
+two fists, along the line between them, and squeezed and turned over as he
+twists.
 
 **Where he has hold of a cat** is round its neck, just under its chin
 (`NECK` in `cut.py`, read off the pictures), with the cat drawn a little
@@ -197,8 +202,7 @@ Edit this picture. Keep all five photographs exactly as they are: the same five 
 
 **CB8. The three cats, wrung out like towels** (three on one sheet, one above another; it takes the
 place of the fourth of each cat's five in CB6, which came lying limp on its side. Asked for 28 November
-2026. When it comes it goes in `art-src/games/catbath` as `CB8-wrung.jpg`, Adobe takes its background
-off as the others', and `cut.py` uses it by itself)
+2026, and in the game from 29 November)
 
 ```text
 Three photographs, one above another with wide clear gaps between them, on one plain flat light-grey studio background, comic, like a cartoon. In each one a soaking-wet cat has been twisted up like a wet bath towel being wrung out: its body is stretched out very long and lies sideways across the picture, and it is twisted round and round along its whole length like a rope, so that its wet fur winds round it in tight spirals. Its head is at the left end, eyes squeezed shut and ears flat, and its tail hangs from the right end. Water drips from it. Nothing is holding it, and no hands are in the picture. Top: an orange tabby. Middle: a black cat. Bottom: a grey cat with a white face, white chest and white paws. The whole of each cat is in frame, all three about the same size. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.

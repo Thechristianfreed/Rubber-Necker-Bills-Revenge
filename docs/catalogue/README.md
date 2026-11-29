@@ -14,7 +14,7 @@ The size is how big the picture is drawn, in the game's own pixels (the page is 
 - [Effects](#effects) (25)
 - [Words on bursts](#words) (70)
 - [The interface](#interface) (26)
-- [The quick game "catbath"](#game-catbath) (54)
+- [The quick game "catbath"](#game-catbath) (57)
 - [The quick game "homecoming"](#game-homecoming) (32)
 - [The quick game "ride"](#game-ride) (47)
 
@@ -776,26 +776,29 @@ Made by `src/minis/catbath`, and kept in its folder.
 | `catbath_board` | 99 x 176 |  | `src/minis/catbath/assets/board.webp` |
 | `catbath_bubble` | 24 x 24 |  | paper |
 | `catbath_cat0_dry` | 75 x 160 |  | `src/minis/catbath/assets/cat0-dry.webp` |
+| `catbath_cat0_line` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
 | `catbath_cat0_mad` | 85 x 150 |  | `src/minis/catbath/assets/cat0-mad.webp` |
 | `catbath_cat0_out` | 56 x 150 |  | `src/minis/catbath/assets/cat0-out.webp` |
 | `catbath_cat0_sit` | 93 x 115 |  | `src/minis/catbath/assets/cat0-sit.webp` |
 | `catbath_cat0_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
 | `catbath_cat0_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
-| `catbath_cat0_wrung` | 200 x 63 |  | `src/minis/catbath/assets/cat0-wrung.webp` |
+| `catbath_cat0_wrung` | 230 x 58 |  | `src/minis/catbath/assets/cat0-wrung.webp` |
 | `catbath_cat1_dry` | 74 x 160 |  | `src/minis/catbath/assets/cat1-dry.webp` |
+| `catbath_cat1_line` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
 | `catbath_cat1_mad` | 85 x 150 |  | `src/minis/catbath/assets/cat1-mad.webp` |
 | `catbath_cat1_out` | 56 x 150 |  | `src/minis/catbath/assets/cat1-out.webp` |
 | `catbath_cat1_sit` | 74 x 115 |  | `src/minis/catbath/assets/cat1-sit.webp` |
 | `catbath_cat1_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
 | `catbath_cat1_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
-| `catbath_cat1_wrung` | 200 x 63 |  | `src/minis/catbath/assets/cat1-wrung.webp` |
+| `catbath_cat1_wrung` | 230 x 57 |  | `src/minis/catbath/assets/cat1-wrung.webp` |
 | `catbath_cat2_dry` | 74 x 160 |  | `src/minis/catbath/assets/cat2-dry.webp` |
+| `catbath_cat2_line` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
 | `catbath_cat2_mad` | 86 x 150 |  | `src/minis/catbath/assets/cat2-mad.webp` |
 | `catbath_cat2_out` | 56 x 150 |  | `src/minis/catbath/assets/cat2-out.webp` |
 | `catbath_cat2_sit` | 77 x 115 |  | `src/minis/catbath/assets/cat2-sit.webp` |
 | `catbath_cat2_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
 | `catbath_cat2_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
-| `catbath_cat2_wrung` | 200 x 62 |  | `src/minis/catbath/assets/cat2-wrung.webp` |
+| `catbath_cat2_wrung` | 230 x 58 |  | `src/minis/catbath/assets/cat2-wrung.webp` |
 | `catbath_counter` | 1012 x 200 | strip | `src/minis/catbath/assets/counter.jpg` |
 | `catbath_drop` | 10 x 14 |  | paper |
 | `catbath_fist_choke_0` | 17 x 17 |  | `src/minis/catbath/assets/pappy-choke-fist0.webp` |
@@ -919,7 +922,7 @@ Made by `src/minis/ride`, and kept in its folder.
 | `ride_roger_head` | 73 x 78 |  | `src/minis/ride/assets/roger-head.webp` |
 | `ride_sign` | 133 x 190 |  | `src/minis/ride/assets/sign.webp` |
 | `ride_sill` | 96 x 12 |  | paper |
-| `ride_slider` | 368 x 368 |  | paper |
+| `ride_slider` | 397 x 570 |  | `src/minis/ride/assets/slider.jpg` |
 | `ride_steph_hold` | 59 x 141 |  | `src/minis/ride/assets/steph-hold.webp` |
 | `ride_steph_stand` | 49 x 137 |  | `src/minis/ride/assets/steph-stand.webp` |
 | `ride_trash0` | 26 x 18 |  | paper |
