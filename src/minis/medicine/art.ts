@@ -8,8 +8,9 @@ import { Ctx, circle, ellipse, makeArt, poly, rr, star } from '../../art/sticker
  *
  *  Where the game needs to know where something is in a picture (the mouth of the bowl,
  *  the window in the oven, where each leaf grows), it is written down here, measured from
- *  the spot the picture is pinned at. A photo that takes a stand-in's place will need its
- *  own measurements, from its cut.py. */
+ *  the spot the picture is pinned at. These are the paper's: where a photo has taken a
+ *  stand-in's place, index.ts puts the photo's own in their place (cut.py measures them, into
+ *  cut.ts), so the game asks the same question either way. */
 
 type V = [number, number];
 
@@ -26,10 +27,15 @@ export const LEAF = { w: 70, h: 68 };
 export const PAN = { w: 206, h: 92, ax: 80, butter: { x: 0, y: -66, rx: 63, ry: 15 } };
 /** The mixing bowl: pinned at the middle of its foot; its mouth, and the batter in it. */
 export const BOWL = { w: 290, h: 170, mouth: { x: 0, y: -120, rx: 136, ry: 46 }, batter: { x: 0, y: -116, rx: 120, ry: 37 } };
-/** The glass baking dish from the side: pinned at the middle of its bottom; the inside, and the line to fill it to. */
-export const DISH = { w: 270, h: 92, inside: { x: -117, y: -84, w: 234, h: 74 }, line: 0.7 };
-/** The oven: pinned at the middle of its foot; the window in its door, and the timer dial. */
-export const OVEN = { w: 310, h: 280, window: { x: -104, y: -182, w: 208, h: 108 }, timer: { x: 96, y: -250, r: 19 } };
+/** The glass baking dish from the side: pinned at the middle of its bottom; the inside (from the top
+ *  of its bottom to the top of its walls, and how far across it is at each: a photo's walls slope),
+ *  the line to fill it to, and whether that line has to be drawn on (the paper has it already). */
+export const DISH = { w: 270, h: 92, inside: { bottom: -10, top: -84, bottomX: [-117, 117], topX: [-117, 117] }, line: 0.7, drawLine: false };
+/** The oven: pinned at the middle of its foot; the window in its door, and the timer dial (and whether
+ *  it has a face of its own, as the photo's does, or is only a hole for the game to draw one in). */
+export const OVEN = { w: 310, h: 280, window: { x: -104, y: -182, w: 208, h: 108 }, timer: { x: 96, y: -250, r: 19 }, face: false };
+/** The hot plate the saucepan sits on: pinned at the middle of its base; the middle of its coil. */
+export const BURNER = { w: 170, h: 34, coil: { x: 0, y: -17 } };
 /** The dish of brownies from above: pinned at its middle; the brownies in it. */
 export const TRAY = { w: 304, h: 198, inside: { x: -134, y: -84, w: 268, h: 168 } };
 /** How deep the top of the counter is, from its back edge to its front, on the page. */
@@ -287,13 +293,13 @@ export function buildArt(scene: Phaser.Scene): void {
     c.stroke();
   }, { border: 2.2, ax: PAN.ax, ay: PAN.h });
 
-  makePaperArt(scene, 'medicine_burner', 170, 34, (c) => {
+  makePaperArt(scene, 'medicine_burner', BURNER.w, BURNER.h, (c) => {
     ellipse(c, 85, 17, 82, 15);
     fill(c, 'black');
     c.strokeStyle = 'rgba(160, 160, 160, 0.6)';
     c.lineWidth = 2;
     for (const k of [0.3, 0.55, 0.8]) { ellipse(c, 85, 17, 80 * k, 14 * k); c.stroke(); }
-  }, { border: 1.6 });
+  }, { border: 1.6, ax: BURNER.w / 2, ay: BURNER.h });
 
   // ---- the bowl, the spoon, and what goes in ----------------------------------------------
   makePaperArt(scene, 'medicine_bowl', BOWL.w, BOWL.h, (c) => {

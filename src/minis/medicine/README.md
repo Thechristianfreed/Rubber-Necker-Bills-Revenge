@@ -153,78 +153,50 @@ of the song (`song.ts`).
 
 ## Pictures
 
-Everything of its own is cut paper for now (`art.ts`). The prompts below
-are for the owner to make; each picture comes back to `art-src/games/medicine`
-and is cut by `cut.py`, and then registered in `PIECES` in `index.ts` under
-the same name as its stand-in. Where the game needs to know where something
-is in a picture (the mouth of the bowl, the window in the oven, where each
-leaf is on the plant), the stand-in's numbers are at the top of `art.ts`, and
-a photo's will be written by `cut.py`.
+**Every picture is a photo now** (29 November 2026), but the few meant to
+stay cut paper: Mammy's storm cloud, the smell drifting across to her, the
+marks for each step, and the words on bursts. The paper stand-ins are all
+still in `art.ts`, and a page that cannot fetch its pictures plays in paper.
 
-Bill's body and Mammy's are cut with their heads off; their own faces go on
-at the chin. The counter hides everything from the waist down.
+The owner made MM1 to MM8 from the prompts below, in two batches (MM1 to MM6,
+then MM4b, MM7 and MM8), and put them in his Drive ("Mammy Medicine assets").
+They are kept as they came in `art-src/games/medicine` (`MM1-bill.jpg` ...),
+with Adobe's answers beside them. `cut.py` cuts them all, and writes
+`cut.ts`: how big each piece is drawn, where it is held, and where things are
+inside it (the butter in the saucepan, the mouth of the bowl and the batter
+in it, the inside of the glass dish, the window and the timer in the oven,
+the brownies in the dish from above, the coil of the hot plate), read off
+with a ruled grid (`tools/test/grid.py`) and written as fractions at the top
+of each part of `cut.py`. `index.ts` registers the photos and, for each that
+has come, puts its numbers in place of the paper's, so the game asks the
+same question either way.
 
-| Prompt | What it is in the game |
-| --- | --- |
-| MM1 | `medicine_bill_stand`, `_cheer`, `_serve` |
-| MM2 | `medicine_mammy_sit`, `_eat`, `_relax` |
-| MM3 | `medicine_plant`, `medicine_leaf`, `medicine_pan`, `medicine_bowl`, `medicine_spoon` |
-| MM4 | `medicine_choc`, `medicine_cocoa`, `medicine_dish`, `medicine_knife`, `medicine_plate`, `medicine_square` |
-| MM5 | `medicine_tray_raw`, `medicine_tray`, `medicine_tray_burnt` |
-| MM6 | `medicine_oven` (its window cut out, so the dish shows through it) |
-| MM4b | `medicine_dish`, again: from the side this time |
-| MM7 | `medicine_counter`: the top of the counter, a strip |
-| MM8 | `medicine_burner`: the hot plate |
-
-The leaves on the plant are one leaf (MM3), put on the plant seven times, so
-that each can be picked; the plant itself is wanted with only a few leaves
-of its own. If a generator will not make a cannabis plant, "a leafy green
-herb plant with serrated seven-fingered leaves" gets the same shape.
-
-### What came back, and what is still to make
-
-MM1 to MM6 came back on 29 November 2026 (the owner's Drive, "Mammy
-Medicine assets"), and are kept as they came in `art-src/games/medicine`
-(`MM1-bill.jpg` ... `MM6-oven.jpg`). All but one thing in them is right:
-
-- **MM1, MM2:** the three poses each, as asked. The hands on the counter
-  are lower than the paper ones, and go behind the counter's front.
-- **MM3:** all five. The plant has more leaves of its own than was asked,
-  which is fine: the seven to pick go on over it.
-- **MM4:** all but the dish. The chocolate, the tin (with a blank label),
-  the knife, the plate and the brownie are right; **the glass dish came
-  from above**, not from the side, and small, so the batter could not be
-  seen to rise in it to a line. It is asked for again (MM4b).
-- **MM5:** all three, but standing up the picture (tall, not wide): they
-  are turned on their side when they are cut, to lie the way the cutting
-  lines go.
-- **MM6:** a range, with two hot plates on top, the knobs, a clock dial for
-  the timer on the right, and the window. Its window is cut out, for the
-  dish behind it to show through.
-
-Still to make, all three standing by themselves, so one batch:
-
-| Prompt | What it is in the game |
-| --- | --- |
-| MM4b | `medicine_dish`: the glass dish from the side, which the batter is poured into |
-| MM7 | `medicine_counter`: the top of the counter, a strip, so that the last of the kitchen is a photo too (it goes over Bath time's cupboards) |
-| MM8 | `medicine_burner`: the hot plate the butter melts on |
-
-The glass is see-through: `cut.py` keeps its edges and lets the rest of it
-show what is behind, by how far each pixel is from the grey of the
-background.
-
-```text
-Make each of the three pictures below as its own separate image: three images, one for each, in the order given. Do not put them together in one image, and do not write the numbers on them. Each is a clean photograph on a plain flat light-grey background, with no border, no frame and no text.
-
-MM4b. A photograph of an empty clear glass rectangular baking dish with a handle moulded into each end, seen exactly from the side at the height of its rim, so that only its long front wall shows and none of the inside of it: a long, low, see-through rectangle with slightly rounded bottom corners, the two handles sticking out at the left and right ends. It fills most of the width of the picture. On a plain flat light-grey studio background. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-
-MM7. A photograph of a long strip of 1970s kitchen countertop seen from the front and a little from above, filling the picture from edge to edge: the top is beige laminate with a fine speckle of grey and brown, shown as a wide band across the picture, and along its near edge a narrow rounded strip of brushed steel trim. Nothing on the counter, and nothing below the steel edge but the plain flat light-grey studio background. Soft even light. No text, no borders. Very wide 21:9 image.
-
-MM8. A photograph of a small portable electric hot plate with one black coiled burner on top and a cream-coloured enamel body with one white knob on its front, seen from the front and a little from above, on a plain flat light-grey studio background. The whole hot plate is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+```bash
+.venv/bin/python src/minis/medicine/cut.py
 ```
 
-### How to send them
+What went to Adobe (`cut.py send <folder>` writes it): each of the six
+people by itself, cut off its sheet (each sheet is three tiles) and made
+twice the size, for its background and its head (Hair, Face, both ears, and
+Beard for Bill); the four sheets of things and the oven whole, for their
+backgrounds. Nothing had to be sent twice.
+
+| Prompt | What it is in the game | How it was cut |
+| --- | --- | --- |
+| MM1 | `medicine_bill_stand`, `_cheer`, `_serve` | Background off; his head off; held by the chin. His generated head is drawn 80 tall (his photo head is 118, so it is bigger: a scrapbook), which puts his hands on the back edge of the counter. |
+| MM2 | `medicine_mammy_sit`, `_eat`, `_relax` | The same, her generated head 80 tall: her folded arms are just above the counter. Eating, the bite itself is put at her mouth in front of her face (`medicine_square`, small). |
+| MM3 | `medicine_plant`, `medicine_leaf`, `medicine_pan`, `medicine_bowl`, `medicine_spoon` | Background off, split left to right. The plant has more leaves of its own than was asked: the seven to pick go on over it (`PHOTO_LEAVES` in `index.ts`). The spoon is kept from the top down to where the bowl of it would be in the batter. |
+| MM4 | `medicine_choc`, `medicine_cocoa`, `medicine_knife`, `medicine_plate`, `medicine_square` | Background off, split left to right. The knife lay at a slant: it is turned level. Its dish came from above, and is not used. |
+| MM4b | `medicine_dish` | Not to Adobe: glass. Its outline was drawn round it by hand (`GLASS`), the grey behind it fitted from round about, and how far each pixel inside is from that grey is how solid the glass is there, so the batter shows through it. It is put in with no paper edge (which would have turned it white), and drawn 320 across, bigger than the paper one, so that the line can be seen. The red line to fill to is drawn on it by the game. |
+| MM5 | `medicine_tray_raw`, `medicine_tray`, `medicine_tray_burnt` | Background off, split; they came standing up, and are turned on their sides. |
+| MM6 | `medicine_oven` | Background off; its window cut out, for the glow and the dish behind it to show through. It is a range, with hot plates on top and a clock dial: the game draws the timer's hand on that dial. |
+| MM7 | `medicine_counter` | Not to Adobe: a strip cut straight out of it, from the back edge of the top to the foot of its steel edge, and the picture and the picture turned round side by side, so that it repeats with no seam. Drawn 46 deep. |
+| MM8 | `medicine_burner` | Background off. Held under the middle of its base; the saucepan stands on its coil. |
+
+### The prompts
+
+As they were sent. The first batch was MM1, MM2, MM4, MM5 and MM6 in one
+message, and MM3 by itself; the second, MM4b, MM7 and MM8 in one message.
 
 All six stand by themselves (nothing is attached, and none waits on
 another's result). Five go to Gemini as one batch, in one message, below;
@@ -253,6 +225,18 @@ By itself (MM3, the one below; or, if that is refused, this):
 
 ```text
 Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background. First: a small leafy green herb plant with serrated seven-fingered leaves, in a terracotta clay pot, seen from the front, with a few leaves, and its stalks bare where leaves have been picked. Second: a single one of its leaves by itself, seven serrated fingers spread like a hand, its stalk at the bottom. Third: a steel saucepan with a black handle pointing to the right, seen from the front and a little from above, empty. Fourth: a big cream-coloured ceramic mixing bowl with two blue stripes round the outside, seen from the front and a little from above so that the inside shows, empty. Fifth: a long wooden spoon, standing upright, the bowl of the spoon at the bottom. Each whole thing is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+```
+
+The second batch (MM4b, MM7, MM8):
+
+```text
+Make each of the three pictures below as its own separate image: three images, one for each, in the order given. Do not put them together in one image, and do not write the numbers on them. Each is a clean photograph on a plain flat light-grey background, with no border, no frame and no text.
+
+MM4b. A photograph of an empty clear glass rectangular baking dish with a handle moulded into each end, seen exactly from the side at the height of its rim, so that only its long front wall shows and none of the inside of it: a long, low, see-through rectangle with slightly rounded bottom corners, the two handles sticking out at the left and right ends. It fills most of the width of the picture. On a plain flat light-grey studio background. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM7. A photograph of a long strip of 1970s kitchen countertop seen from the front and a little from above, filling the picture from edge to edge: the top is beige laminate with a fine speckle of grey and brown, shown as a wide band across the picture, and along its near edge a narrow rounded strip of brushed steel trim. Nothing on the counter, and nothing below the steel edge but the plain flat light-grey studio background. Soft even light. No text, no borders. Very wide 21:9 image.
+
+MM8. A photograph of a small portable electric hot plate with one black coiled burner on top and a cream-coloured enamel body with one white knob on its front, seen from the front and a little from above, on a plain flat light-grey studio background. The whole hot plate is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 ### MM1. Bill, behind the counter

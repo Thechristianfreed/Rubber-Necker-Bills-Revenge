@@ -7,7 +7,7 @@ import { bubble } from '../../ui/bubble';
 import { written } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { head, setLook } from '../shared/people';
-import { BOWL, COUNTER_TOP, DISH, LEAF, OVEN, PAN, PLANT, TRAY } from './art';
+import { BOWL, BURNER, COUNTER_TOP, DISH, LEAF, OVEN, PAN, PLANT, TRAY } from './art';
 import { SONG } from './song';
 
 type Image = Phaser.GameObjects.Image;
@@ -215,7 +215,8 @@ export class MedicineMini extends Mini {
     } else {
       s.add.tileSprite(-BLEED, -BLEED, (MAX_W + BLEED * 2) * TEX, (H + BLEED * 2) * TEX, 'medicine_wall').setOrigin(0, 0).setScale(1 / TEX).setDepth(0);
     }
-    const cupboards = ART.catbath_counter, cd = cupboards?.tex ?? TEX, under = COUNTER + COUNTER_TOP - 2;
+    const top = ART.medicine_counter, deep = top?.h ?? COUNTER_TOP, td = top?.tex ?? TEX;
+    const cupboards = ART.catbath_counter, cd = cupboards?.tex ?? TEX, under = COUNTER + deep - 2;
     if (cupboards) {
       s.add.tileSprite(-BLEED, under, (MAX_W + BLEED * 2) * cd, (H - under + BLEED) * cd, 'catbath_counter').setOrigin(0, 0).setScale(1 / cd).setDepth(8);
     } else {
@@ -223,7 +224,7 @@ export class MedicineMini extends Mini {
       g.fillStyle(0x6b4423, 1);
       g.fillRect(-BLEED, under, MAX_W + BLEED * 2, H - under + BLEED);
     }
-    s.add.tileSprite(-BLEED, COUNTER, (MAX_W + BLEED * 2) * TEX, COUNTER_TOP * TEX, 'medicine_counter').setOrigin(0, 0).setScale(1 / TEX).setDepth(8.5);
+    s.add.tileSprite(-BLEED, COUNTER, (MAX_W + BLEED * 2) * td, deep * td, 'medicine_counter').setOrigin(0, 0).setScale(1 / td).setDepth(8.5);
 
     // Mammy, sat at the end of the counter, with a cloud over her
     this.mammyBody = img(s, 0, 0, 'medicine_mammy_sit');
@@ -375,8 +376,8 @@ export class MedicineMini extends Mini {
     this.mammyFace('worried');
     const px = this.wx - 104, bx = this.wx + 92;
     const plant = this.keep(img(s, px, ON, 'medicine_plant').setDepth(12));
-    this.keep(img(s, bx, ON + 2, 'medicine_burner').setDepth(11));
-    this.panAt = { x: bx - 4, y: ON - 4 };
+    this.keep(img(s, bx, ON + 8, 'medicine_burner').setDepth(11));
+    this.panAt = { x: bx + BURNER.coil.x, y: ON + 8 + BURNER.coil.y + 4 };
     this.keep(img(s, this.panAt.x, this.panAt.y, 'medicine_pan').setDepth(13));
     this.butter = this.keep(s.add.graphics().setDepth(14));
     this.leaves = PLANT.leaves.map(([x, y, rot]) => {
@@ -631,7 +632,7 @@ export class MedicineMini extends Mini {
     const g = this.stream!;
     g.clear();
     if (flowing) {
-      const a = this.lip, top = this.dish!.y + DISH.inside.y + DISH.inside.h * (1 - this.fill) + 4;
+      const i = DISH.inside, a = this.lip, top = this.dish!.y + i.bottom + (i.top - i.bottom) * this.fill + 3;
       g.fillStyle(this.batterColor, 1);
       g.beginPath();
       g.moveTo(a.x - 6, a.y);
@@ -650,15 +651,32 @@ export class MedicineMini extends Mini {
     const g = this.inDish;
     if (!g) return;
     const i = DISH.inside, rise = this.baking || this.outAt ? Math.min(this.done, 1) * 0.14 : 0;
-    const h = i.h * Math.min(1, this.fill * (1 + rise));
+    const full = Math.min(1, this.fill * (1 + rise));
+    // how far across the inside is at a height (0 the bottom, 1 the top of the walls)
+    const across = (k: number): [number, number] => [i.bottomX[0] + (i.topX[0] - i.bottomX[0]) * k, i.bottomX[1] + (i.topX[1] - i.bottomX[1]) * k];
+    const yAt = (k: number) => i.bottom + (i.top - i.bottom) * k;
     g.clear();
-    if (h < 1) return;
-    let color = this.batterColor;
-    if (this.done > 0) color = this.done <= 1 ? mix(color, BAKED, this.done) : mix(BAKED, BURNT_C, (this.done - 1) / (BURNT - 1));
-    g.fillStyle(color, 1);
-    g.fillRoundedRect(i.x + 2, i.y + i.h - h, i.w - 4, h, { tl: 0, tr: 0, bl: 8, br: 8 });
-    g.fillStyle(0xffffff, this.done > 0.6 ? 0.08 : 0.25);
-    g.fillRect(i.x + 4, i.y + i.h - h, i.w - 8, 3);
+    if (full > 0.01) {
+      let color = this.batterColor;
+      if (this.done > 0) color = this.done <= 1 ? mix(color, BAKED, this.done) : mix(BAKED, BURNT_C, (this.done - 1) / (BURNT - 1));
+      const [b0, b1] = across(0), [t0, t1] = across(full), y = yAt(full);
+      g.fillStyle(color, 1);
+      g.beginPath();
+      g.moveTo(b0 + 2, i.bottom);
+      g.lineTo(b1 - 2, i.bottom);
+      g.lineTo(t1 - 2, y);
+      g.lineTo(t0 + 2, y);
+      g.closePath();
+      g.fillPath();
+      g.fillStyle(0xffffff, this.done > 0.6 ? 0.08 : 0.25);
+      g.fillRect(t0 + 4, y, t1 - t0 - 8, 2.5);
+    }
+    // the line to fill it to, in marker on the glass (the paper dish has its own)
+    if (DISH.drawLine && !this.baking && !this.outAt) {
+      const [l0, l1] = across(DISH.line), y = yAt(DISH.line);
+      g.lineStyle(2.5, 0xcc2a1e, 0.95);
+      for (let x = l0 + 6; x < l1 - 6; x += 15) g.lineBetween(x, y, Math.min(x + 8, l1 - 6), y);
+    }
   }
 
   private pourEnd(): void {
@@ -730,8 +748,10 @@ export class MedicineMini extends Mini {
     f.lineStyle(4, 0xffffff, 0.35);
     f.lineBetween(x + 14, y + w.h - 12, x + 44, y + 10);
     const t = OVEN.timer, tx = this.ovenAt.x + t.x, ty = this.ovenAt.y + t.y;
-    f.fillStyle(0xf7f1e0, 1);
-    f.fillCircle(tx, ty, t.r);
+    if (!OVEN.face) {
+      f.fillStyle(0xf7f1e0, 1);
+      f.fillCircle(tx, ty, t.r);
+    }
     f.fillStyle(0xcc302a, 1);
     f.fillTriangle(tx - 5, ty - t.r - 1, tx + 5, ty - t.r - 1, tx, ty - t.r + 7);
     const a = -Math.PI / 2 + Math.min(this.done, 1.5) * Math.PI * 2;
