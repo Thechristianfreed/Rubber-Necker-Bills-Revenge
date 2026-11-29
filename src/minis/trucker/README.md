@@ -130,9 +130,10 @@ TK11. **Not made yet: TK5 and TK6**, the trucker's other five poses (roaring,
 cracking his knuckles, arms folded, offering his hand, lunging) and his
 portrait. Until they come, each of those poses borrows one of his four
 (`STAND_INS` in `cut.py`: roaring is the raised fist, the knuckles and the arms
-folded are the thumb at his chest, the handshake is pointing, the lunge is
-storming in), so at the handshake he is pointing at Bill, and his face on the VS
-screen is cut from the pointing photo and is a little soft. When TK5 and TK6
+folded are the thumb at his chest, the handshake and the lunge are storming in,
+which at least has his fist out in front of him where Bill's hand is), so there
+is no real handshake yet, and his face on the VS screen is cut from the pointing
+photo and is a little soft. When TK5 and TK6
 come: their poses go in `MAN_SHEETS`, out of `STAND_INS`, and the portrait
 becomes `man-mug.png`.
 
@@ -146,6 +147,10 @@ screen out of mirror images of their own edges. It writes all of that into
 `bodies.ts`. The game uses a photo's numbers only for a picture that really is
 the photo: if the pictures cannot be fetched, the paper is drawn by its own.
 Bill is drawn a little bigger than the trucker (`BILL_CHIN`, `MAN_TALL`). His
+bodies have their heads turned a little to the right, so his own face (square to
+the camera) is hung over the middle of the jaw that came off, not the point of
+its chin, which is in front of his neck. Adobe's selection of the trucker's head
+leaves out his open mouth: for the VS screen it is closed up first. His
 photo has him on a handheld radio on his belt, with its own curly cord, so the
 paper cord to the desk is not drawn then.
 

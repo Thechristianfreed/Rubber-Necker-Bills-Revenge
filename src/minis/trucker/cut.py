@@ -42,13 +42,14 @@ BILL_SHEETS = [("TK1-bill-sheet1", ["mic", "point", "yell", "stance"]),
                ("TK3-bill-sheet3", ["shock", "cover", "sorry", "shake"])]
 MAN_SHEETS = [("TK4-trucker-sheet1", ["storm", "point", "fist", "thumb"])]
 # The trucker's poses that have no photo yet, and the photo each borrows meanwhile.
-STAND_INS = {"yell": "fist", "knuckles": "thumb", "folded": "thumb", "shake": "point", "lunge": "storm"}
+# (For the handshake, storming in: his fist is out in front of him at the height Bill's hand is.)
+STAND_INS = {"yell": "fist", "knuckles": "thumb", "folded": "thumb", "shake": "storm", "lunge": "storm"}
 # How big they are drawn: Bill's chin this high above the floor when he stands on the radio,
 # and the trucker this tall, cap to boots, pointing (a head shorter than Bill, as the story has it).
 BILL_CHIN = 252
 MAN_TALL = 272
 # Where the working hand is: the end of the arm, this way.
-HANDS = {("bill", "shake"): "right", ("man", "point"): "left"}
+HANDS = {("bill", "shake"): "right", ("man", "point"): "left", ("man", "storm"): "left"}
 
 # The backdrops: how big each is drawn (game pixels to one of the photo's), and the rows and
 # columns in the photo that the game puts things by.
@@ -115,6 +116,15 @@ def people(pieces, bodies):
             found = figures(body, len(poses))
             for pose, head, ((x0, y0, x1, y1), piece) in zip(poses, heads, found):
                 (cx, cy), tall = mc.chin_of(head)
+                tilt = tilt_of(head, (cx, cy))
+                if who == "bill":
+                    # His bodies have their heads turned a little to the right, so the point of the chin
+                    # that came off is in front of the neck. His own face is square to the camera, and is
+                    # hung over the middle of the jaw instead (the lower part of what came off), and a
+                    # little lower, so that no gap shows under it.
+                    ys, xs = np.where(head > 0.5)
+                    cx = float(xs[ys > ys.min() + (ys.max() - ys.min()) * 0.6].mean())
+                    cy += 3
                 spot = spot_of(piece)
                 at = (spot[0] + x0, spot[1] + y0)
                 if who == "bill" and pose == "mic":
@@ -124,16 +134,22 @@ def people(pieces, bodies):
                     scale["man"] = MAN_TALL / (at[1] - ys.min())
                 mc.save(f"{who}-{pose}.png", piece)
                 entry = dict(file=f"{who}-{pose}.png", at=(spot[0] / piece.shape[1], spot[1] / piece.shape[0]),
-                             chin=(cx - at[0], cy - at[1]), tilt=tilt_of(head, (cx, cy)), tall=tall)
+                             chin=(cx - at[0], cy - at[1]), tilt=tilt, tall=tall)
                 if (who, pose) in HANDS:
                     hx, hy = hand_of(piece, HANDS[(who, pose)])
                     entry["hand"] = (hx - spot[0], hy - spot[1])
                 bodies[(who, pose)] = entry
                 if who == "man" and pose == "point":
                     # his face, big, for the VS screen
+                    # (Adobe's selection leaves out his open mouth and the front of his face: it is
+                    # closed up, and then only what the cutout has of him inside it is kept)
                     ys, xs = np.where(head > 0.5)
-                    mug = mc.head_only(cut, f"{sheet}-headmask.png")
-                    mug[..., 3] *= cv2.dilate(head, np.ones((7, 7), np.uint8))
+                    whole = cv2.morphologyEx((head > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+                    outline, _ = cv2.findContours(whole, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                    whole = np.zeros_like(whole)
+                    cv2.drawContours(whole, outline, -1, 1, thickness=cv2.FILLED)
+                    mug = cut.copy()
+                    mug[..., 3] = np.minimum(mug[..., 3], cv2.GaussianBlur(whole.astype(np.float32), (0, 0), 0.8))
                     mc.save("man-mug.png", mug[ys.min() - 3:ys.max() + 4, xs.min() - 3:xs.max() + 4])
     # Bill's heads are turned a little towards the right in every photo, which leans what is
     # measured: his own face is square to the camera, so it takes only how far each one tips
