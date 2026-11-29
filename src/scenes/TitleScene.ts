@@ -76,7 +76,7 @@ export class TitleScene extends Phaser.Scene {
     // (the number is the whole game's, and goes up when the whole game is published; a page that
     // shows one quick game says which, and when it was built)
     const one = ONLY_MINI ? `  ·  only "${ONLY_MINI}"${BUILT ? `, built ${BUILT}` : ''}` : '';
-    written(this, W - 12, H - 14, 'prototype 0.31' + one, 13, '#fbf6ea').setOrigin(1, 0.5).setAlpha(0.8);
+    written(this, W - 12, H - 14, 'prototype 0.32' + one, 13, '#fbf6ea').setOrigin(1, 0.5).setAlpha(0.8);
     written(this, W - 12, H - 32, 'Music: Kevin MacLeod (incompetech.com), CC BY 4.0  ·  Sounds: BigSoundBank.com', 12, '#fbf6ea').setOrigin(1, 0.5).setAlpha(0.8);
 
     const start = () => {
