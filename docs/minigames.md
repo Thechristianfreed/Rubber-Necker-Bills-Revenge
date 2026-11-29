@@ -20,6 +20,9 @@ and a cross for a miss. Then the tape ends, and says how many were cleared.
 | Bath time (`catbath`) | The front room full of stinking cats: "Someone needs to bathe these damn cats." The kitchen sink, heaped with suds, a washboard in it and the sprayer beside it. One cat at a time: tap fast to choke it out while it claws him, drag up and down to scrub it on the washboard, go round and round to wring it out like a towel, then tap to hang it on the line, and he kisses it. When all three are up they dry all at once, twice the size and glaring: ALL CLEAN. A story with no clock. | Always, in the end: "YOU DID IT!" |
 | FORE! (`golf`) | Two days. On the first, Bill takes Chad, who is five, to play golf, and the player is Chad on the first tee, with everything a golf video game gives: a driver or a 7 iron, a wind dial, a mark to put on the ball, and a swing meter (hold to fill it, let go in the green, as with the breathing on the workout tape, but with a green half the size that is never in the same place twice). None of it matters: it says "NICE SHOT!" or "SHANKED", and the ball goes through the window of a house beside the course (the back of the house from the brothers' back yard) either way. The next day ("Leave It To Chad") Shane, who is the responsible one, has the two of them selling bottled water at the entrance to the Iron Horse Trail in Danville: tap the thirsty ones as they walk and run past. No clock at the tee; the trail has its own. | $10 in the jar (ten bottles) in 22 seconds, which buys a new window at Windows R Us |
 | Stephanie's only basket (`ownbasket`) | Basketball, one against one, in the school gym, seen from the side. Stephanie goes right; her own basket is behind her. Arrows to go back and forward; one button, which is SHOOT when she has the ball (hold to fill the meter from the workout tape, let go in the green) and STEAL when she has not. It starts with a rebound, as the story does. Whatever she does with a shot, it goes in her own basket: let go in the green, straight backwards over her head and in; let go early, off the other basket's rim (or, earlier still, off the floor) and the length of the court into her own; held too long, off the scoreboard and in. Every point on the board is the visitors'. The clock is the one on the scoreboard (30 seconds). Its folder has the rest: `src/minis/ownbasket/README.md`. | She scores at all: one basket, in her own net. (Lost only by never shooting.) |
+| Dinner at Le Papillon (`papillon`) | A fancy restaurant: Bill, Stephanie and Christian at a table, and a waiter. A story in three courses, with no clock. For each, a thought pops up over Stephanie's head with what she wants most (a "1") and what she wants after that (a "2"), and goes again; she orders the first; "AND FOR YOU, SIR?", and four cards off the menu to pick Bill's from. What she wanted second is the right answer: "WHAT A CRAZY COINCIDENCE!" What she is having herself ("THAT'S WHAT I'M HAVING."), or anything else ("...REALLY, BILL?"), ends the dinner. The main course is three dishes deep, and over dessert she changes her mind. After the first course the waiter brings something under a silver dome: "AMUSE-BOUCHE. COMPLIMENTS OF THE CHEF.", and Christian, smug, says what he really said: "TELL THE CHEF TO CONSIDER MY BOUCHE AMUSED!" (The family's own wording: leave it be.) | All three courses ordered right |
+| Eat your vegetables (`veggies`) | The same restaurant. Branson, who would only ever eat buttered noodles, between his mother and father. Each vegetable is two things to do. His mouth is shut tight; his mother pinches his nose, he goes redder, and when he cannot hold his breath any longer it drops open, with a "!": tap then, and his father jams the vegetable in (too soon and it bounces off his teeth; too late and it shuts again). Then mash, to cram it down: every tap is a shove, and if the taps stop he works it back out. GULP, and it goes down his neck. A carrot, an ear of corn, and a head of broccoli as big as his own: his head is his own face cut along the mouth, and opens as wide as it has to. Out of time, and it comes back out at his father (PTOOEY), and the waiter brings what he always gets: "BUTTERED NOODLES. AGAIN." | 3 vegetables down before the waiter gets there (18 seconds) |
+| The favorite (`favorite`) | The same restaurant, the long table: Bill and Stephanie's anniversary dinner, all four boys, and a bottle of Williams Selyem Pinot Noir. Spinning plates. Each boy has a heart over his head that runs down, and his face goes with it. Tap a boy and Bill leans over and tells him, in the three things he really said that night: "YOU KNOW... YOU'RE MY FAVORITE!", then "YOU'RE MY FAVORITE!", and, to a different boy straight after another, a finger to his lips: "SHHHH, DON'T TELL ANYONE... REALLY YOU ARE MY FAVORITE!" (The family's own wording: leave it be.) That boy's heart fills; the other three can hear perfectly well, and each loses a little. The bottle is the clock: as it empties he stops for a drink (and a hiccup), the hearts run down faster, the room sways, and he starts seeing two of each boy. A heart that runs out ends it: "I KNEW IT!" | The bottle is finished (20 seconds) with no heart empty: "HAPPY ANNIVERSARY!" |
 | After school (`fight`) | Stephanie is called out, and the other girl starts it: a shove, before anybody has said "fight", that takes a piece off Stephanie's health bar. Stephanie stands her ground. Three buttons: Spirit Fingers, High Kick, Pom-Pom Flurry. For a few seconds her hits land. Then the other girl powers up, at length; the hits stop counting, the buttons turn into "Apologize", "Compliment her jacket" and "Beg for mercy"; Stephanie is picked up by one ankle, the screen stops for the words SUPER MOVE, and she is brought down on the floor, one side and then the other, seven times, before being thrown into the bake sale. An arcade announcer has the last word: "Flawless victory. Fatality." | Never. It cannot be won, and it is left out of the score: its mark on the tape is a star, and the end page says "lost, as always". |
 
 Letting go of the breath too early is a "pfff"; holding on half a second
@@ -44,7 +47,11 @@ A game that is a story, and waits for the player to choose, says so with
 in another does the same, and keeps a clock of its own for that part, drawn
 where the scene's would be: `drawBar()` in `src/minis/golf/GolfMini.ts`.) The two set in the brothers' back yard (the bat and
 the sandbox) share the yard, the house, their mother and the boys
-themselves: `src/minis/shared/yard.ts`.
+themselves: `src/minis/shared/yard.ts`. The three set at Le Papillon (the
+ordering, the vegetables, the anniversary) share the restaurant, its table,
+its waiter and everybody's seat: `src/minis/shared/papillon.ts`. Those
+pictures are the ordering game's (`papillon_...`), so the other two cannot
+be on the tape without it.
 
 A game that cannot be won says so with `readonly scored = false`: it is
 played like any other, but it is not counted in "games cleared".
@@ -99,6 +106,9 @@ Where the previews are (add a game's here when it gets one):
 | Bath time by itself | https://claude.ai/artifact/JHncMNQPcW4cKtwDDkNwFx |
 | FORE! by itself | https://claude.ai/artifact/XfLc785r7FpbcAUwfptoq4 |
 | Stephanie's only basket by itself | https://claude.ai/artifact/FWTPSGbA5ZXfCauaSX2YMR |
+| Dinner at Le Papillon by itself | https://claude.ai/artifact/NkWcsZrrX3n1196JDTjt21 |
+| Eat your vegetables by itself | https://claude.ai/artifact/WKFGzxeN3DwEhKjHiCoBYv |
+| The favorite by itself | https://claude.ai/artifact/WG1ssURPrNA3eWU9XQ3P3K |
 
 A chat other than the one that made a preview can publish to it by passing
 its address as `url`.
@@ -128,7 +138,8 @@ Plenty. A published page may be 16 MB, and the pictures used to be inside it,
 which left room for only a few more games. They are now kept beside the
 page, in files of about 6 MB (`tools/pack_pictures.mjs`,
 `src/art/pictures.ts`): the page itself is under 2 MB, and an artifact may
-have 256 MB of files beside it. With six games the pictures come to 8 MB.
+have 256 MB of files beside it. With nine games, and everybody's faces, the
+pictures come to 19 MB.
 
 Pictures are still worth keeping small (they are all fetched before the
 title comes up), so they stay WebP, at the size they are drawn.
