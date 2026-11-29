@@ -546,14 +546,7 @@ function buildYard(scene: Phaser.Scene): void {
       c.fill();
     }
   }, { border: 2.4, ax: 180, ay: 230 });
-  makePaperArt(scene, 'trucker_drum', 60, 86, (c) => {
-    rr(c, 2, 2, 56, 84, 6);
-    fillPaper(c, 'blue');
-    for (const y of [22, 62]) { c.beginPath(); c.rect(2, y, 56, 5); fillPaper(c, 'black'); }
-    ellipse(c, 30, 6, 26, 5);
-    fillPaper(c, 'grey');
-    wash(c, 10, 2, 8, 84, 'rgba(255,255,255,0.16)');
-  }, { border: 2, ax: 30, ay: 86 });
+  for (const [key, colour] of [['trucker_drum', 'blue'], ['trucker_drum_red', 'red']] as const) drum(scene, key, colour);
   makePaperArt(scene, 'trucker_pallet', 116, 52, (c) => {
     for (const y of [0, 26]) {
       rect(c, 0, y + 4, 116, 8, 'manila');
@@ -561,6 +554,17 @@ function buildYard(scene: Phaser.Scene): void {
       for (const x of [4, 52, 100]) rect(c, x, y + 12, 12, 6, 'brown');
     }
   }, { border: 2, ax: 58, ay: 52 });
+}
+
+function drum(scene: Phaser.Scene, key: string, colour: Paper): void {
+  makePaperArt(scene, key, 60, 86, (c) => {
+    rr(c, 2, 2, 56, 84, 6);
+    fillPaper(c, colour);
+    for (const y of [22, 62]) { c.beginPath(); c.rect(2, y, 56, 5); fillPaper(c, 'black'); }
+    ellipse(c, 30, 6, 26, 5);
+    fillPaper(c, 'grey');
+    wash(c, 10, 2, 8, 84, 'rgba(255,255,255,0.16)');
+  }, { border: 2, ax: 30, ay: 86 });
 }
 
 // ---- the crowd up on the dock --------------------------------------------------------------
@@ -602,7 +606,7 @@ function buildFaces(scene: Phaser.Scene): void {
     drawnHead(c, TRUCKER_LOOK.head!, 'yell', true);
   }, { border: 3 });
   // Bill's, which are photos (index.ts makes them big from his faces): paper only if those are missing
-  for (const [key, open] of [['trucker_bill_mad', false], ['trucker_bill_shock', true]] as const) {
+  for (const [key, open] of [['trucker_closeup_mad', false], ['trucker_closeup_shock', true]] as const) {
     makePaperArt(scene, key, 170, 200, (c) => {
       glued(c, () => { ellipse(c, 85, 104, 72, 92); fillPaper(c, 'manila'); });
       glued(c, () => { ellipse(c, 85, 36, 66, 34); fillPaper(c, 'white'); });

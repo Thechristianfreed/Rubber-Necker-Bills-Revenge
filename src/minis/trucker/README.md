@@ -113,8 +113,8 @@ how low it must be for a handshake (`SHAKES_BELOW`), and the clock
   needed of his faces.
 - **The angry trucker** is somebody who is only ever in this one story, so he
   has no set: his face comes with each photo of him, as the other girl's does
-  in the fight. Until there are photos he is cut paper, with his head drawn
-  on: a trucker's cap, a beard, a red flannel shirt.
+  in the fight. (In paper, where a photo is missing, his head is drawn on: a
+  trucker's cap, a beard, a red flannel shirt.)
 - **The crowd** on the dock: six onlookers, cheering.
 
 Every pose is written down joint by joint in `poses.ts` (what the paper is
@@ -124,8 +124,33 @@ and the game uses those.
 
 ## Pictures
 
-Everything is cut paper for now. These are the prompts for the photos that
-replace it, for Nano Banana in the Gemini app, one per message (the rules at
+**Made and in the game** (29 November 2026, from the owner's Drive folder "Big
+Rig Trucking Assets"): TK1, TK2, TK3, TK4, TK7, TK8, TK8D, TK8E, TK9, TK10 and
+TK11. **Not made yet: TK5 and TK6**, the trucker's other five poses (roaring,
+cracking his knuckles, arms folded, offering his hand, lunging) and his
+portrait. Until they come, each of those poses borrows one of his four
+(`STAND_INS` in `cut.py`: roaring is the raised fist, the knuckles and the arms
+folded are the thumb at his chest, the handshake is pointing, the lunge is
+storming in), so at the handshake he is pointing at Bill, and his face on the VS
+screen is cut from the pointing photo and is a little soft. When TK5 and TK6
+come: their poses go in `MAN_SHEETS`, out of `STAND_INS`, and the portrait
+becomes `man-mug.png`.
+
+How they were cut: Adobe took the background off each sheet, and selected the
+heads on Bill's three and the trucker's (Hair, Face, ears, Beard, and Hat for
+him). `cut.py` takes Bill's heads off (his own face is hung at the chin), keeps
+the trucker's, finds where each figure stands and where its chin and working
+hand are, puts the dark back in the open doorway (Adobe took it for
+background), and makes the office and the yard wide and deep enough for any
+screen out of mirror images of their own edges. It writes all of that into
+`bodies.ts`. The game uses a photo's numbers only for a picture that really is
+the photo: if the pictures cannot be fetched, the paper is drawn by its own.
+Bill is drawn a little bigger than the trucker (`BILL_CHIN`, `MAN_TALL`). His
+photo has him on a handheld radio on his belt, with its own curly cord, so the
+paper cord to the desk is not drawn then.
+
+These are the prompts for the photos that
+replace the paper, for Nano Banana in the Gemini app, one per message (the rules at
 the top of `docs/art-prompts.md` apply: clean photos on a plain background,
 the full-size file, sent back labelled with its number). They go in
 `art-src/games/trucker/`, named by number (`TK1-bill-sheet1.webp`), and their
@@ -219,13 +244,9 @@ Three things photographed straight on, side by side with wide clear gaps between
 Six full-length photographs of six different people side by side with wide clear gaps between them, on one plain flat light-grey studio background: the warehouse crew and truck drivers of a distribution center, men and women, young and old, in hard hats and high-visibility vests, trucker caps, flannel shirts, coveralls and work boots. All six are watching a fight and cheering it on: fists in the air, arms up, mouths open. Their whole bodies are in frame from head to feet in every one. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
-When these come back: Adobe takes the background off each (and, on Bill's
-three sheets, selects his heads, which are cut off), `cut.py` cuts the pieces
-into `assets/` under the names the paper has now (`trucker_bill_<pose>`,
-`trucker_man_<pose>`, `trucker_fan0` to `5`, `trucker_rig`...) and writes
-`bodies.ts`, and `index.ts` lists them in `PIECES`. The two backdrops need a
-few lines in `layOffice()` and `layYard()` to lay the photo instead of the
-paper strips (`places.ts` shows how a backdrop is laid).
+The pictures as they came are in `art-src/games/trucker/` under these
+numbers, with Adobe's cutouts and head selections beside them;
+`.venv/bin/python src/minis/trucker/cut.py` cuts them all again.
 
 ## Sound
 

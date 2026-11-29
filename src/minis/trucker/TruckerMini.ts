@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
 import { H, MAX_W, TEX, view } from '../../config';
 import { BLEED } from '../../art/finish';
-import { ART, applyArt, img } from '../../art/sticker';
+import { ART, FROM, applyArt, img } from '../../art/sticker';
 import { sound } from '../../audio/sound';
 import { label, written } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { head, setLook } from '../shared/people';
-import { TRUCKER_BODIES } from './bodies';
+import { TRUCKER_BODIES, TRUCKER_PLACES } from './bodies';
 import { BILL, Pose, TRUCKER } from './poses';
 
 type Image = Phaser.GameObjects.Image;
@@ -164,7 +164,8 @@ export class TruckerMini extends Mini {
   private mic?: Image;
   private door?: Image;
   private tiny?: Image;
-  private window = { x: 0, y: 0 };
+  /** The window's glass, from side to side, and where the ground is in it: for the trucker going past. */
+  private glass = { x0: 0, x1: 0, foot: 0 };
   private exchange = 0;
   /** It is Bill's turn on the radio: how long until he answers anyway. */
   private waiting = -1;
@@ -221,29 +222,58 @@ export class TruckerMini extends Mini {
     this.keep(s.add.tileSprite(-BLEED, y, (MAX_W + BLEED * 2) * d, tall * d, key).setOrigin(0, 0).setScale(1 / d).setDepth(depth));
   }
 
+  /** Lay a photo that is the whole of a place, if there is one: its column `mid` in the middle of the
+   *  page, and its row `row` at `y`. Says whether it did. */
+  private backdrop(key: string, at: { scale: number; mid: number }, y: number, row: number): boolean {
+    const s = this.scene;
+    if (!s.textures.exists(key)) return false;
+    const d = ART[key].tex ?? TEX;
+    this.keep(s.add.image(this.cx - at.mid * at.scale, y - row * at.scale, key).setOrigin(0, 0).setScale(1 / d).setDepth(1));
+    return true;
+  }
+
+  /** Whether a picture is the photo, and not the paper it stands in for until there is one (or if it
+   *  could not be fetched): only a photo's numbers in bodies.ts are any use. */
+  private isPhoto(key: string): boolean {
+    return !!FROM[key];
+  }
+
   /** The dispatch office: block wall, a window onto the yard, the door in, the desk with the CB on it. */
   private layOffice(): void {
     const s = this.scene, W = view.W, cx = this.cx;
-    this.strip('trucker_wall', -BLEED, WALL_ENDS + BLEED, 1);
-    this.strip('trucker_floor', WALL_ENDS, H - WALL_ENDS + BLEED, 1);
-    const base = this.keep(s.add.graphics().setDepth(2));
-    base.fillStyle(0x3a3436, 1);
-    base.fillRect(-BLEED, WALL_ENDS - 12, MAX_W + BLEED * 2, 13);
-    this.window = { x: cx + 110, y: 196 };
-    this.keep(img(s, this.window.x, this.window.y, 'trucker_window_view').setDepth(2));
-    this.tiny = this.keep(img(s, 0, 0, 'trucker_man_storm').setDepth(2.5).setVisible(false).setFlipX(true));
-    this.tiny.setScale(this.tiny.scale * 0.24);
-    this.keep(img(s, this.window.x, this.window.y, 'trucker_window').setDepth(3));
-    this.keep(img(s, W * 0.33, 96, 'trucker_clock').setDepth(3));
-    this.keep(img(s, 150, 176, 'trucker_board').setDepth(3).setRotation(-0.02));
+    // the photo of it (the clock, the corkboard and the window are in it), or paper
+    const tiny = this.keep(img(s, 0, 0, 'trucker_man_storm').setDepth(2.5).setVisible(false).setFlipX(true));
+    if (this.backdrop('trucker_office', TRUCKER_PLACES.office, WALL_ENDS, TRUCKER_PLACES.office.floor)) {
+      const o = TRUCKER_PLACES.office, k = o.scale, [x0, y0, x1, y1] = o.glass;
+      const left = cx - o.mid * k, top = WALL_ENDS - o.floor * k;
+      this.glass = { x0: left + x0 * k, x1: left + x1 * k, foot: top + y1 * k - 10 };
+      tiny.setScale((tiny.scale * (y1 - y0) * k * 0.7) / ART.trucker_man_storm.h);
+    } else {
+      this.strip('trucker_wall', -BLEED, WALL_ENDS + BLEED, 1);
+      this.strip('trucker_floor', WALL_ENDS, H - WALL_ENDS + BLEED, 1);
+      const base = this.keep(s.add.graphics().setDepth(2));
+      base.fillStyle(0x3a3436, 1);
+      base.fillRect(-BLEED, WALL_ENDS - 12, MAX_W + BLEED * 2, 13);
+      const wx = cx + 110, wy = 196;
+      this.keep(img(s, wx, wy, 'trucker_window_view').setDepth(2));
+      this.keep(img(s, wx, wy, 'trucker_window').setDepth(3));
+      this.keep(img(s, W * 0.33, 96, 'trucker_clock').setDepth(3));
+      this.keep(img(s, 150, 176, 'trucker_board').setDepth(3).setRotation(-0.02));
+      this.glass = { x0: wx - 110, x1: wx + 110, foot: wy + 56 };
+      tiny.setScale(tiny.scale * 0.24);
+    }
+    this.tiny = tiny;
     this.door = this.keep(img(s, W - 110, WALL_ENDS + 4, 'trucker_door').setDepth(4));
-    this.keep(img(s, 158, FLOOR_IN - 8, 'trucker_desk').setDepth(6));
+    // the desk, and on it the CB, a clipboard and a cup, wherever on it they fit
+    const deskX = 158, dw = ART.trucker_desk.w;
+    this.keep(img(s, deskX, FLOOR_IN - 8, 'trucker_desk').setDepth(6));
     const top = FLOOR_IN - 8 - ART.trucker_desk.h;
-    this.radio = this.keep(img(s, 196, top + 2, 'trucker_radio').setDepth(7));
-    this.keep(img(s, 70, top + 2, 'trucker_clipboard').setDepth(7).setRotation(-0.08));
-    this.keep(img(s, 278, top + 2, 'trucker_cup').setDepth(7));
+    this.radio = this.keep(img(s, deskX + dw * 0.12, top + 2, 'trucker_radio').setDepth(7));
+    this.keep(img(s, deskX - dw * 0.3, top + 2, 'trucker_clipboard').setDepth(7).setRotation(-0.08));
+    this.keep(img(s, deskX + dw * 0.38, top + 2, 'trucker_cup').setDepth(7));
     this.radioLight = this.keep(s.add.graphics().setDepth(7.5));
-    this.cord = this.keep(s.add.graphics().setDepth(12.5));
+    // (Bill's photo has a handheld on his belt, with its own cord: the paper one is on a cord to the desk)
+    if (!this.isPhoto('trucker_bill_mic')) this.cord = this.keep(s.add.graphics().setDepth(12.5));
 
     this.bx = cx - 70;
     this.mx = W + 200;
@@ -258,11 +288,15 @@ export class TruckerMini extends Mini {
     for (const o of this.set) o.destroy();
     this.set = [];
     this.radio = this.radioLight = this.cord = this.mic = this.door = this.tiny = undefined;
-    this.strip('trucker_sky', -BLEED, DOCK_TOP + BLEED, 1);
-    this.strip('trucker_shed', SHED_TOP, DOCK_TOP - SHED_TOP, 2);
-    for (const k of [0.17, 0.45, 0.73]) this.keep(img(s, W * k, DOCK_TOP, 'trucker_bay').setDepth(2.5));
-    this.strip('trucker_beam', BEAM_Y, ART.trucker_beam.h, 3.4);
-    for (const x of [22, W - 22]) this.keep(img(s, x, DOCK_TOP + 2, 'trucker_post').setDepth(3.5));
+    // the photo of it (the steel frame, the warehouse and its dock, the dirt), or paper
+    const photo = this.backdrop('trucker_yard', TRUCKER_PLACES.yard, DOCK_TOP, TRUCKER_PLACES.yard.dock);
+    if (!photo) {
+      this.strip('trucker_sky', -BLEED, DOCK_TOP + BLEED, 1);
+      this.strip('trucker_shed', SHED_TOP, DOCK_TOP - SHED_TOP, 2);
+      for (const k of [0.17, 0.45, 0.73]) this.keep(img(s, W * k, DOCK_TOP, 'trucker_bay').setDepth(2.5));
+      this.strip('trucker_beam', BEAM_Y, ART.trucker_beam.h, 3.4);
+      for (const x of [22, W - 22]) this.keep(img(s, x, DOCK_TOP + 2, 'trucker_post').setDepth(3.5));
+    }
     // the crowd, up on the dock
     this.fans = [];
     const room = W - 380;
@@ -270,14 +304,15 @@ export class TruckerMini extends Mini {
       const x = 56 + (room * i) / 5, y = DOCK_TOP + 3;
       this.fans.push({ im: this.keep(img(s, x, y, `trucker_fan${i}`).setDepth(4)), x, y, phase: i * 1.7 });
     }
-    this.strip('trucker_dock', DOCK_TOP, ART.trucker_dock.h, 5);
-    this.strip('trucker_dirt', DOCK_TOP + ART.trucker_dock.h - 2, H - DOCK_TOP + BLEED, 5);
-    [0.17, 0.45, 0.73].forEach((k, i) => this.keep(label(s, W * k - 46, DOCK_TOP + 34, `${7 + i}`, 22, '#f6c430').setDepth(5.5)));
+    if (!photo) {
+      this.strip('trucker_dock', DOCK_TOP, ART.trucker_dock.h, 5);
+      this.strip('trucker_dirt', DOCK_TOP + ART.trucker_dock.h - 2, H - DOCK_TOP + BLEED, 5);
+      [0.17, 0.45, 0.73].forEach((k, i) => this.keep(label(s, W * k - 46, DOCK_TOP + 34, `${7 + i}`, 22, '#f6c430').setDepth(5.5)));
+    }
     this.keep(img(s, W - 120, 404, 'trucker_rig').setDepth(6));
     this.keep(img(s, cx + 14, 392, 'trucker_pallet').setDepth(6.5));
     this.keep(img(s, 54, 416, 'trucker_drum').setDepth(7));
-    const red = this.keep(img(s, 112, 424, 'trucker_drum').setDepth(7).setRotation(0.04));
-    red.setTint(0xff8a7a);
+    this.keep(img(s, 112, 424, 'trucker_drum_red').setDepth(7).setRotation(0.04));
 
     this.outdoors = true;
     this.bx = cx - APART;
@@ -444,7 +479,7 @@ export class TruckerMini extends Mini {
 
   /** Bill puts the microphone down: it hangs off the desk by its cord. */
   private dropMic(): void {
-    if (!this.radio) return;
+    if (!this.radio || !this.cord) return;
     const s = this.scene;
     this.mic = this.keep(img(s, this.radio.x + 82, this.radio.y + 20, 'trucker_mic').setDepth(7.2));
     s.tweens.add({ targets: this.mic, rotation: { from: 0.7, to: -0.5 }, duration: 520, yoyo: true, repeat: 2, ease: 'Sine.inOut',
@@ -490,7 +525,7 @@ export class TruckerMini extends Mini {
         parts.push(o);
       }
     };
-    side(-1, 0xb8322c, 'trucker_bill_mad', 'BILL', cx - W * 0.26);
+    side(-1, 0xb8322c, 'trucker_closeup_mad', 'BILL', cx - W * 0.26);
     side(1, 0x2b5cad, 'trucker_mug', 'ANGRY TRUCKER', cx + W * 0.26);
     sound.whoosh();
     this.cue(0.3, () => {
@@ -551,7 +586,7 @@ export class TruckerMini extends Mini {
       const dark = s.add.rectangle(cx, H / 2, MAX_W * 2, H * 2, 0x120c1c).setDepth(95).setAlpha(0);
       const lines = img(s, cx, 260, 'speed_lines').setDepth(95.5).setAlpha(0);
       lines.setScale(lines.scale * 2);
-      const face = img(s, cx, 268, 'trucker_bill_shock').setDepth(96).setAlpha(0);
+      const face = img(s, cx, 268, 'trucker_closeup_shock').setDepth(96).setAlpha(0);
       const full = face.scale;
       face.setScale(full * 0.4);
       const thought = written(s, cx + 190, 150, '...INTO THE WHAT?', 26, '#fbf6ea').setDepth(96.5).setRotation(0.05).setAlpha(0);
@@ -779,12 +814,13 @@ export class TruckerMini extends Mini {
       this.manPose = 'shake';
       this.pose = 'shake';
       this.look = 'smile';
-      const meet = this.handOf('bill').x + (TRUCKER.shake.hands[1][0]);
+      const meet = this.handOf('bill').x - (this.handOf('man').x - this.mx);
       tw.add({ targets: this, mx: meet, duration: 420, ease: 'Quad.out' });
     });
     this.cue(1.45, () => {
       sound.bonk(true);
-      const big = img(s, cx, 132, 'word_trucker_truce').setDepth(98).setRotation(-0.04);
+      // (over on the side that is free once they have met, clear of both their faces)
+      const big = img(s, cx + 230, 200, 'word_trucker_truce').setDepth(98).setRotation(-0.04);
       const full = big.scale * Math.min(1, (view.W - 50) / ART.word_trucker_truce.w);
       big.setScale(full * 2).setAlpha(0);
       tw.add({ targets: big, scale: full, alpha: 1, duration: 140, ease: 'Cubic.in', onComplete: () => s.cameras.main.shake(140, 0.008) });
@@ -857,15 +893,16 @@ export class TruckerMini extends Mini {
   private mouthOf(who: Who): { mouth: Point; top: number; out: number } {
     if (who === 'radio') {
       const r = this.radio;
-      return { mouth: { x: (r?.x ?? 200) - 34, y: (r?.y ?? 300) - 34 }, top: (r?.y ?? 300) - 116, out: 1 };
+      const a = ART.trucker_radio, x = r?.x ?? 200, y = r?.y ?? 300;
+      return { mouth: { x: x - a.w * 0.27, y: y - a.h * 0.55 }, top: y - a.h - 54, out: 1 };
     }
     if (who === 'bill') {
       const r = this.billHead.rotation, ux = Math.sin(r), uy = -Math.cos(r);
       return { mouth: { x: this.billHead.x + ux * 22, y: this.billHead.y + uy * 22 }, top: this.billHead.y - BILL_HEAD - 6, out: -1 };
     }
     const c = this.chin('man', this.manPose);
-    const x = this.mx + this.lean - c.x, y = this.floor + c.y;
-    return { mouth: { x: x - 12, y: y - 16 }, top: y - 74, out: 1 };
+    const x = this.mx + this.lean + c.x, y = this.floor + c.y;
+    return { mouth: { x: x - 10, y: y - c.tall * 0.25 }, top: y - c.tall, out: 1 };
   }
 
   private get floor(): number {
@@ -1085,9 +1122,9 @@ export class TruckerMini extends Mini {
       } else this.talkPlate?.text.setScale(1);
     } else if (this.phase === 'storm' && this.tiny) {
       // past the window, on his way to the door
-      const go = Phaser.Math.Clamp((this.t - 0.4) / 2.1, 0, 1);
-      const x = this.window.x - 110 + go * 220;
-      this.tiny.setPosition(x, this.window.y + 56 - Math.abs(Math.sin(this.t * 9)) * 4).setAlpha(Math.min(1, (1 - Math.abs(go - 0.5) * 2) * 4));
+      const go = Phaser.Math.Clamp((this.t - 0.4) / 2.1, 0, 1), g = this.glass;
+      const x = g.x0 + 14 + go * (g.x1 - g.x0 - 28);
+      this.tiny.setPosition(x, g.foot - Math.abs(Math.sin(this.t * 9)) * 3).setAlpha(Math.min(1, (1 - Math.abs(go - 0.5) * 2) * 4));
     } else if (this.phase === 'burst') {
       // in through the door, and straight up to him
       const go = Phaser.Math.Clamp(this.t / 0.9, 0, 1);
@@ -1160,7 +1197,7 @@ export class TruckerMini extends Mini {
     light.clear();
     const on = this.keyed > 0 ? 0xff3b2a : this.hearing > 0 && Math.random() > 0.3 ? 0x7cff5a : 0x3a3030;
     light.fillStyle(on, 1);
-    light.fillCircle(r.x + 48, r.y - 46, 3.5);
+    light.fillCircle(r.x + ART.trucker_radio.w * 0.36, r.y - ART.trucker_radio.h * 0.76, 3.5);
     cord.clear();
     const from = { x: r.x + 56, y: r.y - 18 };
     let to: Point;
@@ -1216,19 +1253,25 @@ export class TruckerMini extends Mini {
   }
 
   /** Where the chin is in a pose, from the spot the figure stands on, facing the way they face. */
-  private chin(who: 'bill' | 'man', pose: string): { x: number; y: number; tilt: number } {
-    const key = who === 'bill' ? `trucker_bill_${pose}` : `trucker_man_${pose}`, photo = TRUCKER_BODIES[key];
-    if (photo) return { x: photo.chin[0], y: photo.chin[1], tilt: photo.tilt };
+  private chin(who: 'bill' | 'man', pose: string): { x: number; y: number; tilt: number; tall: number } {
+    const key = who === 'bill' ? `trucker_bill_${pose}` : `trucker_man_${pose}`;
+    const photo = this.isPhoto(key) ? TRUCKER_BODIES[key] : undefined;
+    // (written as he faces: Bill to the right, the trucker to the left)
+    const turn = who === 'man' ? -1 : 1;
+    if (photo) return { x: photo.chin[0], y: photo.chin[1], tilt: photo.tilt, tall: photo.tall ?? BILL_HEAD };
     const p: Pose = (who === 'bill' ? BILL : TRUCKER)[pose];
-    return { x: p.chin[0], y: p.chin[1], tilt: p.tilt };
+    return { x: p.chin[0] * turn, y: p.chin[1], tilt: p.tilt, tall: 74 };
   }
 
   /** Where somebody's working hand is on the page (Bill's right, the trucker's out in front of him). */
   private handOf(who: 'bill' | 'man'): Point {
     const pose = who === 'bill' ? this.pose : this.manPose;
     const key = who === 'bill' ? `trucker_bill_${pose}` : `trucker_man_${pose}`;
-    const at = TRUCKER_BODIES[key]?.hand ?? (who === 'bill' ? BILL : TRUCKER)[pose].hands[1];
-    return who === 'bill' ? { x: this.bx + at[0], y: this.floor + at[1] } : { x: this.mx - at[0], y: this.floor + at[1] };
+    const photo = this.isPhoto(key) ? TRUCKER_BODIES[key]?.hand : undefined;
+    const at = photo ?? (who === 'bill' ? BILL : TRUCKER)[pose].hands[1];
+    // (the paper trucker is drawn turned round; his photos face left as they are)
+    const x = who === 'bill' ? at[0] : photo ? at[0] : -at[0];
+    return { x: (who === 'bill' ? this.bx : this.mx) + x, y: this.floor + at[1] };
   }
 
   /** Put the two of them where they are, and Bill's head on Bill. */
