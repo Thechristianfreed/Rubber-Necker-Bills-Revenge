@@ -314,6 +314,7 @@ export class MiniScene extends Phaser.Scene {
     this.miniId = entry.id;
     this.picking = false;
     this.mini = entry.make(this.host);
+    LABELS.set(entry.id, { title: this.mini.title, scored: this.mini.scored });
     this.mini.build();
     // its own music if it has some (and the file is there), the usual otherwise
     if (this.mini.music) sound.startMusic(this.mini.music, MUSIC);
@@ -427,7 +428,7 @@ export class MiniScene extends Phaser.Scene {
     }, { border: 0 });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.textures.remove('mini_results'));
     img(this, px, py, 'mini_results').setDepth(d - 1).setRotation(-0.01);
-    const title = LABELS.get(this.miniId)?.title ?? ROSTER[this.single]?.id ?? '';
+    const title = LABELS.get(this.miniId)?.title ?? '';
     const said = result === 'win' ? 'cleared' : result === 'lose' ? 'missed' : result === 'ko' ? 'lost, as always' : 'not played';
     written(this, px - 190, py + 2, title.charAt(0) + title.slice(1).toLowerCase(), 22).setOrigin(0, 0.5).setDepth(d);
     written(this, px + 190, py + 2, said, 22, '#b8372a').setOrigin(1, 0.5).setDepth(d);
