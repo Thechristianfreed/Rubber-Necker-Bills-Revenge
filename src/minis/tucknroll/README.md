@@ -39,6 +39,10 @@ the teacher; and Mom going by outside the classroom window at the end, still
 laughing. All of the lines are at the top of `TucknrollMini.ts`; where
 everything is along the way is `WAY` in `layout.ts`.
 
+**By itself:** https://claude.ai/artifact/WztBofwtrvdPD28NweKMQe (built with
+`node tools/make_preview.mjs <out>/tucknroll.html --only tucknroll`, and
+published from the same file each time, which keeps the address).
+
 ## How it plays
 
 It waits for the story at the start (`timed = false`), and then the clock

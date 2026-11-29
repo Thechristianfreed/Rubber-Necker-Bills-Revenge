@@ -28,6 +28,6 @@ module.exports = (bot) => [
         ['12-strike', 'm.knocked === 4 && m.c.x > 5420'],
         ['13-into-class', "m.stage === 'class' && m.c.x > 6640"],
         ['14-right-on-time', "m.beat === 'ontime' && m.said.length > 0 && m.said[0].left < 1.4"],
-        ['15-mom-goes-by', "m.beat === 'honk' && m.passer && m.passer.visible"],
+        ['15-mom-goes-by', "m.beat === 'honk' && m.passer && m.passer.getData('x') > m.window.x + m.window.w / 2"],
       ]),
 ];
