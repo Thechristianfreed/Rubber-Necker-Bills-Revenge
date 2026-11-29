@@ -23,8 +23,7 @@ That builds `dist-single` (`npm run build:single`), takes the pictures out
 of the page into `dist-single/pictures`, and writes the page to publish.
 `dist-single/index.html` is the same page, for testing. (With
 `--only <game>` it builds a page that plays one quick game by itself, and
-`dist-single` is left holding that: on it, `&level=minis` is that one game.
-Build again without `--only` before testing the whole tape.)
+`dist-single` is left holding that: on it, `&level=minis` is that one game.)
 
 `npm run build:single` by itself leaves every picture inside the page, which
 also works, but is not what gets published.
@@ -44,7 +43,7 @@ What goes on the address:
 | `?auto` | the game plays itself, carefully |
 | `?auto=clumsy` | it plays itself badly, and finds the other endings |
 | `&level=street` (or `highway`, `locker`, `sleepover`) | straight into that level |
-| `&level=minis` | straight into Home Movies: the shelf, where a bot takes every tape in turn |
+| `&level=minis` | straight into Home Movies: the shelf, where a bot takes every tape in turn. Add `&mini=<id>` for one game, which is nearly always what is wanted |
 | `&mini=sand` (or the id of any other: `workout`, `phone`, `bop`, `bat`, `golf`, `ownbasket`, `favorite`, `papillon`, `veggies`, `homecoming`, `ride`, `catbath`, `fight`) | only that quick game |
 
 The game is 540 tall and between 880 and 1240 wide, depending on the
@@ -77,7 +76,7 @@ above; `<outPrefix>` is where the pictures go, and the start of their names.
 | `mini_strip.cjs <base url> <outDir> <mini> [bot] [width] [step]` | The whole of one quick game, a frame every `step` seconds. For a game with no list yet, and for finding where something goes wrong. |
 | `mini_by_hand.cjs <base url> <outPrefix> <mini> <width> "<condition>"...` | One quick game with nobody at the controls. |
 | `bat_lose.cjs <base url> <out.png>` | Payback's losing ending, which neither bot reaches. |
-| `tape_whole.cjs <base url> <out.png> [bot] [width]` | The whole shelf: the bot takes every tape off it in turn. Which games came up, how each went, and every error and every file that failed to load. Run it before publishing. |
+| `tape_whole.cjs <base url> <out.png> [bot] [width]` | The whole shelf: the bot takes every tape off it in turn (about eight minutes). Which games came up, how each went, and every error and every file that failed to load. **Only for a change to the shelf itself** (`src/scenes/MiniScene.ts`), never for a game. |
 | `back_test.cjs <base url> <outPrefix>` | The shelf by real taps: a tape picked, BACK on its card and in the middle of a game, and LEVELS. |
 | `textures.cjs <base url> <out.json>` and `textures.cjs --diff <before> <after>` | A fingerprint of every picture the game has made, to take before a change and again after: proof that no picture that was already there has been touched. |
 
@@ -150,8 +149,13 @@ A new game should show its own pictures as "new" and nothing else at all.
 Then look at the sheets. A script that says "no errors" has only said that
 nothing threw: a head hung in the wrong place, a word over a face, a hand
 off the bottom of the page are all "no errors". Send the owner the sheets
-that show the change. Before publishing, `tape_whole.cjs` once, at its
-narrowest.
+that show the change.
+
+Test only your own tape, at the narrowest (880) and a wider page. Not the
+whole shelf: the other games have not changed, and `tape_whole.cjs` plays
+every one of them (about eight minutes a bot). The same goes for bringing a
+game into `main`: that game's tape, and the fingerprints. The whole shelf is
+for a change to the shelf itself (`src/scenes/MiniScene.ts`).
 
 (Put the pictures somewhere outside the repository, or in a folder that is
 not committed.)

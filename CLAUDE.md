@@ -51,9 +51,10 @@ that.
   an error the tests report (`fence` in `src/art/sticker.ts`).
 - **Before asking the owner about a pull request:**
   `node tools/check_branch.mjs`, which lists what the branch has changed and
-  stops on anything that was already there; the game playing itself; and the
-  picture fingerprints, before and after (`docs/testing.md`), which should
-  show the new game's pictures as new and nothing else at all.
+  stops on anything that was already there; its own game playing itself
+  (`&mini=<id>`, never the whole shelf); and the picture fingerprints, before
+  and after (`docs/testing.md`), which should show the new game's pictures as
+  new and nothing else at all.
 - **The first six games** (workout, phone, bop, bat, sand, fight) were made
   before this. Their classes are in their folders; their paper art, tables
   and pictures are in the common places, several of them shared between two
@@ -86,6 +87,11 @@ that.
   and `&mini=<id>`. Then show the owner screenshots. The scripts that do it
   are in `tools/test` (`docs/testing.md`). Home Movies is a shelf of tapes,
   one per game, and a BACK tag (top left) leaves a game for the shelf.
+- **Test only your own tape.** A chat making a game, or bringing one into
+  `main`, plays that game alone (`&mini=<id>`, `mini_show.cjs`), never every
+  tape on the shelf: the other games have not changed, and playing them all
+  takes about eight minutes a bot. `tape_whole.cjs` is only for a change to
+  the shelf itself (`src/scenes/MiniScene.ts`).
 - **Sound:** measure what actually comes out (`tools/test/listen.cjs`), never
   just that the code ran: quiet effects have slipped through that way. Level
   short sounds by their loudest 40 ms, not their peak.
@@ -144,7 +150,7 @@ For both:
   cutout tools save WebP themselves, and the code still calls each one
   "name.png").
 - `dist-single` holds whichever was built last, and is what the tests are
-  run on. Build the whole game again before testing the whole tape.
+  run on. A build with `--only` holds just that game.
 
 ## Adding things
 

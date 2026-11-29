@@ -13,9 +13,9 @@
 // sfx: all of those are published beside the page. What has to go with it is
 // listed at the end.
 //
-// Either way dist-single/ is left holding that build: build again without
-// --only before testing the whole tape. dist-single/index.html is the same
-// page, to test: serve dist-single and open it.
+// Either way dist-single/ is left holding that build (with --only, just that
+// game). dist-single/index.html is the same page, to test: serve dist-single
+// and open it.
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
