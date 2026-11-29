@@ -4,11 +4,13 @@ import { BLEED } from '../../art/finish';
 import { ART, applyArt, img } from '../../art/sticker';
 import { sound } from '../../audio/sound';
 import { bubble } from '../../ui/bubble';
-import { label } from '../../ui/text';
+import { label, written } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { FACE, face } from '../shared/people';
-import { BALL, Boy, GUARD, SIT, TABLE } from './art';
-import { BACK, BALL_SIZE, BUMP, DOORWAY, G, GAP, LEAD_AT, NEARER, PATH, R, ROOM, SEAT, SUB, SUB_AT, SUB_X, WAY } from './layout';
+import { Boy, CHALK } from './art';
+import { CUT } from './cut';
+import { CarFit, ballFit, carFit, guardFit, isPhoto, roomFit, seatFit, sitFit, tableFit } from './fit';
+import { BACK, BALL_SIZE, BUMP, DOORWAY, G, GAP, LEAD_AT, NEARER, PATH, R, ROOM, SCHOOL_TALL, SUB_X, WAY } from './layout';
 import { SOUNDS } from './sounds';
 
 type Image = Phaser.GameObjects.Image;
@@ -51,13 +53,13 @@ const BELL = 17.2;
 type Kind = 'guard' | 'kerb' | 'backpack' | 'puddle' | 'can' | 'bucket' | 'table' | 'kids' | 'wetfloor';
 interface Spec { type: 'block' | 'bar' | 'puddle' | 'pins'; w: number; h?: number; lo?: number }
 const SPECS: Record<Kind, Spec> = {
-  guard: { type: 'bar', w: 58, lo: 110 },
+  guard: { type: 'bar', w: 58, lo: 110 },   // (lo and w: where her sign is, set in course())
   kerb: { type: 'block', w: 40, h: 22 },
   backpack: { type: 'block', w: 48, h: 34 },
   puddle: { type: 'puddle', w: 116 },
   can: { type: 'block', w: 46, h: 58 },
   bucket: { type: 'block', w: 58, h: 48 },
-  table: { type: 'bar', w: TABLE.w - 16, lo: TABLE.under },
+  table: { type: 'bar', w: 154, lo: 110 },   // (set from the table, in course())
   kids: { type: 'pins', w: 190 },
   wetfloor: { type: 'block', w: 46, h: 58 },
 };
@@ -68,10 +70,12 @@ const CLUMSY_LATE: Kind[] = ['backpack', 'bucket'];
 
 /** The four children in the hall: how far apart they stand. */
 const KID_STEP = 50;
+/** The middle of the crossing guard's sign is this high above the ground. */
+const SIGN_UP = 150;
 
 interface Thing { kind: Kind; spec: Spec; x: number; im: Image; done: boolean; flying: boolean }
 interface Kid { x: number; im: Image; down: boolean }
-interface Prop { im: Image | Box; x: number }
+interface Prop { im: Image | Box | Phaser.GameObjects.Text; x: number }
 interface Strip { ts: Phaser.GameObjects.TileSprite; x0?: number; k: number; d: number }
 interface Bit { im: Image; x: number; vx: number; vy: number; spin: number; life: number; drop: number; grow: number }
 
@@ -107,9 +111,12 @@ class Ball {
   out = false;
   seated = false;
 
+  private readonly fit: { chin: [number, number]; head: number };
+
   constructor(private readonly scene: Phaser.Scene, readonly who: Boy, readonly rolling: string) {
+    this.fit = ballFit(who);
     const body = img(scene, 0, 0, `tucknroll_ball_${who}`);
-    this.head = img(scene, BALL.chin[0], BALL.chin[1], faceKey(scene, who, rolling));
+    this.head = img(scene, this.fit.chin[0], this.fit.chin[1], faceKey(scene, who, rolling));
     this.box = scene.add.container(0, 0, [body, this.head]).setDepth(who === 'branson' ? 21 : 20).setScale(BALL_SIZE).setVisible(false);
     this.set(rolling);
     const bird = scene.textures.exists('bird_up') ? 'bird_up' : 'tucknroll_bird';
@@ -122,7 +129,7 @@ class Ball {
     if (look === this.look) return;
     this.look = look;
     applyArt(this.head, faceKey(this.scene, this.who, look));
-    this.head.setScale(BALL.head / FACE / TEX);
+    this.head.setScale(this.fit.head / FACE / TEX);
   }
 
   tick(dt: number): void {
@@ -186,6 +193,7 @@ export class TucknrollMini extends Mini {
   kids: Kid[] = [];
 
   // ---- the Suburban
+  private sub!: CarFit;
   private car!: Box;
   private carX = SUB_X;
   private carV = 0;
@@ -193,6 +201,7 @@ export class TucknrollMini extends Mini {
   private wheels: Image[] = [];
   private door!: Image;
   private faces: Partial<Record<Who, Image>> = {};
+  private inWindow = false;
   private sills: Partial<Record<Boy, Image>> = {};
   private spinning = 0;
   private skid?: Image;
@@ -214,6 +223,7 @@ export class TucknrollMini extends Mini {
   /** The classroom door, shut at the bell. */
   classShut = false;
   private stop!: Image;
+  private tableTop = 128;
   private guard!: Image;
   private teacher!: Image;
   private window!: { x: number; y: number; w: number; h: number };
@@ -236,7 +246,8 @@ export class TucknrollMini extends Mini {
 
   build(): void {
     const s = this.scene;
-    this.camX = SUB_X - SUB.w / 2 - 70;
+    this.sub = carFit();
+    this.camX = SUB_X - this.sub.w / 2 - 70;
     this.lay();
     this.course();
     this.room();
@@ -257,7 +268,7 @@ export class TucknrollMini extends Mini {
   }
 
   /** Something that stays where it is on the way to school, at world x. */
-  private prop<T extends Image | Box>(im: T, x: number): T {
+  private prop<T extends Image | Box | Phaser.GameObjects.Text>(im: T, x: number): T {
     this.props.push({ im, x });
     return im;
   }
@@ -273,12 +284,13 @@ export class TucknrollMini extends Mini {
     this.strip('line_yellow', 414, ART.line_yellow?.h ?? 5, 2.1);
     this.strip('line_white', 527, ART.line_white?.h ?? 6, 2.1);
     // the school: its brick front behind the lawn, the lawn, and the front walk
-    this.strip('tucknroll_school', BACK - 206, 210, 2.3, 1, WAY.school);
+    this.strip('tucknroll_school', BACK - SCHOOL_TALL + 4, SCHOOL_TALL, 2.3, 1, WAY.school);
     this.strip(this.scene.textures.exists('lawn') ? 'lawn' : 'tucknroll_lawn', BACK - 6, PATH - BACK + 8, 2.5, 1, WAY.kerb);
     this.strip('sidewalk', PATH, H - PATH + BLEED, 2.6, 1, WAY.kerb);
     // inside: the hallway, and the classroom
     this.strip(s.textures.exists('hallway') ? 'hallway' : 'tucknroll_hall', -12, 573, 5, 1, WAY.wall1);
-    this.strip('tucknroll_room', -12, 573, 6.5, 1, WAY.wall2);
+    const room = roomFit();
+    this.strip('tucknroll_room', room.y, room.tall, 6.5, 1, WAY.wall2);
   }
 
   /** Everything in the way, and everything beside it. */
@@ -286,9 +298,17 @@ export class TucknrollMini extends Mini {
     const s = this.scene;
     this.prop(img(s, 0, BACK + 82, 'tucknroll_crosswalk').setDepth(2.2), WAY.guard);
     // the crossing guard, behind the line they roll along, with her sign held out over it
-    const feet = WAY.guard + 60 - GUARD.hand[0], sign = G - 140;
-    this.guard = this.prop(img(s, 0, sign - GUARD.hand[1], 'tucknroll_guard').setDepth(3), feet);
-    this.stop = this.prop(img(s, 0, sign, 'tucknroll_stop').setDepth(30), WAY.guard - GUARD.sign);
+    // (the middle of her sign is over the line they roll along: so her hand is beside it, and her feet behind)
+    const gf = guardFit(), grip = { x: WAY.guard - gf.sign[0], y: G - SIGN_UP - gf.sign[1] };
+    this.guard = this.prop(img(s, 0, grip.y - gf.hand[1], 'tucknroll_guard').setDepth(3), grip.x - gf.hand[0]);
+    this.stop = this.prop(img(s, 0, grip.y, 'tucknroll_stop').setDepth(30), grip.x);
+    this.stop.setScale(gf.size / TEX);
+    SPECS.guard.lo = SIGN_UP - gf.r;
+    SPECS.guard.w = gf.r * 2;
+    const table = tableFit();
+    SPECS.table.w = table.w - 16;
+    SPECS.table.lo = table.under;
+    this.tableTop = table.top;
     this.prop(img(s, 0, BACK + 44, 'tucknroll_sign').setDepth(3), WAY.sign);
     this.prop(img(s, 0, BACK + 34, 'tucknroll_flag').setDepth(2.7), WAY.flag);
     const spray = this.prop(img(s, 0, BACK + 52, 'tucknroll_spray').setDepth(3.1), WAY.puddle + 10);
@@ -325,20 +345,30 @@ export class TucknrollMini extends Mini {
 
   /** The classroom: the blackboard, the window, the desks, two other children and the teacher. */
   private room(): void {
-    const s = this.scene, x0 = WAY.wall2;
-    this.prop(img(s, 0, 112, 'tucknroll_board').setDepth(6.6), x0 + ROOM.board[0]);
-    const wx = x0 + ROOM.window[0], wy = 104, ow = ART.tucknroll_outside;
+    const s = this.scene, x0 = WAY.wall2, room = roomFit();
+    if (!room.photo) this.prop(img(s, 0, ROOM.board[1], 'tucknroll_board').setDepth(6.6), x0 + ROOM.board[0]);
+    else {
+      // (the photo has its own board, wiped clean: the game writes on it)
+      const [bx0, by0, bx1, by1] = CUT.room.board;
+      for (const [text, fx, fy, size, colour] of CHALK) {
+        const t = written(s, 0, room.y + by0 + fy * (by1 - by0), text, size, colour).setDepth(6.7).setAlpha(0.92);
+        this.prop(t, x0 + bx0 + fx * (bx1 - bx0));
+      }
+    }
+    const wx = x0 + ROOM.window[0], wy = ROOM.window[1], ow = ART.tucknroll_outside;
     this.window = { x: wx, y: wy, w: ow.w, h: ow.h };
     this.prop(img(s, 0, wy, 'tucknroll_outside').setDepth(6.6), wx);
     this.prop(img(s, 0, wy, 'tucknroll_window').setDepth(6.8), wx);
     this.teacher = this.prop(img(s, 0, G - 2, 'tucknroll_teacher').setDepth(21.5), x0 + ROOM.teacher);
+    const seat = seatFit();
     const desk = (at: number) => {
-      this.prop(img(s, 0, G, 'tucknroll_chair').setDepth(21), x0 + at - SEAT.behind - 6);
+      // (the chair in the photo faces the other way)
+      this.prop(img(s, 0, G, 'tucknroll_chair').setDepth(21).setFlipX(isPhoto('tucknroll_chair')), x0 + at - seat.behind + seat.chair);
       this.prop(img(s, 0, G, 'tucknroll_desk').setDepth(23), x0 + at);
     };
     ROOM.mates.forEach((at, i) => {
       desk(at);
-      this.prop(img(s, 0, G - SEAT.high, `tucknroll_mate${i}`).setDepth(22), x0 + at - SEAT.behind);
+      this.prop(img(s, 0, G - seat.high, `tucknroll_mate${i}`).setDepth(22), x0 + at - seat.behind);
     });
     desk(ROOM.branson);
     desk(ROOM.christian);
@@ -346,22 +376,25 @@ export class TucknrollMini extends Mini {
 
   /** The Suburban, with Mom at the wheel and the two of them in the back. */
   private buildCar(): void {
-    const s = this.scene, at = SUB_AT;
+    const s = this.scene, at = this.sub;
     this.wheels = at.wheels.map(([x, y]) => img(s, x, y, 'tucknroll_wheel'));
     const body = img(s, 0, 0, 'tucknroll_sub');
     const d = at.door;
     this.door = img(s, d.x1, (d.y0 + d.y1) / 2, 'tucknroll_sub_door');
     const head = (who: Who) => {
-      const [x, y] = at[who === 'stephanie' ? 'mom' : who];
+      const [x, y] = at.windows[who === 'stephanie' ? 'mom' : who];
       const im = img(s, x, y, faceKey(s, who, who === 'stephanie' ? 'smile' : 'calm')).setScale(at.head / FACE / TEX);
       this.faces[who] = im;
       return im;
     };
-    const sill = (who: 'mom' | Boy) => img(s, at[who][0], at[who][1] + 4, 'tucknroll_sill');
+    const sill = (who: 'mom' | Boy) => img(s, at.windows[who][0], at.windows[who][1] + 4, 'tucknroll_sill');
     const heads = [head('stephanie'), head('christian'), head('branson')];
-    this.sills.christian = sill('christian');
-    this.sills.branson = sill('branson');
-    this.car = s.add.container(0, G, [...this.wheels, body, this.door, ...heads, sill('mom'), this.sills.christian, this.sills.branson]).setDepth(18);
+    // (in the paper Suburban a strip of its paint goes over each neck; in the photo, each head is cut
+    // off at the foot of its window, so that they are inside it)
+    const sills = isPhoto('tucknroll_sub') ? [] : [sill('mom'), (this.sills.christian = sill('christian')), (this.sills.branson = sill('branson'))];
+    this.inWindow = sills.length === 0;
+    for (const who of ['stephanie', 'christian', 'branson'] as Who[]) this.sitIn(who);
+    this.car = s.add.container(0, G, [...this.wheels, body, this.door, ...heads, ...sills]).setDepth(18);
     this.carX = SUB_X - 760;
   }
 
@@ -425,6 +458,16 @@ export class TucknrollMini extends Mini {
     const { scaleX, scaleY } = im;
     applyArt(im, faceKey(this.scene, who, look));
     im.setScale(scaleX, scaleY);
+    this.sitIn(who);
+  }
+
+  /** In the photo of the Suburban, nothing of a head shows below the foot of its window. */
+  private sitIn(who: Who): void {
+    const im = this.faces[who];
+    if (!im || !this.inWindow) return;
+    const foot = this.sub.windows[who === 'stephanie' ? 'mom' : who][1] - 1;
+    const top = im.y - im.originY * im.frame.height * im.scaleY;
+    im.setCrop(0, 0, im.frame.width, Phaser.Math.Clamp((foot - top) / im.scaleY, 0, im.frame.height));
   }
 
   /** Somebody in the car says something: their face goes between two looks while they do. */
@@ -436,8 +479,8 @@ export class TucknrollMini extends Mini {
 
   /** Where somebody's mouth is in the car, on the page. */
   private mouth(who: Who): Point {
-    const [x, y] = SUB_AT[who === 'stephanie' ? 'mom' : who];
-    return { x: this.carX - this.camX + x, y: G + y - SUB_AT.head * 0.27 };
+    const [x, y] = this.sub.windows[who === 'stephanie' ? 'mom' : who];
+    return { x: this.carX - this.camX + x, y: G + y - this.sub.head * 0.27 };
   }
 
   /** She peels out: the back wheels spin and smoke, the back door flies open, and out they come. */
@@ -447,7 +490,7 @@ export class TucknrollMini extends Mini {
     this.face('stephanie', 'laugh');
     this.spinning = 1;
     SOUNDS.screech(1.0);
-    const rear = this.carX + SUB_AT.wheels[0][0];
+    const rear = this.carX + this.sub.wheels[0][0];
     this.host.word('tucknroll_screech', rear - this.camX - 30, G - 150);
     this.skid = this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(0, 1 / TEX), rear);
     this.skidFrom = rear;
@@ -477,7 +520,7 @@ export class TucknrollMini extends Mini {
 
   /** One of them, out of the back door, rolled up already. */
   private popOut(ball: Ball): void {
-    const d = SUB_AT.door;
+    const d = this.sub.door;
     this.faces[ball.who]?.setVisible(false);
     this.sills[ball.who]?.setVisible(false);
     ball.x = this.carX + (d.x0 + d.x1) / 2;
@@ -648,11 +691,11 @@ export class TucknrollMini extends Mini {
       sound.bonk(false);
       this.host.word('smack', x, G - 180);
       if (t.kind === 'guard') {
-        s.tweens.add({ targets: this.stop, angle: 360, duration: 500, ease: 'Quad.out' });
+        s.tweens.add({ targets: this.stop, angle: -360, duration: 500, ease: 'Quad.out' });
         s.tweens.add({ targets: this.guard, angle: { from: -6, to: 6 }, duration: 90, yoyo: true, repeat: 3, onComplete: () => this.guard.setAngle(0) });
       } else {
         // the books go everywhere
-        for (let i = 0; i < 7; i++) this.puff(`tucknroll_book${i % 3}`, t.x + (Math.random() - 0.5) * 120, G - TABLE.top - 10, (Math.random() - 0.3) * 320, -260 - Math.random() * 260, 1.3, 900, 0, 31);
+        for (let i = 0; i < 7; i++) this.puff(`tucknroll_book${i % 3}`, t.x + (Math.random() - 0.5) * 120, G - this.tableTop - 10, (Math.random() - 0.3) * 320, -260 - Math.random() * 260, 1.3, 900, 0, 31);
         SOUNDS.clatter();
       }
       return;
@@ -770,7 +813,7 @@ export class TucknrollMini extends Mini {
 
   /** Up out of the roll, over, and down into his own chair. */
   private toSeat(ball: Ball, desk: number): void {
-    const s = this.scene, seat = WAY.wall2 + desk - SEAT.behind;
+    const s = this.scene, fit = seatFit(), seat = WAY.wall2 + desk - fit.behind;
     ball.seated = true;
     ball.upright = true;
     ball.set('yell');
@@ -780,15 +823,16 @@ export class TucknrollMini extends Mini {
       targets: up, p: 1, duration: 520, ease: 'Sine.inOut',
       onUpdate: () => {
         ball.x = from + (seat - from) * up.p;
-        ball.lift = Math.sin(up.p * Math.PI) * 120 + up.p * (SEAT.high + 6 - R + 30);
+        ball.lift = Math.sin(up.p * Math.PI) * 120 + up.p * (fit.high + 6 - R + 30);
         ball.spin = up.p * Math.PI * 2;
       },
       onComplete: () => {
         ball.box.setVisible(false);
         for (const bird of ball.birds) bird.setVisible(false);
         const body = img(s, 0, 0, `tucknroll_sit_${ball.who}`);
-        const head = img(s, SIT.chin[0], SIT.chin[1], faceKey(s, ball.who, 'dazed')).setScale(SIT.head / FACE / TEX);
-        const box = this.prop(s.add.container(0, G - SEAT.high, [body, head]).setDepth(22), seat);
+        const sf = sitFit(ball.who);
+        const head = img(s, sf.chin[0], sf.chin[1], faceKey(s, ball.who, 'dazed')).setScale(sf.head / FACE / TEX);
+        const box = this.prop(s.add.container(0, G - fit.high, [body, head]).setDepth(22), seat);
         this.seats[ball.who] = box;
         box.setData('head', head);
         s.tweens.add({ targets: box, scaleY: { from: 0.86, to: 1 }, duration: 200, ease: 'Back.out' });
@@ -802,7 +846,7 @@ export class TucknrollMini extends Mini {
     const head = this.seats[who]?.getData('head') as Image | undefined;
     if (!head) return;
     applyArt(head, faceKey(this.scene, who, look));
-    head.setScale(SIT.head / FACE / TEX);
+    head.setScale(sitFit(who).head / FACE / TEX);
   }
 
   /** Both in their seats: the bell, the teacher, and Mom going by outside. */
@@ -831,7 +875,7 @@ export class TucknrollMini extends Mini {
   }
 
   private teacherMouth(): Point {
-    return { x: WAY.wall2 + ROOM.teacher - this.camX - 2, y: G - 2 - 172 };
+    return { x: WAY.wall2 + ROOM.teacher - this.camX - 2, y: G - 2 - ART[this.teacher.texture.key].h * 0.84 };
   }
 
   /** Outside the window, the Suburban goes by, and Mom is still laughing. */
@@ -901,20 +945,20 @@ export class TucknrollMini extends Mini {
     // the car
     if (this.spinning) {
       for (const w of this.wheels) w.rotation += 34 * dt;
-      if (Math.random() < 0.6) this.puff(this.scene.textures.exists('puff') ? 'puff' : 'tucknroll_drop', this.carX + SUB_AT.wheels[0][0] - 10, G - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
+      if (Math.random() < 0.6) this.puff(this.scene.textures.exists('puff') ? 'puff' : 'tucknroll_drop', this.carX + this.sub.wheels[0][0] - 10, G - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
     }
     if (this.carV > 0) {
       this.carV = Math.min(2000, this.carV + 1900 * dt);
       this.carX += this.carV * dt;
-      for (const w of this.wheels) w.rotation += (this.carV * dt) / SUB_AT.wheelR;
-      if (this.skid) this.skid.setScale(Math.min(260, this.carX + SUB_AT.wheels[0][0] - this.skidFrom) / ART.tucknroll_skid.w / TEX, 1 / TEX);
-      if (this.skid) this.props.find((p) => p.im === this.skid)!.x = Math.min(this.carX + SUB_AT.wheels[0][0], this.skidFrom + 260);
+      for (const w of this.wheels) w.rotation += (this.carV * dt) / this.sub.tyre;
+      if (this.skid) this.skid.setScale(Math.min(260, this.carX + this.sub.wheels[0][0] - this.skidFrom) / ART.tucknroll_skid.w / TEX, 1 / TEX);
+      if (this.skid) this.props.find((p) => p.im === this.skid)!.x = Math.min(this.carX + this.sub.wheels[0][0], this.skidFrom + 260);
     } else if (!this.spinning && this.stage === 'car') {
       const prev = this.car.getData('x') as number | undefined;
-      if (prev !== undefined) for (const w of this.wheels) w.rotation += (this.carX - prev) / SUB_AT.wheelR;
+      if (prev !== undefined) for (const w of this.wheels) w.rotation += (this.carX - prev) / this.sub.tyre;
     }
     this.car.setData('x', this.carX);
-    if (!this.carGone && this.carX - this.camX > this.W + SUB.w) {
+    if (!this.carGone && this.carX - this.camX > this.W + this.sub.w) {
       this.carGone = true;
       this.car.setVisible(false);
     }
@@ -952,7 +996,7 @@ export class TucknrollMini extends Mini {
       this.rollT += dt;
       for (const ball of [this.b, this.c]) {
         const desk = ROOM[ball.who];
-        if (!ball.seated && ball.x > WAY.wall2 + desk - SEAT.behind - 130) this.toSeat(ball, desk);
+        if (!ball.seated && ball.x > WAY.wall2 + desk - seatFit().behind - 130) this.toSeat(ball, desk);
       }
     }
     if (this.zip > 0 && !this.rung) this.rollT = Math.min(BELL, this.rollT + dt * 9);
@@ -984,7 +1028,7 @@ export class TucknrollMini extends Mini {
     // the page goes with Christian once he is out (and stops in the classroom, with both desks and the teacher on it)
     if (this.c.out) {
       let to = this.c.x - LEAD_AT * W;
-      if (this.stage === 'class' || this.stage === 'done') to = Math.min(to, WAY.wall2 + ROOM.stop);
+      if (this.stage === 'class' || this.stage === 'done') to = Math.min(to, WAY.wall2 + Math.min(ROOM.stop, ROOM.end - W));
       this.camX += (to - this.camX) * (1 - Math.exp(-dt * 7));
     }
     for (const st of this.strips) {

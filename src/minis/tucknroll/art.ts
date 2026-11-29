@@ -79,6 +79,14 @@ function sneaker(c: Ctx, x: number, y: number, w: number, h: number): void {
 export const BALL = { w: 80, h: 78, ax: 40, ay: 40, chin: [13, -6] as [number, number], head: 42 };
 /** Sitting at his desk, pinned where he sits on the chair, and his chin goes here from that. */
 export const SIT = { w: 80, h: 112, ax: 22, ay: 76, chin: [12, -66] as [number, number], head: 44 };
+/** What is written on the blackboard: the words, where (as fractions across and down the board's
+ *  green), how big, and in what colour of chalk. On the paper board and the photo's alike. */
+export const CHALK: [string, number, number, number, string][] = [
+  ['GOOD MORNING CLASS!', 0.5, 0.2, 34, 'rgba(250, 250, 240, 0.86)'],
+  ['A B C   1 2 3', 0.3, 0.52, 30, 'rgba(250, 250, 240, 0.8)'],
+  ['SCHOOL STARTS AT 8:00', 0.72, 0.62, 20, 'rgba(255, 215, 215, 0.88)'],
+];
+
 /** A paper head is drawn as big as a face from the set, and pinned at its chin the same way. */
 export const PAPER_HEAD = { w: 64, h: 80 };
 /** The crossing guard's hand, from her feet, and the middle of her sign from her hand. */
@@ -657,14 +665,12 @@ function classroom(scene: Phaser.Scene): void {
   }, { border: 0, ax: 0, ay: 0 });
 
   // the blackboard, and what is on it
-  const bw = 560, bh = 160;
+  const bw = 810, bh = 260;
   makePaperArt(scene, 'tucknroll_board', bw, bh, (c) => {
     shape(c, () => rr(c, 0, 0, bw, bh, 4), 'brown', 'rgba(200, 150, 90, 0.35)');
     flat(c, () => rr(c, 8, 8, bw - 16, bh - 26, 2), 'black', 'rgba(20, 60, 40, 0.55)');
     shape(c, () => rr(c, 4, bh - 16, bw - 8, 10, 2), 'brown');
-    hand(c, 'GOOD MORNING CLASS!', bw * 0.38, 42, 26, 'rgba(250, 250, 240, 0.85)');
-    hand(c, 'A B C   1 2 3', bw * 0.3, 92, 24, 'rgba(250, 250, 240, 0.8)');
-    hand(c, 'SCHOOL STARTS AT 8:00', bw * 0.7, 98, 16, 'rgba(255, 220, 220, 0.85)');
+    for (const [text, x, y, size, colour] of CHALK) hand(c, text, x * bw, y * bh, size, colour);
     shape(c, () => rr(c, 60, bh - 18, 20, 6, 2), 'white');
   }, { border: 2.2, ax: 0, ay: 0 });
 

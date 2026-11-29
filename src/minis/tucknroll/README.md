@@ -112,43 +112,60 @@ way and how big (`SPECS`, `COURSE`), and where (`WAY` in `layout.ts`).
 
 ## Pictures
 
-Everything is cut paper for now (`art.ts`), but what the game borrows:
-the street of houses from the paper route (`houses`), the road and the
-pavement (`asphalt`, `sidewalk`, `lawn`, the road lines), the hallway photo
-from the bully's locker (`hallway`), the bluebirds and the puffs of smoke,
-the words BONK, SMACK, CRASH and SPLAT, and everybody's faces: Stephanie's
-calm, talking, smug, yell and laugh, and Christian's and Branson's calm, worried,
-shocked, yell, ouch, dazed, disgusted, laugh, smug, smile and cry. Nothing
-new is needed of them.
+**Every picture is a photo now**, but the few meant to stay paper. The owner
+made TR1 to TR11 from the prompts below with Gemini Spark (29 November 2026,
+in his Drive: "Home Movie Assets", "Tuck n Roll"), and `cut.py` cut them. They
+are kept as they came in `art-src/games/tucknroll` (`TR1-suburban.jpg` and so
+on), with Adobe's answers beside them (`-cutout.png`, the background off;
+`-headmask.png`, a boy's head selected; `TR4-guard-signmask.png`, the STOP
+sign). What went to Adobe is each boy by himself, cut off his sheet and made
+twice the size (`PEOPLE` in `cut.py`; `cut.py send <folder>` writes them out
+again), and the other sheets whole. Adobe could not find the heads of the
+boys sitting down by themselves, so those two were selected on the whole of
+TR3 (`TR3-sitting-headmask-left.png`, `-right.png`), and `cut.py` brings each
+to the boy's own picture. TR5 and TR6 are places, and went nowhere.
 
-What the prompts below would replace, with the key each becomes (`PIECES`
-in `index.ts`, cut by `cut.py`, as in the other games):
+Where each photo is held, how big it is drawn and where a chin goes is
+written by `cut.py` into `cut.ts`; `fit.ts` hands the game those numbers, or
+the paper stand-in's where a photo has not come (a page that cannot fetch
+its pictures plays in paper, and plays the same).
 
 | Prompt | What it is in the game |
 | --- | --- |
-| TR1 | `tucknroll_sub` (Light Pewter Metallic), and its back door cut out of it as a piece of its own (`tucknroll_sub_door`), with the doorway behind it darkened. Its own wheels: the paper ones that turn are left off. |
-| TR2 | `tucknroll_ball_christian`, `tucknroll_ball_branson`, heads off |
-| TR3 | `tucknroll_sit_christian`, `tucknroll_sit_branson`, heads off |
-| TR4 | `tucknroll_guard` and `tucknroll_stop` (the sign cut from her hand) |
-| TR5 | `tucknroll_school` (a strip) |
-| TR6 | `tucknroll_room` (a strip) and `tucknroll_board` |
+| TR1 | `tucknroll_sub`, with its back door cut out of it by its outline as a piece of its own (`tucknroll_sub_door`, which swings open) and the doorway behind darkened, with the back of the seat in it; and one of its own wheels, round, cut out to turn over the ones in the picture (`tucknroll_wheel`). The heads in its windows are cut off at the foot of each window, so that they are inside it. |
+| TR2 | `tucknroll_ball_christian`, `tucknroll_ball_branson`, heads off. Each turns round the middle of all of him, and is as big as a ball 74 across. |
+| TR3 | `tucknroll_sit_christian`, `tucknroll_sit_branson`, heads off, held where they sit, at the size that puts the seat 44 above the floor. |
+| TR4 | `tucknroll_guard`, and her STOP sign by itself (`tucknroll_stop`), held at her grip on its handle, drawn half as big again as it is in her hand, and spun when somebody hops into it |
+| TR5 | `tucknroll_school`: from the roof to the foot of the walls, beside itself turned round, so that it repeats |
+| TR6 | `tucknroll_room`: the whole front wall, with its own board (the game writes on it in chalk); the calendar, the weather, the numbers and the wall clock painted out with the plain wall, where the window goes (and the game has its own clock); the floor made deeper with the same floor turned over under it |
 | TR7 | `tucknroll_kid0` to `tucknroll_kid3` |
-| TR8 | `tucknroll_mate0`, `tucknroll_mate1` |
+| TR8 | `tucknroll_mate0`, `tucknroll_mate1`, held where they sit |
 | TR9 | `tucknroll_teacher`, `tucknroll_teacher_point` |
-| TR10 | `tucknroll_sign` (lettered by the game), `tucknroll_backpack`, `tucknroll_can`, `tucknroll_sprinkler`, `tucknroll_flag` |
-| TR11 | `tucknroll_bucket`, `tucknroll_wetfloor`, `tucknroll_table`, `tucknroll_desk`, `tucknroll_chair` |
+| TR10 | `tucknroll_sign` (lettered PLACER ELEMENTARY by the game, in the blue of it), `tucknroll_backpack`, `tucknroll_can`, `tucknroll_sprinkler`, `tucknroll_flag` |
+| TR11 | `tucknroll_bucket` (sized by the bucket; the mop sticks up out of it), `tucknroll_wetfloor`, `tucknroll_table` (by the underside of its top), `tucknroll_desk` (its top as high as a boy's hand rests), `tucknroll_chair` (by its seat; it faced the other way, and is turned round) |
 
-Meant to stay paper: the walls in cross-section and their doors, the clock
-and the bell, the crosswalk, the puddle, the spray, the skid marks, the
-window and what is seen through it, the books, the tardy slip, and the words.
+The classroom was laid out again round the photo of its wall: the desks
+under the board, the teacher at its right-hand end, the window where the
+posters were (`ROOM` in `layout.ts`).
+
+Still paper, and meant to be: the walls in cross-section and their doors,
+the clock and the bell, the crosswalk, the kerb, the puddle, the spray, the
+skid marks, the window and what is seen through it, the books, the tardy
+slip, and the words. What the game borrows: the street of houses from the
+paper route (`houses`), the road and the pavement (`asphalt`, `sidewalk`,
+`lawn`, the road lines), the hallway photo from the bully's locker
+(`hallway`), the bluebirds and the puffs of smoke, the words BONK, SMACK,
+CRASH and SPLAT, and everybody's faces: Stephanie's calm, talking, smug,
+yell and laugh, and Christian's and Branson's calm, worried, shocked, yell,
+ouch, dazed, disgusted, laugh, smug, smile and cry.
 
 ### The prompts
 
-All eleven in one go, for Gemini Spark, which makes them and saves them in
+All eleven in one go, for Gemini Spark, which made them and saved them in
 the owner's Drive, in "Home Movie Assets", in a folder of their own called
 "Tuck n Roll" (each file named by its code, "TR1 The Suburban.png" and so on).
-When they are there, they go in `art-src/games/tucknroll` as they came, and
-through Adobe and `cut.py` (`docs/cutting.md`).
+From there they went into `art-src/games/tucknroll`, and through Adobe and
+`cut.py` (`docs/cutting.md`).
 
 The two boys are generated whole and their heads are taken off: their own
 faces from the set go on at the chin. The backgrounds are plain so that

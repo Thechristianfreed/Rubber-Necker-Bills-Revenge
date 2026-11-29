@@ -73,18 +73,24 @@ export const WAY = {
 };
 
 /** In the classroom, from its door: the desks (Branson's, and then Christian's, which is further in),
- *  the two other children's, the blackboard, the window, and the teacher. */
+ *  the two other children's, the blackboard (its top left; the photo of the room has its own board
+ *  there), the window (its top left), and the teacher. Where the floor meets the wall. */
 export const ROOM = {
-  branson: 360,
-  christian: 570,
-  mates: [150, 790] as number[],
-  board: [262, 822] as V,
-  window: [886, 1106] as V,
-  teacher: 852,
-  /** How far in the page stops going with them, and how far the room goes on. */
-  stop: 250,
-  end: 1500,
+  branson: 600,
+  christian: 820,
+  mates: [180, 390] as number[],
+  board: [340, 33] as V,
+  window: [1170, 104] as V,
+  teacher: 1060,
+  /** How far in the page stops going with them (less, on a page so wide that it would show past the
+   *  end of the room), and how far the room goes on. */
+  stop: 515,
+  end: 1493,
+  floorLine: 430,
 };
+
+/** The school's front, behind the lawn: how tall it is drawn. */
+export const SCHOOL_TALL = 210;
 
 /** A desk and its chair: the top of the seat is this high, and a boy sitting in it has his seat
  *  this far behind the desk's front legs. */
