@@ -44,7 +44,7 @@ What goes on the address:
 | `?auto` | the game plays itself, carefully |
 | `?auto=clumsy` | it plays itself badly, and finds the other endings |
 | `&level=street` (or `highway`, `locker`, `sleepover`) | straight into that level |
-| `&level=minis` | straight into Home Movies |
+| `&level=minis` | straight into Home Movies: the shelf, where a bot takes every tape in turn |
 | `&mini=sand` (or the id of any other: `workout`, `phone`, `bop`, `bat`, `golf`, `ownbasket`, `favorite`, `papillon`, `veggies`, `homecoming`, `ride`, `catbath`, `fight`) | only that quick game |
 
 The game is 540 tall and between 880 and 1240 wide, depending on the
@@ -77,8 +77,8 @@ above; `<outPrefix>` is where the pictures go, and the start of their names.
 | `mini_strip.cjs <base url> <outDir> <mini> [bot] [width] [step]` | The whole of one quick game, a frame every `step` seconds. For a game with no list yet, and for finding where something goes wrong. |
 | `mini_by_hand.cjs <base url> <outPrefix> <mini> <width> "<condition>"...` | One quick game with nobody at the controls. |
 | `bat_lose.cjs <base url> <out.png>` | Payback's losing ending, which neither bot reaches. |
-| `tape_whole.cjs <base url> <out.png> [bot] [width]` | The whole tape: which games came up, how it ended, and every error and every file that failed to load. Run it before publishing. |
-| `skip_test.cjs <base url> <outPrefix>` | The SKIP tag, by real taps, through to the end of the tape. |
+| `tape_whole.cjs <base url> <out.png> [bot] [width]` | The whole shelf: the bot takes every tape off it in turn. Which games came up, how each went, and every error and every file that failed to load. Run it before publishing. |
+| `back_test.cjs <base url> <outPrefix>` | The shelf by real taps: a tape picked, BACK on its card and in the middle of a game, and LEVELS. |
 | `textures.cjs <base url> <out.json>` and `textures.cjs --diff <before> <after>` | A fingerprint of every picture the game has made, to take before a change and again after: proof that no picture that was already there has been touched. |
 
 **The levels**

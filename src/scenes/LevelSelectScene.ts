@@ -72,7 +72,7 @@ export class LevelSelectScene extends Phaser.Scene {
     const tape = img(this, W / 2 - 110, H - 24, 'tape_m');
     tape.setScale(tape.scale * 1.3, tape.scale);
     written(this, W / 2 - 110, H - 24, 'Tap a level to play', 18);
-    // a video cassette at the side: the quick games, one after another
+    // a video cassette at the side: the shelf of quick games
     const cassette = img(this, W - 124, H - 46, 'cassette').setRotation(-0.04);
     this.tweens.add({ targets: cassette, scale: cassette.scale * 1.05, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     sound.loadMusic('minis');

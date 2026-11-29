@@ -84,8 +84,8 @@ that.
 - **Testing:** test what changed, not the whole game. The game plays itself:
   `?auto` or `?auto=clumsy`, with `&level=street|highway|locker|sleepover|minis`
   and `&mini=<id>`. Then show the owner screenshots. The scripts that do it
-  are in `tools/test` (`docs/testing.md`). Home Movies has a SKIP tag (top
-  left) for the owner's own testing, for now.
+  are in `tools/test` (`docs/testing.md`). Home Movies is a shelf of tapes,
+  one per game, and a BACK tag (top left) leaves a game for the shelf.
 - **Sound:** measure what actually comes out (`tools/test/listen.cjs`), never
   just that the code ran: quiet effects have slipped through that way. Level
   short sounds by their loudest 40 ms, not their peak.

@@ -1,8 +1,9 @@
 // usage: node tools/test/tape_whole.cjs <base url> <out.png> [bot] [width]
 // The whole of Home Movies playing itself, at the narrowest the game goes (880) unless
-// told otherwise: which games came up, in what order, how it ended, and every error,
-// counting any file that did not load. Run it on the built page (dist-single), where
-// the sound files are. The picture is of the end of the tape.
+// told otherwise: the bot takes every tape off the shelf in turn, plays it, and comes back
+// to the shelf for the next. Says which games came up, in what order, how each went, and
+// every error, counting any file that did not load. Run it on the built page (dist-single),
+// where the sound files are. The picture is of the shelf at the end, with every mark on it.
 const { open, auto, tally } = require('./lib.cjs');
 (async () => {
   const [base, out, bot = '', width = '880'] = process.argv.slice(2);
@@ -10,9 +11,10 @@ const { open, auto, tally } = require('./lib.cjs');
   await page.waitForFunction(() => window.__rn && window.__rn.scene.key === 'minis', null, { timeout: 40000 });
   const seen = [], t0 = Date.now();
   for (;;) {
-    const now = await page.evaluate(() => ({ state: window.__rn.state, mini: window.__rn.playing }));
+    const now = await page.evaluate(() => ({ state: window.__rn.state, mini: window.__rn.playing, done: window.__rn.done }));
     if (now.mini && seen[seen.length - 1] !== now.mini) seen.push(now.mini);
-    if (now.state === 'over' || Date.now() - t0 > 300000) break;
+    // (about 35 seconds a game, so this is room for twenty-five)
+    if (now.done || now.state === 'over' || Date.now() - t0 > 900000) break;
     await page.waitForTimeout(500);
   }
   await page.waitForTimeout(1500);
