@@ -25,9 +25,10 @@ module.exports = (bot) => [
   ] : [
     ['13-first-pill', "m.stage === 'sling' && m.flight && m.shots === 1 && m.flight.x > m.christian.box.x - 80"],
     ['14-gulp', "m.beat === 'gulp1'"],
+    ['14b-opossums', "said('OPOSSUMS')"],
     ['15-vyvanse', "m.stage === 'sling' && m.hits === 1 && m.aiming"],
     ['16-focus', "m.beat === 'typing' && m.bits.length > 4"],
-    ['17-good', "m.beat === 'good' && said('NOW THAT')"],
-    ['18-alphabetized', "said('ALPHABETIZED')"],
+    ['17-spreadsheet', "m.beat === 'here' && said('EXCEL') && m.said.some((b) => b.left < 2.6)"],
+    ['18-good', "m.beat === 'good' && said('NOW THAT') && m.said.some((b) => b.left < 1.6)"],
   ]),
 ];

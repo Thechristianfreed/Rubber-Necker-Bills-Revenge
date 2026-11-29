@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Doll, Look, doll } from '../../art/fight';
 import { Paper, cutText, fillPaper, glued, makePaperArt, makeWord, strokePaper } from '../../art/paper';
 import { Ctx, circle, ellipse, makeArt, poly, rr } from '../../art/sticker';
-import { BRANSON, Body, CHRISTIAN, COOLER, DAN, DESK, DIAL, DOOR, LOW, MAP, PART, WIFE } from './layout';
+import { BRANSON, Body, CHRISTIAN, COOLER, DAN, DESK, DIAL, DOOR, LOW, MAP, PART } from './layout';
 
 /** The paper stand-ins for "Cubicle prison": what is on the page until there is a
  *  photo (a photo registered under the same key in index.ts takes its place).
@@ -33,7 +33,6 @@ function seeded(seed: number): () => number {
 }
 
 const DARK = '#241a14';
-const STEEL = 'rgba(255, 255, 255, 0.42)';
 const BRASS = 'rgba(150, 90, 10, 0.3)';
 
 // ---- the office -------------------------------------------------------------------------------
@@ -277,36 +276,6 @@ function office(scene: Phaser.Scene): void {
       fillPaper(c, 'black');
     });
   }, { border: 1.2, ax: 7, ay: 7 });
-}
-
-// ---- Dan's wife ---------------------------------------------------------------------------------
-
-/** Ms. Elevator Controls: a stainless steel elevator control panel, its pipes, and her green dress.
- *  Held at the foot of the dress. (The photo of her takes this one's place.) */
-function wife(scene: Phaser.Scene): void {
-  const { w, h } = WIFE, [l, t, r, b] = WIFE.display;
-  makePaperArt(scene, 'cubicle_wife', w, h, (c) => {
-    glued(c, () => {
-      for (const [x, pw] of [[22, 6], [38, 11], [62, 6]]) { box(c, x, 0, pw, 52, 'grey'); wash(c, STEEL); }
-      rr(c, 6, 48, w - 12, 172, 3);
-      fillPaper(c, 'grey');
-      wash(c, STEEL);
-    });
-    box(c, l * w, t * h, (r - l) * w, (b - t) * h, 'black');
-    wash(c, 'rgba(20, 40, 120, 0.5)');
-    for (const [x, y] of [[30, 140], [56, 140], [30, 166], [56, 166]]) {
-      circle(c, x, y, 5);
-      fillPaper(c, 'black');
-    }
-    // the dress, hung on by its straps
-    glued(c, () => {
-      strokePaper(c, [24, 178, 26, 206], 'green', 3);
-      strokePaper(c, [66, 176, 64, 206], 'green', 3);
-      poly(c, [20, 204, 70, 204, 76, 250, 70, 300, 62, h, 26, h, 18, 300, 13, 250]);
-      fillPaper(c, 'green');
-      wash(c, 'rgba(210, 245, 210, 0.42)');
-    });
-  }, { border: 2, ax: w / 2, ay: h });
 }
 
 // ---- the people ---------------------------------------------------------------------------------
@@ -695,7 +664,6 @@ function words(scene: Phaser.Scene): void {
 
 export function buildArt(scene: Phaser.Scene): void {
   office(scene);
-  wife(scene);
   people(scene);
   things(scene);
   aerial(scene);

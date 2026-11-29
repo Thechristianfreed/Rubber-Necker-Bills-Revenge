@@ -1,6 +1,5 @@
 import { Doll } from '../../art/fight';
-import { ART, FROM } from '../../art/sticker';
-import { CUT } from './cut';
+import { FROM } from '../../art/sticker';
 
 /** Where things are in "Cubicle prison": what the art and the game both have to agree
  *  on. Everything is in the game's own pixels (the page is 540 tall, and 880 to 1240
@@ -8,8 +7,8 @@ import { CUT } from './cut';
  *
  *  Each person is a body and a head apart. The bodies are paper until there are photos
  *  of them; the heads are the brothers' own faces (everybody's set) and Dan's, cut from
- *  the photo the owner sent. Dan's body and his wife are that photo already: where a
- *  photo has taken a stand-in's place, its numbers come from cut.ts (cut.py writes it). */
+ *  the photo the owner sent. Dan's body is that photo already: where a photo has taken a
+ *  stand-in's place, its numbers come from cut.ts (cut.py writes it). */
 
 export type V = [number, number];
 
@@ -46,9 +45,8 @@ export function plan(W: number) {
     cx,
     chair: cx - 40,
     desk: cx + 40,
-    door: W - 172,
-    dan: W - 264,
-    wife: W - 60,
+    door: W - 120,
+    dan: W - 212,
     lights: [W * 0.2, W * 0.5, W * 0.8],
   };
 }
@@ -162,10 +160,6 @@ export const DAN: Body = {
   },
 };
 
-/** His wife, Ms. Elevator Controls, in paper: how big, and where her display is (left, top,
- *  right, bottom, as fractions of her). The photo of her says its own. */
-export const WIFE = { w: 88, h: 352, display: [0.33, 0.255, 0.66, 0.293] as [number, number, number, number] };
-
 // ---- the map ------------------------------------------------------------------------------------
 
 /** The office from the air, with the dump on three sides of it: how big the picture is, and
@@ -188,13 +182,3 @@ export function bodyOf(who: string, pose: string): { key: string; chin: V; tilt:
   const b = (who === 'christian' ? CHRISTIAN : BRANSON)[pose];
   return { key: `cubicle_${who}_${pose}`, chin: b.chin, tilt: b.tilt };
 }
-
-/** Where her display is on her, from where she is held (the foot of her dress), and how big. */
-export function displayOn(): { x: number; y: number; w: number; h: number } {
-  const a = ART.cubicle_wife;
-  const [l, t, r, b] = isPhoto('wife') ? (CUT.wife.display as [number, number, number, number]) : WIFE.display;
-  return { x: (l - 0.5) * a.w, y: -a.h + t * a.h, w: (r - l) * a.w, h: (b - t) * a.h };
-}
-
-/** How tall she is drawn (the pipes up out of the top of her go on to the ceiling). */
-export const wifeTall = (): number => ART.cubicle_wife.h;

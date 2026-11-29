@@ -8,8 +8,7 @@ import { label, tape } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { FACE, face } from '../shared/people';
 import {
-  CEIL, CHRISTIAN, COOLER, DAN_Y, DESK, DIAL_Y, FEET, GRIP, HEAD, MAP, MIDDLE, PART, PRONGS, Plan, SEAT_Y, SKIRT, bodyOf, displayOn, plan,
-  wifeTall,
+  CEIL, CHRISTIAN, COOLER, DAN_Y, DESK, DIAL_Y, FEET, GRIP, HEAD, MAP, MIDDLE, PART, PRONGS, Plan, SEAT_Y, SKIRT, bodyOf, plan,
 } from './layout';
 import { SOUNDS } from './sounds';
 
@@ -25,9 +24,9 @@ const CANNOT = 'CHRISTIAN CANNOT STAY IN HIS SEAT.';
 const MUST = 'BRANSON MUST HELP.';
 /** Christian, wherever he has got to, when it is next to Dan. (Made up: the owner's to put right.) */
 const HI_DAN = 'HI DAN!';
-/** Christian, chained to his chair and still going. (Made up.) */
+/** Christian, chained to his chair and still going: the first is the owner's, and is the first he says. (The rest are made up.) */
 const CHATTER = [
-  'DID YOU KNOW AN OCTOPUS HAS THREE HEARTS?',
+  'DID YOU KNOW OPOSSUMS CAN\'T GET RABIES?...',
   'WAIT, WHAT IF WE...',
   'OOH, IS THAT A FLY?',
   'WE SHOULD START A PODCAST!',
@@ -36,7 +35,8 @@ const CHATTER = [
   'I HAVE A GREAT IDEA FOR AN APP.',
 ];
 const SLOWER = '...WAIT. WHAT WAS I SAYING?';
-const ALSO = 'ALSO, I ALPHABETIZED THE DUMP.';
+/** ...and once he is working, handing Dan a printout (the owner's words). */
+const HERE = 'HERE I DID THAT EXCEL SPREADSHEET ON THE REPORTS FOR ALPHABETIZING YOUR REPORT ABOUT THE REPORTING TOOL.';
 /** Dan, as his temper goes up a floor at a time (he never stops smiling), and at the end. (Made up.) */
 const DAN_SAYS: Record<number, string> = { 3: 'CHRISTIAN?', 5: 'BRANSON. HANDLE IT.', 7: 'I\'M NOT MAD.', 9: 'I AM VERY CALM.' };
 const DAN_HIT = 'BRANSON!';
@@ -148,9 +148,8 @@ class Person {
  *  and Christian is off. Tap him to tackle him; tap fast to wrestle him into his chair;
  *  go round and round him to chain him to it; and then, with an office slingshot, pull
  *  back and let go to get his Adderall, and then his Vyvanse, into his mouth. Dan's
- *  temper goes up a floor at a time all the while, on the dial over his door (and on
- *  his wife, Ms. Elevator Controls, who is an elevator's control panel in a green
- *  dress): at the top, he fires them both, onto the dump.
+ *  temper goes up a floor at a time all the while, on the dial over his door: at the
+ *  top, he fires them both, onto the dump.
  *
  *  There is no clock but Dan (`timed = false`). */
 export class CubicleMini extends Mini {
@@ -178,8 +177,6 @@ export class CubicleMini extends Mini {
   danHead?: Image;
   private chair?: Image;
   private needle?: Image;
-  private display?: Phaser.GameObjects.Text;
-  private displayW = 30;
   private shade?: Phaser.GameObjects.Rectangle;
   private lights: { on: Image; glow: Image }[] = [];
   private flickerIn = 3;
@@ -241,6 +238,7 @@ export class CubicleMini extends Mini {
   private bobBig = 1;
   private chatterIn = 0;
   private saying?: Box;
+  private lines = 0;
   private talkIn = 0;
   private hold = 0;
 
@@ -346,25 +344,6 @@ export class CubicleMini extends Mini {
     this.keep(img(s, P.door, SKIRT + 2, 'cubicle_door').setDepth(3));
     this.keep(img(s, P.door, DIAL_Y, 'cubicle_dial').setDepth(3.2));
     this.needle = this.keep(img(s, P.door, DIAL_Y, 'cubicle_needle').setDepth(3.3));
-
-    // Ms. Elevator Controls, with her pipes going on up into the ceiling, and her display
-    const foot = FEET - 6, top = foot - wifeTall(), ww = ART.cubicle_wife.w;
-    const pipes = this.keep(s.add.graphics().setDepth(3.4));
-    for (const [k, pw] of [[0.285, 5], [0.49, 10], [0.8, 5]]) {
-      const x = P.wife + (k - 0.5) * ww;
-      pipes.fillStyle(0x9ea2a8, 1);
-      pipes.fillRect(x - pw / 2, CEIL - 4, pw, top - CEIL + 30);
-      pipes.fillStyle(0xffffff, 0.35);
-      pipes.fillRect(x - pw / 2 + 1, CEIL - 4, Math.max(1, pw / 4), top - CEIL + 30);
-    }
-    this.keep(img(s, P.wife, foot, 'cubicle_wife').setDepth(3.5));
-    const d = displayOn();
-    this.keep(s.add.rectangle(P.wife + d.x, foot + d.y, d.w, d.h, 0x0a1024).setOrigin(0, 0).setDepth(3.6));
-    this.display = this.keep(s.add.text(P.wife + d.x + d.w / 2, foot + d.y + d.h / 2, '', {
-      fontFamily: 'Courier New, monospace', fontSize: `${Math.max(7, Math.round(d.h * 0.78))}px`, color: '#7fd0ff', fontStyle: 'bold',
-    }).setOrigin(0.5).setDepth(3.7));
-    this.displayW = d.w * 0.92;
-    this.showFloor();
 
     // his cubicle, the cooler, Dan behind his low wall, and the two of them
     this.keep(img(s, P.cx, PART.foot, 'cubicle_partition').setDepth(6));
@@ -849,19 +828,34 @@ export class CubicleMini extends Mini {
       this.draining = true;
       this.typing(14);
     });
-    this.after(2.6, () => {
+    this.after(2.4, () => {
+      this.beat = 'here';
+      this.chatter(HERE, 3.4, 90, -110, 16);
+      this.handOver();
+    });
+    this.after(5.9, () => {
       this.beat = 'good';
       this.say({ x: P.dan, y: DAN_Y - 14 }, DAN_GOOD, 2.2, -120, -50);
       b.set('stand', 'laugh');
     });
-    this.after(4.0, () => {
-      this.chatter(ALSO, 2.0, 60, -90);
-      b.face('smug');
-    });
-    this.after(6.2, () => {
+    this.after(7.3, () => b.face('smug'));
+    this.after(8.4, () => {
       this.stage = 'done';
       this.host.finish(true);
     });
+  }
+
+  /** A printout, off his desk and across to Dan, who keeps hold of it. */
+  private handOver(): void {
+    const s = this.scene, from = { x: this.P.desk + 90, y: DESK.top - 70 }, to = { x: this.P.dan + 24, y: DAN_Y + 96 };
+    const sheet = this.keep(img(s, from.x, from.y, 'cubicle_sheet').setDepth(9.5));
+    sheet.setScale(sheet.scale * 1.6);
+    const k = { t: 0 };
+    s.tweens.add({
+      targets: k, t: 1, duration: 700, ease: 'Sine.inOut',
+      onUpdate: () => sheet.setPosition(from.x + (to.x - from.x) * k.t, from.y + (to.y - from.y) * k.t - Math.sin(k.t * Math.PI) * 90).setRotation(k.t * 6.6),
+    });
+    sound.whoosh();
   }
 
   /** Typing, very fast, and the paper flying off his desk. */
@@ -883,7 +877,6 @@ export class CubicleMini extends Mini {
     while (Math.floor(this.anger) > this.floor) {
       this.floor++;
       SOUNDS.ding(this.floor);
-      this.showFloor();
       const line = DAN_SAYS[this.floor];
       if (line && this.floor < TOP) this.say({ x: this.P.dan, y: DAN_Y - 14 }, line, 1.5, -110, -40);
     }
@@ -898,7 +891,6 @@ export class CubicleMini extends Mini {
     this.hideBar();
     this.aiming = '';
     this.band?.clear();
-    this.showFloor('ROOF');
     if (this.cloud?.active) {
       this.cloud.destroy();
       for (const h of this.cloudHeads) h.destroy();
@@ -1120,14 +1112,6 @@ export class CubicleMini extends Mini {
     this.bits.push({ im, vx, vy, spin: (Math.random() - 0.5) * 6, life, drop });
   }
 
-  /** What her display says: the floor his temper has got to. */
-  private showFloor(what = this.floor ? String(this.floor) : 'G'): void {
-    const d = this.display;
-    if (!d) return;
-    d.setText(`FLOOR: ${what}`).setScale(1);
-    d.setScale(Math.min(1, this.displayW / d.width));
-  }
-
   /** The dial over Dan's door, and the redness of his face, from his temper. */
   private setNeedle(): void {
     this.needle?.setRotation(-Math.PI + (Math.min(this.anger, TOP) / TOP) * Math.PI);
@@ -1179,7 +1163,6 @@ export class CubicleMini extends Mini {
       while (this.floor > Math.ceil(this.anger) && this.floor > 0) {
         this.floor--;
         SOUNDS.ding(this.floor, true);
-        this.showFloor();
       }
     }
     if (this.needle) this.setNeedle();
@@ -1330,7 +1313,7 @@ export class CubicleMini extends Mini {
     this.chatterIn -= dt;
     if (this.chatterIn <= 0 && this.hold <= 0) {
       this.chatterIn = (1.7 + Math.random() * 0.6) / Math.max(0.4, this.bobRate);
-      this.chatter(Phaser.Utils.Array.GetRandom(CHATTER), 1.4, 110, -80, 17);
+      this.chatter(this.lines++ ? Phaser.Utils.Array.GetRandom(CHATTER) : CHATTER[0], 1.6, 110, -80, 17);
       SOUNDS.chatter();
     }
   }

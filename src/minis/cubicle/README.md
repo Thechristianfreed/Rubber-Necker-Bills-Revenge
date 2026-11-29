@@ -29,6 +29,10 @@ office, east of it, and south of it, down to Fruitridge Road), and a photo of
 Dan in a navy suit standing beside an elevator's stainless-steel control panel
 that has a green dress hung on it: his wife, Ms. Elevator Controls.
 
+She was in the game at first, on the wall by Dan's door, and the owner had her
+taken out (29 November 2026): "it serves no narrative purpose". Adobe's
+selection of her is still beside the photo, and nothing is cut from it.
+
 The photo of Dan is in the game (`art-src/games/cubicle/DAN-dan-and-wife.jpg`,
 and what Adobe made of it beside it). The two maps are not: they are Google's
 pictures. The map in the game is drawn from them, in paper (the office park,
@@ -37,6 +41,12 @@ the dump in mountains on the three sides he drew), until a picture of it is
 made from the prompt below.
 
 **By itself:** https://claude.ai/artifact/Wv2C4rzbqdNVpVaHccY45R (built with `node tools/make_preview.mjs <out>/cubicle.html --only cubicle`, and published from the same file each time, which keeps the address).
+
+**In the owner's words** (29 November 2026), and so not to be changed: the first
+thing Christian says once he is chained down, "DID YOU KNOW OPOSSUMS CAN'T GET
+RABIES?...", and what he says to Dan once he is working, as he hands him a
+printout: "HERE I DID THAT EXCEL SPREADSHEET ON THE REPORTS FOR ALPHABETIZING
+YOUR REPORT ABOUT THE REPORTING TOOL."
 
 **What is made up, and is the owner's to put right:**
 
@@ -49,18 +59,18 @@ made from the prompt below.
 - that the office slingshot is two yellow pencils taped into a Y with a red
   rubber band;
 - that Dan's temper goes up a floor at a time, like an elevator: on a dial
-  over his door (G to 9, and then the red) and on his wife's little display,
-  with an elevator's bell at every floor; and that when it gets to the top he
-  fires them both, and they are flung out onto the dump;
+  over his door (G to 9, and then the red), with an elevator's bell at every
+  floor; and that when it gets to the top he fires them both, and they are
+  flung out onto the dump;
 - that Dan never stops smiling (his photo is a smile) and only goes redder,
   and what he says on the way up: "CHRISTIAN?", "BRANSON. HANDLE IT.", "I'M
   NOT MAD.", "I AM VERY CALM.", "BRANSON!" when a pill hits him, "YOU'RE BOTH
-  FIRED!", and "NOW THAT'S WHAT I LIKE TO SEE." when Christian gets to work;
-- Christian's "OOH!" at a fly, his "HI DAN!" when he gets near him, everything
-  he chatters chained to his chair ("DID YOU KNOW AN OCTOPUS HAS THREE
-  HEARTS?" and the rest, at the top of `CubicleMini.ts`), "...WAIT. WHAT WAS I
-  SAYING?" after the first pill, and "ALSO, I ALPHABETIZED THE DUMP." at the
-  end;
+  FIRED!", and "NOW THAT'S WHAT I LIKE TO SEE." when Christian hands him the
+  spreadsheet;
+- Christian's "OOH!" at a fly, his "HI DAN!" when he gets near him, the rest of
+  what he chatters chained to his chair after the opossums ("WE SHOULD START A
+  PODCAST!" and the others, at the top of `CubicleMini.ts`), and "...WAIT. WHAT
+  WAS I SAYING?" after the first pill;
 - the poster of a window on the wall of the room that has none, the water
   cooler, the TPS report pinned to his cubicle, and the bottle of Vyvanse with
   his name on it.
@@ -76,8 +86,8 @@ DUMP. ON THREE SIDES." (a tag on each). Down onto the pin, and in.
 
 **The office.** The lights come on the way fluorescent lights do, and do not
 stop buzzing, pulsing and now and then flickering. Christian at his desk,
-typing; Branson by the water cooler; Dan behind the low wall by his door, and
-his wife on the wall beside it. "CHRISTIAN CANNOT STAY IN HIS SEAT." A fly.
+typing; Branson by the water cooler; Dan behind the low wall by his door.
+"CHRISTIAN CANNOT STAY IN HIS SEAT." A fly.
 "OOH!" BOING: he is out of his chair.
 
 1. **Tackle him.** He is all over the office: dancing on his desk, crouched on
@@ -92,7 +102,8 @@ his wife on the wall beside it. "CHRISTIAN CANNOT STAY IN HIS SEAT." A fly.
    every half a turn is another turn of chain, five of them. Stop, and he
    wriggles out of one. Then the padlock: CLICK.
 3. **Dose him.** He is chained down and still going: rolling his chair about,
-   bouncing, and talking without a breath. Branson has the office slingshot.
+   bouncing, and talking without a breath ("DID YOU KNOW OPOSSUMS CAN'T GET
+   RABIES?..."). Branson has the office slingshot.
    **Press anywhere and pull back, and let go**: dots show where the pill will
    go. Into his mouth (GULP) and it counts; off his face (PLINK), onto the
    floor (MISSED), or into Dan (BONK) and it does not, and Dan's temper goes up
@@ -100,7 +111,9 @@ his wife on the wall beside it. "CHRISTIAN CANNOT STAY IN HIS SEAT." A fly.
 
 Then he stops, stares, turns to his computer and types faster than anybody
 has ever typed, paper flying off his desk (FOCUS!), and Dan's temper comes
-all the way back down to G, a bell at every floor.
+all the way back down to G, a bell at every floor. A printout sails across to
+Dan: "HERE I DID THAT EXCEL SPREADSHEET ON THE REPORTS FOR ALPHABETIZING YOUR
+REPORT ABOUT THE REPORTING TOOL." Dan: "NOW THAT'S WHAT I LIKE TO SEE."
 
 If Dan gets to the top first: he swells up, red, steaming, "THAT'S IT!",
 "YOU'RE BOTH FIRED!", and from the air again the two of them are flung out
@@ -122,15 +135,12 @@ on the page, and how each paper body is posed, is `layout.ts`.
 
 ## Pictures
 
-**Dan and his wife are photos already**: the owner's photo went to Adobe once
-(the background off, Dan selected, Dan's head selected, and "the stainless
-steel elevator control panel and the green dress hanging on it"), and
-`cut.py` cuts three pieces from it: `cubicle_dan` (his suit, head off, held at
-the chin), `cubicle_dan_head` (cut to the size of everybody's faces, and hung
-the same way) and `cubicle_wife` (held at the foot of her dress; her pipes are
-carried on up into the ceiling by the game, and what her display says is
-written over it). Dan's legs are out of the photo below the knee: he stands
-behind a low cubicle wall.
+**Dan is a photo already**: the owner's photo went to Adobe once (the
+background off, Dan selected, Dan's head selected, and the panel in the dress
+beside him, which is no longer used), and `cut.py` cuts two pieces from it:
+`cubicle_dan` (his suit, head off, held at the chin) and `cubicle_dan_head` (cut
+to the size of everybody's faces, and hung the same way). Dan's legs are out
+of the photo below the knee: he stands behind a low cubicle wall.
 
 Christian and Branson have their own faces, from everybody's set: Christian's
 calm, worried2 (the nervous grin), shocked, laugh, yell2, smile, talking,
