@@ -15,18 +15,65 @@ import { DOORWAY, SUB, WALL } from './layout';
  *  guard, the teacher, the other children) is one picture, face and all. */
 
 const DARK = '#241a14';
-/** The Suburban's paint (a guess: the owner's to say), and its trim. */
-const PAINT: [Paper, string] = ['green', 'rgba(6, 34, 18, 0.5)'];
+/** The Suburban's paint (GM's Light Pewter Metallic: a light, warm silver-grey), and its trim. */
+const PAINT: [Paper, string] = ['white', 'rgba(132, 126, 114, 0.5)'];
 const TRIM: [Paper, string] = ['grey', 'rgba(20, 20, 24, 0.55)'];
 const GLASS = 'rgba(14, 22, 34, 0.82)';
 const SKIN = 'rgba(236, 170, 138, 0.55)';
 
-/** What each of the boys has on (made up: the owner's to say). */
-export const CLOTHES = {
-  christian: { shirt: ['red', ''] as [Paper, string], legs: ['manila', 'rgba(120, 90, 40, 0.25)'] as [Paper, string], shorts: true, pack: ['blue', 'rgba(10, 14, 50, 0.45)'] as [Paper, string] },
-  branson: { shirt: ['sky', 'rgba(30, 90, 170, 0.35)'] as [Paper, string], legs: ['blue', 'rgba(10, 20, 60, 0.3)'] as [Paper, string], shorts: false, pack: ['yellow', 'rgba(235, 110, 10, 0.55)'] as [Paper, string] },
+/** What the boys have on: what a five-year-old wore in the late nineties (the owner's word), and
+ *  the rest made up. Christian: a red T-shirt with a navy band across the chest, baggy denim shorts,
+ *  a navy backpack. Branson: a teal T-shirt with purple stripes, under denim overall shorts, an orange
+ *  backpack. Both in white Velcro sneakers that light up. */
+interface Outfit {
+  shirt: [Paper, string];
+  legs: [Paper, string];
+  pack: [Paper, string];
+  /** A band of another colour across the chest, stripes all the way down, or a bib and straps. */
+  band?: string;
+  stripes?: string;
+  overalls?: boolean;
+}
+export const CLOTHES: Record<'christian' | 'branson', Outfit> = {
+  christian: { shirt: ['red', ''], legs: ['blue', 'rgba(90, 140, 200, 0.3)'], pack: ['blue', 'rgba(10, 14, 50, 0.45)'], band: 'rgba(24, 30, 86, 0.9)' },
+  branson: { shirt: ['green', 'rgba(20, 170, 170, 0.5)'], legs: ['blue', 'rgba(20, 40, 90, 0.2)'], pack: ['yellow', 'rgba(235, 110, 10, 0.55)'], stripes: 'rgba(110, 46, 150, 0.85)', overalls: true },
 };
 export type Boy = keyof typeof CLOTHES;
+
+/** Over a shirt, once it is drawn (inside the shape `torso` makes): its band, its stripes, or the bib of the overalls. */
+function onShirt(c: Ctx, k: Outfit, torso: () => void, bib: [number, number, number, number], strap: number[]): void {
+  c.save();
+  c.beginPath();
+  torso();
+  c.clip();
+  if (k.band) {
+    c.fillStyle = k.band;
+    c.fillRect(0, bib[1] - 14, 100, 9);
+  }
+  if (k.stripes) {
+    c.fillStyle = k.stripes;
+    for (let y = 0; y < 120; y += 11) c.fillRect(0, y, 100, 4);
+  }
+  if (k.overalls) {
+    c.beginPath();
+    c.rect(bib[0], bib[1], bib[2], bib[3]);
+    fillPaper(c, k.legs[0]);
+    c.fillStyle = k.legs[1];
+    c.fill();
+  }
+  c.restore();
+  if (k.overalls) {
+    limb(c, strap, 4, k.legs[0], k.legs[1]);
+    dot(c, strap[strap.length - 2], strap[strap.length - 1], 2, '#e8c860');
+  }
+}
+
+/** A white Velcro sneaker, with lights in its sole. */
+function sneaker(c: Ctx, x: number, y: number, w: number, h: number): void {
+  shape(c, () => rr(c, x, y, w, h, h / 2), 'white');
+  ink(c, () => { c.moveTo(x + w * 0.25, y + 2); c.lineTo(x + w * 0.45, y + h * 0.55); }, 2.4, 'rgba(120, 120, 130, 0.7)');
+  for (const [i, colour] of ['#ff3b3b', '#ffd23b', '#3bff7a'].entries()) dot(c, x + w * (0.3 + i * 0.2), y + h - 2, 1.8, colour);
+}
 
 /** Rolled up: the picture is this big, pinned at the middle it rolls round, and his chin goes here from that. */
 export const BALL = { w: 80, h: 78, ax: 40, ay: 40, chin: [13, -6] as [number, number], head: 42 };
@@ -129,7 +176,6 @@ export function buildArt(scene: Phaser.Scene): void {
   hall(scene);
   classroom(scene);
   odds(scene);
-  makeWord(scene, 'word_tucknroll_tuck', "TUCK 'N ROLL!", 'yellow', 'red', 230, 36, 3);
   makeWord(scene, 'word_tucknroll_screech', 'SCREEEECH!', 'white', 'black', 210, 32, 5);
   makeWord(scene, 'word_tucknroll_strike', 'STRIKE!', 'red', 'yellow', 170, 42, 2);
   makeWord(scene, 'word_tucknroll_splash', 'SPLASH!', 'sky', 'white', 150, 32, 4);
@@ -249,10 +295,10 @@ function boys(scene: Phaser.Scene): void {
       shape(c, () => rr(c, 0, 16, 26, 44, 9), k.pack[0], k.pack[1]);
       ink(c, () => { c.moveTo(4, 30); c.quadraticCurveTo(13, 26, 24, 30); }, 1.6, 'rgba(0, 0, 0, 0.35)');
       shape(c, () => ellipse(c, 33, 42, 26, 31, -0.35), k.shirt[0], k.shirt[1] || undefined);
+      onShirt(c, k, () => ellipse(c, 33, 42, 26, 31, -0.35), [30, 40, 40, 40], [42, 20, 46, 30, 50, 40]);
       limb(c, [32, 62, 60, 32], 22, k.legs[0], k.legs[1]);
-      limb(c, [62, 34, 66, 62], 14, k.shorts ? 'manila' : k.legs[0], k.shorts ? SKIN : k.legs[1]);
-      shape(c, () => rr(c, 56, 60, 24, 14, 6), 'white');
-      ink(c, () => { c.moveTo(60, 70); c.lineTo(76, 70); }, 2, 'rgba(200, 40, 30, 0.8)');
+      limb(c, [62, 34, 66, 62], 14, 'manila', SKIN);
+      sneaker(c, 56, 60, 24, 14);
       limb(c, [42, 30, 54, 40], 13, k.shirt[0], k.shirt[1] || undefined);
       limb(c, [54, 40, 70, 46], 10, 'manila', SKIN);
       shape(c, () => circle(c, 71, 46, 6.5), 'manila', SKIN);
@@ -262,9 +308,11 @@ function boys(scene: Phaser.Scene): void {
     makePaperArt(scene, `tucknroll_sit_${who}`, SIT.w, SIT.h, (c) => {
       shape(c, () => rr(c, 0, 24, 18, 38, 7), k.pack[0], k.pack[1]);
       limb(c, [24, 72, 58, 72], 20, k.legs[0], k.legs[1]);
-      limb(c, [60, 74, 62, 102], 13, k.shorts ? 'manila' : k.legs[0], k.shorts ? SKIN : k.legs[1]);
-      shape(c, () => rr(c, 52, 100, 26, 12, 6), 'white');
-      shape(c, () => poly(c, [12, 80, 10, 40, 18, 16, 40, 14, 44, 44, 40, 80]), k.shirt[0], k.shirt[1] || undefined);
+      limb(c, [60, 74, 62, 102], 13, 'manila', SKIN);
+      sneaker(c, 52, 100, 26, 12);
+      const torso = () => poly(c, [12, 80, 10, 40, 18, 16, 40, 14, 44, 44, 40, 80]);
+      shape(c, torso, k.shirt[0], k.shirt[1] || undefined);
+      onShirt(c, k, torso, [12, 46, 32, 36], [24, 16, 24, 30, 26, 46]);
       limb(c, [32, 22, 38, 46], 12, k.shirt[0], k.shirt[1] || undefined);
       limb(c, [38, 46, 64, 42], 10, 'manila', SKIN);
       shape(c, () => circle(c, 66, 42, 6), 'manila', SKIN);
@@ -615,7 +663,7 @@ function classroom(scene: Phaser.Scene): void {
     flat(c, () => rr(c, 8, 8, bw - 16, bh - 26, 2), 'black', 'rgba(20, 60, 40, 0.55)');
     shape(c, () => rr(c, 4, bh - 16, bw - 8, 10, 2), 'brown');
     hand(c, 'GOOD MORNING CLASS!', bw * 0.38, 42, 26, 'rgba(250, 250, 240, 0.85)');
-    hand(c, '7 + 5 = 12', bw * 0.3, 92, 22, 'rgba(250, 250, 240, 0.8)');
+    hand(c, 'A B C   1 2 3', bw * 0.3, 92, 24, 'rgba(250, 250, 240, 0.8)');
     hand(c, 'SCHOOL STARTS AT 8:00', bw * 0.7, 98, 16, 'rgba(255, 220, 220, 0.85)');
     shape(c, () => rr(c, 60, bh - 18, 20, 6, 2), 'white');
   }, { border: 2.2, ax: 0, ay: 0 });

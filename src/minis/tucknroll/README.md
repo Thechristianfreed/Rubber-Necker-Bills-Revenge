@@ -19,20 +19,29 @@ In the owner's words (29 November 2026):
 > I want to make a game of this where the gameplay is Branson and Christian
 > rolling from the road into the classroom
 
-Christian and Branson are children here, with their faces as they are now
-(as Chad and Shane are five-year-olds with theirs, and Curt and Stephanie
-children in "Take 'em for a ride"). In the story she only said it; in the
-game she does it.
+Christian and Branson are five here (the owner's word), with their faces as
+they are now (as Chad and Shane are five-year-olds with theirs, and Curt and
+Stephanie children in "Take 'em for a ride"), and in the same classroom. In
+the story she only said it; in the game she does it.
 
-**What is made up, and is the owner's to put right:** everything said
-("WE'RE LATE AGAIN!", "HOLD ON, BOYS. I'M GONNA PEEL OUT AND OPEN THE
-DOOR...", "...AND YOU TWO TUCK 'N ROLL ALL THE WAY TO CLASS!", her "HA HA HA
-HA!", the teacher's "RIGHT ON TIME, BOYS." and "YOU'RE LATE!"); the
-Suburban's color (dark green); what the boys have on (Christian a red T-shirt
-and khaki shorts, Branson a light blue T-shirt and jeans, a backpack each);
-how old they look (about eight, both); that they are in the same classroom,
-and that it is Room 8; that Branson rolls behind and does what his brother
-does; everything on the way (the crossing guard, the kerb, a backpack, the
+What the owner has said since (29 November 2026):
+
+- The Suburban was the factory color, **Light Pewter Metallic**.
+- They were **five**, and wear **what a five-year-old wore in the late
+  nineties**: Christian a red T-shirt with a navy band across the chest,
+  baggy denim shorts and a navy backpack; Branson a teal T-shirt with purple
+  stripes under denim overall shorts, and an orange backpack; both in white
+  Velcro sneakers that light up. (Which of them wears which is made up.)
+- **Both in the same classroom.**
+- **The last thing Mom says before they are out of the car is "TUCK 'N ROLL,
+  TUCK 'N ROLL!"**, and nothing after it to end the sentence. (She laughs as
+  she drives off, once they are out.)
+
+**What is made up, and is the owner's to put right:** the rest of what is
+said ("WE'RE LATE AGAIN!", "HOLD ON, BOYS. I'M GONNA PEEL OUT AND OPEN THE
+DOOR...", her "HA HA HA HA!", the teacher's "RIGHT ON TIME, BOYS." and
+"YOU'RE LATE!"); that it is a kindergarten, and Room 8; that Branson rolls
+behind and does what his brother does; everything on the way (the crossing guard, the kerb, a backpack, the
 sprinkler and its puddle, a dustbin, the janitor's bucket, the book fair,
 four children in the hall, the wet floor sign); that school starts at 8:00;
 the teacher; and Mom going by outside the classroom window at the end, still
@@ -51,11 +60,10 @@ with its second hand on its way round to the bell (the red is what is left).
 
 **The Suburban.** It pulls up on the street from the paper route. Mom at the
 wheel, the two of them in the back. "WE'RE LATE AGAIN!" "HOLD ON, BOYS. I'M
-GONNA PEEL OUT AND OPEN THE DOOR..." "...AND YOU TWO TUCK 'N ROLL ALL THE WAY
-TO CLASS!", and she laughs; they look at each other. Then she does: the back
-wheels spin and smoke (SCREEEECH!), the back door flies open (TUCK 'N ROLL!),
-out they come rolled up into balls, one and then the other, and she roars off
-laughing.
+GONNA PEEL OUT AND OPEN THE DOOR..." and, as she peels out, "TUCK 'N ROLL,
+TUCK 'N ROLL!": the back wheels spin and smoke (SCREEEECH!), the back door
+flies open, out they come rolled up into balls, one and then the other, and
+she roars off laughing.
 
 **The roll.** From the road to the classroom, seen from the side, one long
 way: the road (with a crosswalk), the kerb, the school's front walk past the
@@ -109,7 +117,7 @@ the street of houses from the paper route (`houses`), the road and the
 pavement (`asphalt`, `sidewalk`, `lawn`, the road lines), the hallway photo
 from the bully's locker (`hallway`), the bluebirds and the puffs of smoke,
 the words BONK, SMACK, CRASH and SPLAT, and everybody's faces: Stephanie's
-calm, talking, smug and laugh, and Christian's and Branson's calm, worried,
+calm, talking, smug, yell and laugh, and Christian's and Branson's calm, worried,
 shocked, yell, ouch, dazed, disgusted, laugh, smug, smile and cry. Nothing
 new is needed of them.
 
@@ -118,7 +126,7 @@ in `index.ts`, cut by `cut.py`, as in the other games):
 
 | Prompt | What it is in the game |
 | --- | --- |
-| TR1 | `tucknroll_sub`, and its back door cut out of it as a piece of its own (`tucknroll_sub_door`), with the doorway behind it darkened. Its own wheels: the paper ones that turn are left off. |
+| TR1 | `tucknroll_sub` (Light Pewter Metallic), and its back door cut out of it as a piece of its own (`tucknroll_sub_door`), with the doorway behind it darkened. Its own wheels: the paper ones that turn are left off. |
 | TR2 | `tucknroll_ball_christian`, `tucknroll_ball_branson`, heads off |
 | TR3 | `tucknroll_sit_christian`, `tucknroll_sit_branson`, heads off |
 | TR4 | `tucknroll_guard` and `tucknroll_stop` (the sign cut from her hand) |
@@ -136,76 +144,60 @@ window and what is seen through it, the books, the tardy slip, and the words.
 
 ### The prompts
 
-**TR1. The Suburban** (the color is a guess: say which it was)
+All eleven in one go, for Gemini Spark, which makes them and saves them in
+the owner's Drive, in "Home Movie Assets", in a folder of their own called
+"Tuck n Roll" (each file named by its code, "TR1 The Suburban.png" and so on).
+When they are there, they go in `art-src/games/tucknroll` as they came, and
+through Adobe and `cut.py` (`docs/cutting.md`).
+
+The two boys are generated whole and their heads are taken off: their own
+faces from the set go on at the chin. The backgrounds are plain so that
+Adobe can lift each one off; the Suburban's is sky blue, so that a light
+silver car stands out from it.
 
 ```text
-A photograph of a 2002 Chevrolet Suburban, dark green, seen exactly side on, facing the right of the picture, on a plain flat light-grey studio background. All four doors shut, the windows tinted dark, a roof rack, chrome-and-grey bumpers. The whole vehicle is in frame, wheels and all. Soft even light, no shadows on the background. No people, no text, no number plate, no borders. Wide 16:9 image.
-```
+Please make 11 images for me, one at a time, from the 11 prompts below (TR1 to TR11). Each prompt is an image of its own: never put two prompts into one image. Where a prompt asks for several people or things side by side, they all go together in that one image. Follow each prompt exactly, and do not add any words, captions, labels, logos, watermarks or borders unless the prompt asks for them.
 
-**TR2. Christian and Branson, rolled up** (two on one sheet)
+When all 11 are made, go to my Google Drive, open the folder called "Home Movie Assets", make a new folder inside it called "Tuck n Roll", and save all 11 images into "Tuck n Roll", each named with its code and name exactly as in its heading below (for example "TR1 The Suburban.png"). Put them nowhere else, and tell me when all 11 are saved.
 
-```text
-Two photographs of two boys of about eight, side by side with a wide clear gap between them, on one plain flat light-grey studio background. Each is curled up in a tight ball as if about to roll, seen exactly from the side, facing the right of the picture: knees pulled up hard against his chest, both arms wrapped round his shins, his chin resting on top of his knees and his face turned to the camera, a school backpack on his back. First: a red T-shirt, khaki shorts, white trainers, a navy backpack. Second: a light blue T-shirt, blue jeans, white trainers, an orange backpack. Their whole bodies are in frame, and nothing covers their heads or necks. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
+TR1 The Suburban
+A photograph of a 2002 Chevrolet Suburban LS in GM's factory Light Pewter Metallic paint (a light, warm silver-grey), with dark grey plastic trim along the bottom of the doors and the bumpers, seen exactly side on, facing the right of the picture, on a plain flat sky-blue studio background. All four doors shut, the windows tinted dark, a black roof rack. The whole vehicle is in frame, wheels and all. Soft even light, no shadows on the background. No people, no text, no number plate. Wide 16:9 image.
 
-**TR3. Christian and Branson, at their desks** (two on one sheet)
+TR2 The boys rolled up
+Two photographs of two American boys of about five, in the late 1990s, side by side with a wide clear gap between them, on one plain flat light-grey studio background. Each is curled up in a tight ball as if about to roll, seen exactly from the side, facing the right of the picture: knees pulled up hard against his chest, both arms wrapped round his shins, his chin resting on top of his knees and his face turned to the camera, a small school backpack on his back. First boy: a red T-shirt with a wide navy band across the chest, baggy denim shorts, white Velcro sneakers with light-up soles, a navy backpack. Second boy: a teal T-shirt with purple stripes under denim overall shorts, white Velcro sneakers with light-up soles, an orange backpack. Their whole bodies are in frame, and nothing covers their heads or necks. Soft even light, no shadows on the background. Wide 16:9 image.
 
-```text
-Two photographs of two boys of about eight, side by side with a wide clear gap between them, on one plain flat light-grey studio background. Each sits on a plain stool hidden under him, seen exactly from the side, facing the right of the picture, sitting up straight with his feet on the floor and one forearm resting forward at the height of a school desk, his face turned to the camera, a little dazed. First: a red T-shirt, khaki shorts, white trainers. Second: a light blue T-shirt, blue jeans, white trainers. Their whole bodies are in frame, and nothing covers their heads or necks. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
+TR3 The boys at their desks
+Two photographs of two American boys of about five, in the late 1990s, side by side with a wide clear gap between them, on one plain flat light-grey studio background. Each sits on a plain low stool hidden under him, seen exactly from the side, facing the right of the picture, sitting up straight with his feet on the floor and one forearm resting forward at the height of a small school desk, his face turned to the camera, a little dazed. First boy: a red T-shirt with a wide navy band across the chest, baggy denim shorts, white Velcro sneakers with light-up soles. Second boy: a teal T-shirt with purple stripes under denim overall shorts, white Velcro sneakers with light-up soles. Their whole bodies are in frame, and nothing covers their heads or necks. Soft even light, no shadows on the background. Wide 16:9 image.
 
-**TR4. The crossing guard**
+TR4 The crossing guard
+A full-length photograph of a school crossing guard in the late 1990s, a woman of about fifty, on a plain flat light-grey studio background, seen from the side, facing the left of the picture. She wears a fluorescent orange safety vest with silver stripes over a white shirt, navy trousers, black shoes and a white cap. She leans forward with one arm stretched out in front of her, low, at the height of a small child's head, holding a red octagonal STOP paddle out on its handle, firmly, as if to say stop. Her whole body and the whole sign are in frame. Soft even light, no shadows on the background. No text other than STOP on the sign. Tall 3:4 image.
 
-```text
-A full-length photograph of a school crossing guard, a woman of about fifty, on a plain flat light-grey studio background, seen from the side, facing the left of the picture. She wears a fluorescent orange safety vest with silver stripes over a white shirt, navy trousers, black shoes and a white cap. She leans forward with one arm stretched out in front of her, low, at the height of a child's head, holding a red octagonal STOP paddle out on its handle, firmly, as if to say stop. Her whole body and the whole sign are in frame. Soft even light, no shadows on the background. No other text, no borders. Tall 3:4 image.
-```
-
-**TR5. Placer Elementary, from the front**
-
-```text
+TR5 Placer Elementary from the front
 A wide photograph of the front of a one-storey American elementary school built in the 1970s, seen straight on from across its lawn, on a sunny morning: a long low building of red-brown brick with a flat roof and a white fascia, and a long row of tall classroom windows with white frames. Only the building, from the bottom of its walls to a strip of blue sky above the roof; the ground in front of it is cut off by the bottom of the picture. No people, no cars, no signs, no doors, no text. Very wide 21:9 image.
-```
 
-**TR6. The classroom wall**
+TR6 The classroom wall
+A wide photograph of the front wall of an American kindergarten classroom in the late 1990s, seen straight on, with nobody in it: a pale green painted block wall, a big green chalkboard in a wooden frame with a chalk tray (the board wiped clean), a strip of alphabet cards along the top of the wall, a round white wall clock, a brown baseboard, and a pale speckled tile floor running across the bottom fifth of the picture. No desks, no people, no windows, no doors. Very wide 21:9 image.
 
-```text
-A wide photograph of the front wall of an American elementary school classroom in the early 2000s, seen straight on, with nobody in it: a pale green painted block wall, a big green chalkboard in a wooden frame with a chalk tray (the board wiped clean), a strip of alphabet cards along the top of the wall, a round white wall clock, a brown baseboard, and a pale speckled tile floor running across the bottom fifth of the picture. No desks, no people, no windows, no doors. Very wide 21:9 image.
-```
+TR7 Four children in the hall
+Four full-length photographs of four different American kindergarten children of about five, in the late 1990s, side by side with wide clear gaps between them, on one plain flat light-grey studio background: a boy in a yellow T-shirt and jeans, a boy in a green T-shirt and jeans, a girl with long fair hair in a pink T-shirt and denim overalls, and a boy in a blue T-shirt and jeans, all in white sneakers. Each stands facing the left of the picture, turned a little towards the camera, arms by their sides, looking surprised. Their whole bodies are in frame, all about the same size. Soft even light, no shadows on the background. Wide 16:9 image.
 
-**TR7. Four children in the hall** (four on one sheet)
+TR8 Two others in the class
+Two photographs of two American kindergarten children of about five, in the late 1990s, side by side with a wide clear gap between them, on one plain flat light-grey studio background: a girl with brown hair in a green T-shirt and jeans, and a boy with short black hair in a yellow T-shirt and jeans. Each sits on a plain low stool hidden under them, seen exactly from the side, facing the right of the picture, one forearm resting forward at the height of a small school desk, looking at the camera. Their whole bodies are in frame. Soft even light, no shadows on the background. Wide 16:9 image.
 
-```text
-Four full-length photographs of four different American schoolchildren of about eight, side by side with wide clear gaps between them, on one plain flat light-grey studio background, early 2000s: a boy in a yellow T-shirt, a boy in a green T-shirt, a girl with long fair hair in a pink T-shirt, a boy in a blue T-shirt, all in jeans and white trainers. Each stands facing the left of the picture, turned a little towards the camera, arms by his or her sides, looking surprised. Their whole bodies are in frame, about the same size. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
+TR9 The teacher
+Two full-length photographs of the same kindergarten teacher in the late 1990s, a woman of about forty with brown hair to her shoulders and glasses, in a pale pink blouse and a long navy skirt, side by side with a wide clear gap between them, on one plain flat light-grey studio background. First: standing facing the camera with her arms folded, unimpressed. Second: the same, pointing straight up with one finger, as if at a clock on the wall above her. Her whole body is in frame in both. Soft even light, no shadows on the background. Wide 16:9 image.
 
-**TR8. Two others in the class** (two on one sheet)
+TR10 Things outside the school
+Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background: a low school sign on a red brick base with a blank navy-blue panel and no words on it; a child's red school backpack lying on its side; a green metal trash can with its lid on; a small yellow-and-green lawn sprinkler; and a tall white flagpole with an American flag flying from the top, the whole pole in frame. Each whole thing is in frame, seen from the side. Soft even light, no shadows on the background. Wide 16:9 image.
 
-```text
-Two photographs of two American schoolchildren of about eight, side by side with a wide clear gap between them, on one plain flat light-grey studio background, early 2000s: a girl with brown hair in a green T-shirt, and a boy with short black hair in a yellow T-shirt, both in jeans. Each sits on a plain stool hidden under them, seen exactly from the side, facing the right of the picture, one forearm resting forward at the height of a school desk, looking at the camera. Their whole bodies are in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
-
-**TR9. The teacher** (two on one sheet)
-
-```text
-Two full-length photographs of the same elementary school teacher, a woman of about forty with brown hair to her shoulders and glasses, in a pale pink blouse and a long navy skirt, side by side with a wide clear gap between them, on one plain flat light-grey studio background. First: standing facing the camera, arms folded, unimpressed. Second: the same, pointing straight up with one finger, as if at a clock on the wall above her. Her whole body is in frame in both. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
-
-**TR10. Things outside the school** (five on one sheet)
-
-```text
-Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background: a low school sign on a red brick base with a blank navy-blue panel and no words on it; a child's red school backpack lying on its side; a green metal dustbin with its lid on; a small yellow-and-green lawn sprinkler; and a tall white flagpole with an American flag flying from the top, the whole pole in frame. Each whole thing is in frame, seen from the side. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
-```
-
-**TR11. Things inside the school** (five on one sheet)
-
-```text
-Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background, seen exactly from the side: a yellow janitor's mop bucket on wheels with a mop standing in it; a yellow plastic "CAUTION WET FLOOR" A-frame sign; a long folding table on thin metal legs, with stacks of colorful children's books standing on it; an empty school desk with a wooden top and a book box under it; and an empty blue plastic school chair. Each whole thing is in frame. Soft even light, no shadows on the background. No other text, no borders. Wide 16:9 image.
+TR11 Things inside the school
+Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background, each seen exactly from the side: a yellow janitor's mop bucket on wheels with a mop standing in it; a yellow plastic "CAUTION WET FLOOR" A-frame sign; a long folding table on thin metal legs with stacks of colorful children's books standing on it; an empty small kindergarten desk with a wooden top and a book box under it; and an empty small blue plastic kindergarten chair. Each whole thing is in frame. Soft even light, no shadows on the background. No text other than the words on the wet floor sign. Wide 16:9 image.
 ```
 
 ### Faces
 
 Everybody's own, from their set (`docs/characters.md`): Stephanie's calm,
-smile, talking, smug and laugh; Christian's and Branson's calm, worried,
+smile, talking, smug, yell and laugh; Christian's and Branson's calm, worried,
 shocked, yell, ouch, dazed, disgusted, laugh, smug, smile and cry. Nothing
 new is needed. (A photo of either of them as a boy, if there is one, would be
 a face of its own for this game.)

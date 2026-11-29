@@ -19,7 +19,8 @@ type Who = Boy | 'stephanie';
 
 const LATE = "WE'RE LATE AGAIN!";
 const PEEL = "HOLD ON, BOYS. I'M GONNA PEEL OUT AND OPEN THE DOOR...";
-const ROLL = "...AND YOU TWO TUCK 'N ROLL ALL THE WAY TO CLASS!";
+/** The last thing she says before they are out of the car: this, and nothing after it (the owner's wish). */
+const ROLL = "TUCK 'N ROLL, TUCK 'N ROLL!";
 const HAHA = 'HA HA HA HA!';
 const ON_TIME = 'RIGHT ON TIME, BOYS.';
 const LATE_AGAIN = "YOU'RE LATE!";
@@ -408,13 +409,13 @@ export class TucknrollMini extends Mini {
       }],
       [2.3, () => {
         this.beat = 'roll';
-        this.talk('stephanie', ['laugh', 'talking'], 1.6);
-        this.say(this.mouth('stephanie'), ROLL, 2.3, 120, -92, 19);
+        this.talk('stephanie', ['yell', 'laugh'], 1.5);
+        this.say(this.mouth('stephanie'), ROLL, 1.9, 120, -92, 22);
         this.face('christian', 'shocked');
         this.face('branson', 'shocked');
-        this.after(0.9, () => SOUNDS.haha());
       }],
-      [2.5, () => this.peelOut()],
+      // (she peels out while she is still saying it)
+      [1.1, () => this.peelOut()],
     ]);
   }
 
@@ -456,7 +457,6 @@ export class TucknrollMini extends Mini {
       this.beat = 'tuck';
       SOUNDS.door();
       s.tweens.add({ targets: this.door, scaleX: 0.3 / TEX, duration: 140, ease: 'Back.out' });
-      this.host.word('tucknroll_tuck', this.carX - this.camX - 10, G - 200, true);
       this.popOut(this.c);
       this.stage = 'roll';
     });
