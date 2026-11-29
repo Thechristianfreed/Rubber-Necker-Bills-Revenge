@@ -109,13 +109,26 @@ def people():
         cut = mc.load(f"{name}-cutout.png")
         head = mc.selection(f"{name}-headmask.png")
         rest = mc.without_heads(cut, [head])
-        (cx, cy), tall = mc.chin_of(head)
+        (cx, cy), tall = mc.chin_of(solid_head(head))
         k = BODY_HEAD[who] / tall
         x0, x1, y0, y1 = mc.boxed(rest)
         piece = rest[y0:y1, x0:x1]
         mc.save(f"{who}-{pose}.png", mc.smaller(piece, min(1, k * DETAIL)))
         # drawn this tall, held by the chin
         OUT["bodies"][f"{who}_{pose}"] = dict(h=round((y1 - y0) * k, 1), at=at(cx - x0, cy - y0, x1 - x0, y1 - y0))
+
+
+def solid_head(head):
+    """A head selection with any thin strand trimmed off it (Mammy's relaxed picture has a wisp of hair
+    down the side of her neck in it, and the bottom of that was taken for her chin): what is left is
+    the head, and its lowest point is the chin."""
+    sel = (head > 0.5).astype(np.uint8)
+    knob = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (STRAND, STRAND))
+    return cv2.morphologyEx(sel, cv2.MORPH_OPEN, knob).astype(np.float32)
+
+
+# How wide (in the pixels sent to Adobe) a strand of a head selection can be and still be trimmed off.
+STRAND = 21
 
 
 def sheet(name, count):
