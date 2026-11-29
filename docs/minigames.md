@@ -1,10 +1,17 @@
 # Home Movies: the quick games
 
-The video cassette on the level select starts a run of quick games, one
-straight after another. Each says what to do in a few words, runs against the
-clock, and is stamped a hit or a miss. Every game is played once, in the
-order they are listed, with a mark at the top left for each: a tick for a hit
-and a cross for a miss. Then the tape ends, and says how many were cleared.
+The video cassette on the level select opens a shelf of tapes, one for every
+quick game, each labeled in marker with its name. Tap a tape and that game
+plays: it says what to do in a few words, runs against the clock, and is
+stamped a hit or a miss. Then it is back to the shelf, where the tape keeps a
+mark for how it went (a tick once it has been cleared, a cross if it has only
+been missed, the star for the fight), and the count at the bottom says how
+many are cleared. Those are kept on the device; the bots' are not.
+
+The shelf sizes itself to the page: as many tapes to a row as makes them
+biggest, so a new game finds room by itself. A page made to show one game
+(`--only`), or `&mini=<id>` on the address, goes straight into that game
+instead, and ends on a card that offers it again.
 
 ## The games so far
 
@@ -54,11 +61,10 @@ pictures are the ordering game's (`papillon_...`), so the other two cannot
 be on the tape without it.
 
 A game that cannot be won says so with `readonly scored = false`: it is
-played like any other, but it is not counted in "games cleared".
+played like any other, but it is not counted in "cleared".
 
-For now, while the games are being made, there is a SKIP tag at the top
-left: it goes on to the next game without playing this one. A skipped game
-is not counted, and a tape with a skip in it does not set the best.
+In the middle of a game there is a BACK tag at the top left: it goes back
+to the shelf without finishing, and the game is not counted.
 
 ## Adding one
 
@@ -152,9 +158,10 @@ mother and the back yard (`src/minis/shared/yard.ts`) are in two games each.
 
 ## Tuning
 
-- Which games are on the tape: every folder in `src/minis` with an
+- Which games are on the shelf: every folder in `src/minis` with an
   `index.ts`. In what order: `FIRST` and `LAST` in `src/minis/roster.ts`
   (the owner's to decide; a new game goes in between until it is named).
+  The label on a game's tape is its `title`.
 - The workout: the pass mark and how long each pose is given (`PASS`,
   `SECONDS_EACH`; there are as many rounds as there are poses), how long a
   breath takes and how big the green zone is (`INHALE`, `ZONE`, `TOO_LONG`),

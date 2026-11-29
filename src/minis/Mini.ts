@@ -5,9 +5,8 @@ export type Point = { x: number; y: number };
 /** What a quick game can ask of the scene that is running it. */
 export interface MiniHost {
   readonly scene: Phaser.Scene;
-  /** How much faster than normal things are running. Always 1 as it stands
-   *  (every game is played once); a game that keeps time by it carries on
-   *  working if that changes. */
+  /** How much faster than normal things are running. Always 1 as it stands;
+   *  a game that keeps time by it carries on working if that changes. */
   readonly speed: number;
   /** Who is playing: a person, or one of the self-play bots. */
   readonly auto: '' | 'good' | 'clumsy';
@@ -21,10 +20,10 @@ export interface MiniHost {
  *  clock, and clears everything it made away afterwards, so a game can simply
  *  add what it needs to the scene and forget about it.
  *
- *  To add a game: make a class like the ones beside this file, and put it in
- *  the list in MiniScene.ts. */
+ *  To add a game: `node tools/new_mini.mjs <id> "<TITLE>"` (see docs/minigames.md).
+ *  Its `title` is what its tape on the shelf says. */
 export abstract class Mini {
-  /** What it is called, on the tape label. */
+  /** What it is called: on its tape on the shelf, and on the card before it starts. */
   abstract readonly title: string;
   /** What to do, in a few words: shown large before it starts. */
   abstract readonly prompt: string;

@@ -15,8 +15,9 @@ This is an early playable prototype with two levels and two bonus levels:
    light comes on, tap as fast as you can; when it goes off, freeze.
 
 And **Home Movies** (the video cassette on the level select): quick games a
-few seconds long, one straight after another. Each is played once, and then
-the tape ends and says how many were cleared. There are fourteen so far:
+few seconds long, each on a tape of its own on a shelf: pick one, play it,
+and it is back to the shelf, where each tape keeps a mark for how it went.
+There are fourteen so far:
 Mom's workout tape (copy her pose, then hold to breathe in and let go at the
 top for the PAH), the tour bus (tap whoever is on the phone) and the
 sleepover (bop DJ exactly as many times as asked), payback (Chad, a baseball

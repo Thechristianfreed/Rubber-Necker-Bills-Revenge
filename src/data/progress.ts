@@ -24,7 +24,33 @@ export function saveStars(levelId: string, stars: number): void {
   }
 }
 
-/** Best score at something that is counted rather than starred (the quick games). */
+/** How a quick game went: cleared, missed, or (for one that cannot be won) lost, as always. */
+export type TapeResult = 'win' | 'lose' | 'ko';
+
+const TAPES = 'rubber-necker-tapes';
+
+/** How each quick game has gone on this device, by its id: once cleared, it stays cleared. */
+export function loadTapes(): Record<string, TapeResult> {
+  try {
+    const all = JSON.parse(localStorage.getItem(TAPES) ?? '{}');
+    return all && typeof all === 'object' ? all : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveTape(id: string, result: TapeResult): void {
+  try {
+    const all = loadTapes();
+    if (all[id] === 'win') return;
+    all[id] = result;
+    localStorage.setItem(TAPES, JSON.stringify(all));
+  } catch {
+    // nowhere to save: carry on
+  }
+}
+
+/** Best score at something that is counted rather than starred. */
 export function loadBest(what: string): number {
   try {
     return Number(localStorage.getItem(`rubber-necker-best-${what}`)) || 0;

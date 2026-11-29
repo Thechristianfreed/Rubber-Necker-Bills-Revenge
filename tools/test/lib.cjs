@@ -38,7 +38,9 @@ async function tapIn(page, settle = 2500) {
   await page.waitForTimeout(settle);
 }
 
-/** Wait until Home Movies has a quick game up (and, if `playing`, until it is being played). */
+/** Wait until Home Movies has a quick game up (and, if `playing`, until it is being played).
+ *  (Opened with `&mini=`, it goes straight into that game. Without, it opens on the shelf, and
+ *  there is no game up until a tape is picked.) */
 const miniOn = (page, playing = false) => page.waitForFunction((playing) => {
   const r = window.__rn;
   return r && r.scene.key === 'minis' && r.mini && (!playing || r.state === 'play');
@@ -80,10 +82,12 @@ function snapper(page, out) {
   };
 }
 
-/** How the tape stands: what is cleared, what counted, and the mark for each game. */
+/** How Home Movies stands: how many were played and cleared (and how many counted) this
+ *  visit, and how each tape on the shelf has gone, in the shelf's order: win, lose, ko
+ *  (for the fight) or _ for not played. */
 const tally = (page) => page.evaluate(() => {
   const r = window.__rn;
-  return { state: r.state, score: r.score, counted: r.counted, marks: r.marks.map((m) => m.texture.key.replace('mini_mark', '') || '_') };
+  return { state: r.state, played: r.played, score: r.score, counted: r.counted, results: r.order.map((id) => r.results[id] || '_') };
 });
 
 module.exports = { chromium, FLAGS, SOUND, open, auto, tapIn, miniOn, snapper, tally };
