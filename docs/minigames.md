@@ -18,6 +18,7 @@ and a cross for a miss. Then the tape ends, and says how many were cleared.
 | Pappy comes home (`homecoming`) | Seen over Pappy's shoulder at his own front door, late: three keys on a ring, and an arrow that says CHOOSE THE RIGHT KEY. The first two he tries are never it, whichever they are; the third always is. The door opens slowly, and then all at once, on Mammy and a rolling pin. Then the two of them from the side in the front room, Mammy still at it. Pappy knows the only thing that appeases her: he goes down on his knees, she turns her back and bends over (in a large pair of bloomers), and the player slides him across the carpet to kiss her butt. Each kiss leaves its mark, takes a notch off her temper and gets him shoved back for another go. A story with no clock. | Always, in the end, after eight kisses: "YOU DID IT!" |
 | Take 'em for a ride (`ride`) | Curt and Stephanie bring home four dogs, and Mr. Quacks the duck, whom Stephanie will not leave alone however often she is told to. Can they keep 'em? Of course! Off to bed with them, and every animal turns and stares at Pappy; Mammy: "You know what to do..." The van, at night, through the street from the paper route, a head out of every window: tap to swerve round dustbins, cones and potholes, out past the last house to the forest at the edge of town. The side door rolls back, and the meter from FORE! comes up: hold, and let go in the green, to boot each one out into the dark ("AND DON'T COME BACK!"). Home again: "Where did Fido and Mr. Quacks go?" Pappy kisses Mammy: "They ran away." The children cry; Mammy and Pappy pop the champagne. A story with no clock. | Always, in the end: "YOU DID IT!" |
 | Bath time (`catbath`) | The front room full of stinking cats: "Someone needs to bathe these damn cats." The kitchen sink, heaped with suds, a washboard in it and the sprayer beside it. One cat at a time: tap fast to choke it out while it claws him, drag up and down to scrub it on the washboard, go round and round to wring it out like a towel, then tap to hang it on the line, and he kisses it. When all three are up they dry all at once, twice the size and glaring: ALL CLEAN. A story with no clock. | Always, in the end: "YOU DID IT!" |
+| FORE! (`golf`) | Two days. On the first, Bill takes Chad, who is five, to play golf, and the player is Chad on the first tee, with everything a golf video game gives: a driver or a 7 iron, a wind dial, a mark to put on the ball, and a swing meter (hold to fill it, let go in the green, as with the breathing on the workout tape, but with a green half the size that is never in the same place twice). None of it matters: it says "NICE SHOT!" or "SHANKED", and the ball goes through the window of a house beside the course (the back of the house from the brothers' back yard) either way. The next day ("Leave It To Chad") Shane, who is the responsible one, has the two of them selling bottled water at the entrance to the Iron Horse Trail in Danville: tap the thirsty ones as they walk and run past. No clock at the tee; the trail has its own. | $10 in the jar (ten bottles) in 22 seconds, which buys a new window at Windows R Us |
 | After school (`fight`) | Stephanie is called out, and the other girl starts it: a shove, before anybody has said "fight", that takes a piece off Stephanie's health bar. Stephanie stands her ground. Three buttons: Spirit Fingers, High Kick, Pom-Pom Flurry. For a few seconds her hits land. Then the other girl powers up, at length; the hits stop counting, the buttons turn into "Apologize", "Compliment her jacket" and "Beg for mercy"; Stephanie is picked up by one ankle, the screen stops for the words SUPER MOVE, and she is brought down on the floor, one side and then the other, seven times, before being thrown into the bake sale. An arcade announcer has the last word: "Flawless victory. Fatality." | Never. It cannot be won, and it is left out of the score: its mark on the tape is a star, and the end page says "lost, as always". |
 
 Letting go of the breath too early is a "pfff"; holding on half a second
@@ -38,7 +39,9 @@ that is said carries over from one part of the fight into the next.
 
 A game that is a story, and waits for the player to choose, says so with
 `readonly timed = false`: it has no clock, and goes on until it calls
-`this.host.finish()`. The two set in the brothers' back yard (the bat and
+`this.host.finish()`. (One that waits in one part and is against the clock
+in another does the same, and keeps a clock of its own for that part, drawn
+where the scene's would be: `drawBar()` in `src/minis/golf/GolfMini.ts`.) The two set in the brothers' back yard (the bat and
 the sandbox) share the yard, the house, their mother and the boys
 themselves: `src/minis/shared/yard.ts`.
 
@@ -93,6 +96,7 @@ Where the previews are (add a game's here when it gets one):
 | Pappy comes home by itself | https://claude.ai/artifact/1sZax1AfUnwYJJCTfL2Luz |
 | Take 'em for a ride by itself | https://claude.ai/artifact/7wco3WuX9fazQFSt7yjVdM |
 | Bath time by itself | https://claude.ai/artifact/JHncMNQPcW4cKtwDDkNwFx |
+| FORE! by itself | https://claude.ai/artifact/XfLc785r7FpbcAUwfptoq4 |
 
 A chat other than the one that made a preview can publish to it by passing
 its address as `url`.
