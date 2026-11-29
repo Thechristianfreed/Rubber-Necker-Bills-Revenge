@@ -1,13 +1,13 @@
 import Phaser from 'phaser';
 import { H, MAX_W, TEX, view } from '../../config';
 import { BLEED } from '../../art/finish';
-import { ART, applyArt, img } from '../../art/sticker';
+import { ART, FROM, applyArt, img } from '../../art/sticker';
 import { sound } from '../../audio/sound';
 import { bubble } from '../../ui/bubble';
 import { written } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { head, setLook } from '../shared/people';
-import { BOWL, DISH, LEAF, OVEN, PAN, PLANT, TRAY } from './art';
+import { BOWL, COUNTER_TOP, DISH, LEAF, OVEN, PAN, PLANT, TRAY } from './art';
 import { SONG } from './song';
 
 type Image = Phaser.GameObjects.Image;
@@ -16,15 +16,17 @@ type Thing = Phaser.GameObjects.GameObject & { destroy(): void };
 type Step = 'intro' | 'herb' | 'stir' | 'pour' | 'bake' | 'cut' | 'serve' | 'end';
 
 /** Where things are on the page. The counter runs along the bottom, with Bill behind it on
- *  the left; Mammy sits at the kitchen table on the right; what is being made is on the
- *  counter between them. */
+ *  the left and Mammy sat at the end of it on the right; what is being made is on the counter
+ *  between them. */
 const COUNTER = 384;
 /** Where things stand on the counter. */
 const ON = 404;
 const BILL = { x: 112, chin: 236, head: 118 };
 /** Mammy's chin, so far in from the right-hand edge. */
 const MAMMY = { in: 124, chin: 264, head: 112 };
-const TABLE_TOP = 390;
+/** Where the near edge of the counter is in Bath time's photo of the kitchen, from its top (row 585
+ *  of 640): that edge goes behind this counter. */
+const KITCHEN_EDGE = 585 / 640;
 
 /** How many points of ten (two a step) feed Mammy something worth eating. */
 export const WIN = 6;
@@ -71,7 +73,7 @@ function mix(a: number, b: number, k: number): number {
  *  round and round the bowl), pour it into the dish (hold, and let go at the line), take it
  *  out of the oven at the ding (tap), and cut it into squares (swipe along the lines). Each
  *  step is worth two points, and six of the ten is a batch worth eating. Mammy, at the
- *  kitchen table with a whole heap of stress and a heavy heart, smells it baking, smiles,
+ *  end of the kitchen counter with a whole heap of stress and a heavy heart, smells it baking, smiles,
  *  and eats it through the chorus; and if it was a good batch, "Mammy's Medicine did the
  *  trick". If it was not, she is not pleased, and the music stops before that line.
  *
@@ -202,26 +204,31 @@ export class MedicineMini extends Mini {
     this.wx = Math.round(W / 2 - 35);
     this.mx = W - MAMMY.in;
 
-    // the kitchen: papered wall, cupboards, a window over the table, and the counter in front
-    const wall = (key: string, x: number, y: number, w: number, h: number, depth: number) => {
-      if (!s.textures.exists(key)) return;
-      s.add.tileSprite(x, y, w * TEX, h * TEX, key).setOrigin(0, 0).setScale(1 / TEX).setDepth(depth);
-    };
-    wall('medicine_wall', -BLEED, -BLEED, MAX_W + BLEED * 2, H + BLEED * 2, 0);
-    wall('medicine_cabinets', -BLEED, 34, W - 420 + BLEED, ART.medicine_cabinets?.h ?? 116, 1);
-    img(s, W - 290, 168, 'medicine_window').setDepth(1).setRotation(0.01);
-    wall('medicine_counter', -BLEED, COUNTER, W - 292 + BLEED, H - COUNTER + BLEED, 8);
-    const end = s.add.graphics().setDepth(8.5);
-    end.fillStyle(0x6b4423, 1);
-    end.fillRect(W - 296, COUNTER + 38, 6, H - COUNTER);
-    end.fillStyle(0xe8e2cc, 1);
-    end.fillRect(W - 298, COUNTER, 8, 40);
+    // The kitchen: Mammy and Pappy's, from Bath time (its photo, or its paper until that has come),
+    // with the near edge of its own counter hidden behind this one. Then the top of the counter
+    // they are at, and Bath time's cupboards under it.
+    const kitchen = ART.catbath_kitchen;
+    if (kitchen && FROM.catbath_kitchen) {
+      s.add.image(W / 2 - kitchen.w / 2, COUNTER + 4 - kitchen.h * KITCHEN_EDGE, 'catbath_kitchen').setOrigin(0, 0).setScale(1 / (kitchen.tex ?? TEX)).setDepth(0);
+    } else if (kitchen) {
+      img(s, -BLEED, -BLEED, 'catbath_kitchen').setDepth(0);
+    } else {
+      s.add.tileSprite(-BLEED, -BLEED, (MAX_W + BLEED * 2) * TEX, (H + BLEED * 2) * TEX, 'medicine_wall').setOrigin(0, 0).setScale(1 / TEX).setDepth(0);
+    }
+    const cupboards = ART.catbath_counter, cd = cupboards?.tex ?? TEX, under = COUNTER + COUNTER_TOP - 2;
+    if (cupboards) {
+      s.add.tileSprite(-BLEED, under, (MAX_W + BLEED * 2) * cd, (H - under + BLEED) * cd, 'catbath_counter').setOrigin(0, 0).setScale(1 / cd).setDepth(8);
+    } else {
+      const g = s.add.graphics().setDepth(8);
+      g.fillStyle(0x6b4423, 1);
+      g.fillRect(-BLEED, under, MAX_W + BLEED * 2, H - under + BLEED);
+    }
+    s.add.tileSprite(-BLEED, COUNTER, (MAX_W + BLEED * 2) * TEX, COUNTER_TOP * TEX, 'medicine_counter').setOrigin(0, 0).setScale(1 / TEX).setDepth(8.5);
 
-    // Mammy, at the table, with a cloud over her
+    // Mammy, sat at the end of the counter, with a cloud over her
     this.mammyBody = img(s, 0, 0, 'medicine_mammy_sit');
     this.mammyHead = head(s, 'mammy', 'angry', 0, 0, MAMMY.head);
     this.mammy = s.add.container(this.mx, MAMMY.chin, [this.mammyBody, this.mammyHead]).setDepth(3);
-    img(s, this.mx - 10, TABLE_TOP, 'medicine_table').setDepth(4);
     this.storm = img(s, this.mx + 8, MAMMY.chin - 160, 'medicine_storm').setDepth(7);
 
     // Bill, behind the counter
@@ -865,9 +872,9 @@ export class MedicineMini extends Mini {
     this.square = img(s, this.wx, ON - 38, 'medicine_square').setDepth(31);
     if (key !== 'medicine_tray') this.square.setTint(0x3a3a3a);
     if (d < BAKE_OK[0]) this.square.setTint(0xc8a070);
-    const to = { x: this.mx - 92, y: TABLE_TOP + 10 };
-    s.tweens.add({ targets: this.plate, x: to.x, y: to.y, duration: 700, ease: 'Quad.inOut', onComplete: () => this.plate!.setDepth(5) });
-    s.tweens.add({ targets: this.square, x: to.x, y: to.y - 8, duration: 700, ease: 'Quad.inOut', onComplete: () => this.square!.setDepth(5.5) });
+    const to = { x: this.mx - 92, y: COUNTER + 12 };
+    s.tweens.add({ targets: this.plate, x: to.x, y: to.y, duration: 700, ease: 'Quad.inOut', onComplete: () => this.plate!.setDepth(9) });
+    s.tweens.add({ targets: this.square, x: to.x, y: to.y - 8, duration: 700, ease: 'Quad.inOut', onComplete: () => this.square!.setDepth(9.5) });
   }
 
   /** Mammy takes a bite. */

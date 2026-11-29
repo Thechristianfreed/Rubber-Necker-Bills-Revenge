@@ -32,10 +32,10 @@ export const DISH = { w: 270, h: 92, inside: { x: -117, y: -84, w: 234, h: 74 },
 export const OVEN = { w: 310, h: 280, window: { x: -104, y: -182, w: 208, h: 108 }, timer: { x: 96, y: -250, r: 19 } };
 /** The dish of brownies from above: pinned at its middle; the brownies in it. */
 export const TRAY = { w: 304, h: 198, inside: { x: -134, y: -84, w: 268, h: 168 } };
-/** The table Mammy sits at: pinned at the middle of its top edge. */
-export const TABLE = { w: 310, h: 176 };
+/** How deep the top of the counter is, from its back edge to its front, on the page. */
+export const COUNTER_TOP = 38;
 
-/** Bill behind the counter and Mammy at the table, pinned at the chin: where a head goes. */
+/** Bill behind the counter and Mammy sat at it, pinned at the chin: where a head goes. */
 const BILL_POSES = ['stand', 'cheer', 'serve'] as const;
 const MAMMY_POSES = ['sit', 'eat', 'relax'] as const;
 
@@ -122,15 +122,15 @@ function mammy(c: Ctx, pose: (typeof MAMMY_POSES)[number]): void {
   glued(c, () => { poly(c, [-24, 16, 24, 16, 0, 46]); fill(c, 'white'); });
   for (const y of [70, 100, 130]) { circle(c, 0, y, 3.5); fill(c, 'cream'); }
   if (pose === 'sit') {
-    // arms folded on the table, and not best pleased
+    // arms folded on the counter, and not best pleased
     arm(c, [[-56, 32], [-76, 100], [40, 104]], 'green', 'manila', 24, 1.8);
     arm(c, [[56, 32], [76, 108], [-40, 112]], 'green', 'manila', 24, 1.8);
   } else if (pose === 'eat') {
-    // a bite up to her mouth with the hand nearest Bill (the bite itself is put on in the game), the other on the table
+    // a bite up to her mouth with the hand nearest Bill (the bite itself is put on in the game), the other on the counter
     arm(c, [[56, 32], [80, 100], [34, 112]], 'green', 'manila', 24, 1.8);
     arm(c, [[-56, 32], [-90, 80], [-28, 6]], 'green', 'manila', 24, 1.8);
   } else {
-    // sat back, hands open on the table
+    // sat back, hands open on the counter
     arm(c, [[-56, 32], [-82, 96], [-96, 116]], 'green', 'manila', 24, 1.8);
     arm(c, [[56, 32], [82, 96], [96, 116]], 'green', 'manila', 24, 1.8);
   }
@@ -181,6 +181,8 @@ function brownieTop(c: Ctx, x: number, y: number, w: number, h: number, look: 'r
 
 export function buildArt(scene: Phaser.Scene): void {
   // ---- the kitchen -------------------------------------------------------------------------
+  // (The kitchen itself is Bath time's photo of Mammy and Pappy's: this paper wall is only for
+  // a page that does not have Bath time on it.)
   makeArt(scene, 'medicine_wall', 128, 128, (c) => {
     rect(c, 0, 0, 128, 128, 'cream');
     tint(c, 'rgba(250, 226, 150, 0.35)');
@@ -199,96 +201,20 @@ export function buildArt(scene: Phaser.Scene): void {
     }
   }, { ax: 0, ay: 0 });
 
-  makeArt(scene, 'medicine_cabinets', 132, 116, (c) => {
-    rect(c, 0, 0, 132, 116, 'manila');
-    tint(c, 'rgba(150, 90, 40, 0.35)');
-    for (const x of [6, 70]) {
-      rr(c, x, 6, 56, 100, 4);
-      c.strokeStyle = 'rgba(70, 40, 15, 0.5)';
-      c.lineWidth = 2;
-      c.stroke();
-      rr(c, x + 8, 16, 40, 80, 3);
-      c.strokeStyle = 'rgba(70, 40, 15, 0.3)';
-      c.stroke();
-    }
-    for (const x of [56, 76]) { circle(c, x, 86, 3.5); c.fillStyle = '#c9b26a'; c.fill(); }
-    c.fillStyle = 'rgba(40, 20, 5, 0.35)';
-    c.fillRect(0, 110, 132, 6);
-  }, { ax: 0, ay: 0 });
-
-  makePaperArt(scene, 'medicine_window', 230, 160, (c) => {
-    rect(c, 0, 0, 230, 160, 'white');
-    rect(c, 12, 12, 206, 130, 'sky');
-    glued(c, () => { circle(c, 172, 46, 18); fill(c, 'yellow'); });
-    glued(c, () => { for (const [x, y, r] of [[50, 60, 16], [70, 52, 20], [92, 62, 15]]) { circle(c, x, y, r); fill(c, 'white'); } });
-    rect(c, 12, 104, 206, 38, 'green');
-    strokePaper(c, [115, 12, 115, 142], 'white', 7);
-    strokePaper(c, [12, 76, 218, 76], 'white', 7);
-    // gingham curtains, tied back
-    for (const side of [0, 1]) {
-      glued(c, () => {
-        c.beginPath();
-        const x = side ? 230 : 0, d = side ? -1 : 1;
-        c.moveTo(x, -4);
-        c.lineTo(x + d * 64, -4);
-        c.quadraticCurveTo(x + d * 30, 70, x + d * 18, 100);
-        c.quadraticCurveTo(x + d * 36, 130, x + d * 46, 164);
-        c.lineTo(x, 164);
-        c.closePath();
-        fill(c, 'white');
-        c.save();
-        c.clip();
-        c.fillStyle = 'rgba(200, 50, 40, 0.38)';
-        for (let i = -4; i < 240; i += 16) { c.fillRect(i, -4, 8, 170); c.fillRect(-4, i, 240, 8); }
-        c.restore();
-      });
-    }
-    strokePaper(c, [0, 4, 230, 4], 'manila', 8);
-  }, { border: 2.5 });
-
-  makeArt(scene, 'medicine_counter', 128, 172, (c) => {
-    // the top, seen a little from above, its edge, and the cupboard doors under it
-    rect(c, 0, 0, 128, 32, 'cream');
-    tint(c, 'rgba(240, 236, 220, 0.4)');
-    c.fillStyle = 'rgba(120, 110, 90, 0.25)';
+  // the top of the counter Bill works at (and Mammy sits at): speckled laminate, seen a little
+  // from above, and its metal edge. The cupboards under it are Bath time's (catbath_counter).
+  makeArt(scene, 'medicine_counter', 128, COUNTER_TOP, (c) => {
+    rect(c, 0, 0, 128, COUNTER_TOP - 8, 'cream');
+    tint(c, 'rgba(226, 214, 190, 0.45)');
+    c.fillStyle = 'rgba(120, 100, 80, 0.22)';
     let s = 3;
     const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < 40; i++) c.fillRect(rnd() * 128, rnd() * 30, 1.6, 1.6);
-    rect(c, 0, 30, 128, 10, 'grey');
-    tint(c, 'rgba(230, 230, 230, 0.35)');
-    rect(c, 0, 40, 128, 132, 'manila');
-    tint(c, 'rgba(150, 90, 40, 0.38)');
-    for (const x of [4, 66]) {
-      rr(c, x, 48, 58, 118, 4);
-      c.strokeStyle = 'rgba(70, 40, 15, 0.5)';
-      c.lineWidth = 2;
-      c.stroke();
-    }
-    for (const x of [54, 74]) { circle(c, x, 64, 3.5); c.fillStyle = '#c9b26a'; c.fill(); }
-    c.fillStyle = 'rgba(40, 20, 5, 0.3)';
-    c.fillRect(0, 40, 128, 5);
+    for (let i = 0; i < 60; i++) c.fillRect(rnd() * 128, rnd() * (COUNTER_TOP - 10), 1.6, 1.6);
+    rect(c, 0, COUNTER_TOP - 8, 128, 8, 'grey');
+    tint(c, 'rgba(235, 235, 235, 0.45)');
+    c.fillStyle = 'rgba(40, 30, 20, 0.35)';
+    c.fillRect(0, COUNTER_TOP - 1.5, 128, 1.5);
   }, { ax: 0, ay: 0 });
-
-  makePaperArt(scene, 'medicine_table', TABLE.w, TABLE.h, (c) => {
-    // legs, then the cloth, red and white check, hanging over the front
-    for (const x of [30, 280]) { glued(c, () => { rr(c, x - 8, 60, 16, 116, 3); fill(c, 'manila'); }); }
-    glued(c, () => {
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(310, 0);
-      c.lineTo(306, 96);
-      for (let x = 306; x > 4; x -= 30) c.quadraticCurveTo(x - 15, 108, x - 30, 96);
-      c.closePath();
-      fill(c, 'white');
-      c.save();
-      c.clip();
-      c.fillStyle = 'rgba(200, 45, 40, 0.36)';
-      for (let i = 0; i < 320; i += 20) { c.fillRect(i, 0, 10, 120); c.fillRect(0, i, 320, 10); }
-      c.restore();
-    });
-    c.fillStyle = 'rgba(40, 20, 10, 0.18)';
-    c.fillRect(0, 12, 310, 4);
-  }, { border: 2, ax: TABLE.w / 2, ay: 0 });
 
   // ---- the people --------------------------------------------------------------------------
   for (const pose of BILL_POSES) {
