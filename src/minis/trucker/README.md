@@ -176,7 +176,7 @@ The same truck driver in the same clothes, on the same background in the same li
 
 ### TK7. The dispatch office
 
-The door the trucker comes through is a picture of its own (TK8), so it can
+The door the trucker comes through is a picture of its own (TK8D), so it can
 fly open: leave the right-hand end of the wall plain.
 
 ```text
@@ -186,11 +186,19 @@ The inside of a small truck dispatch office at a big distribution center in the 
 ### TK8. What is in the office
 
 ```text
-Six things photographed straight on, side by side with wide clear gaps between them, on one plain flat light-grey background. First: a grey steel office desk with drawers down one side, nothing on it. Second: a black CB radio base station with a speaker grille, a signal meter and two knobs. Third: a black hand-held CB microphone on its own, its coiled cord cut short. Fourth: a white coffee mug. Fifth: a clipboard with a form on it. Sixth: a grey steel door with a small wired-glass window and a push bar, shut in its frame, with a small yellow sign on it reading DRIVERS. Soft even light. No borders. Wide 16:9 image.
+Five things photographed straight on, side by side with wide clear gaps between them, on one plain flat light-grey background. First: a grey steel office desk with drawers down one side, nothing on it. Second: a black CB radio base station with a speaker grille, a signal meter and two knobs. Third: a black hand-held CB microphone on its own, its coiled cord cut short. Fourth: a white coffee mug. Fifth: a clipboard with a form on it. Soft even light. No borders. Wide 16:9 image.
 ```
 
+### TK8D, TK8E. The door, shut and flung open
+
 ```text
-The same grey steel door in the same frame, on the same background, flung wide open: the door swung right back, and nothing but darkness through the doorway. Soft even light. No borders.
+A grey steel door with a small wired-glass window and a push bar, shut in its grey steel frame, photographed straight on, on a plain flat light-grey background. A small yellow sign on the door reads DRIVERS. Soft even light. No borders.
+```
+
+Then, with that one attached:
+
+```text
+The same grey steel door in the same frame, on the same background in the same light, flung wide open: the door swung right back against the wall, and nothing but darkness through the doorway. No borders.
 ```
 
 ### TK9. The yard
