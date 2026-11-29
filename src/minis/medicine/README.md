@@ -178,16 +178,47 @@ that each can be picked; the plant itself is wanted with only a few leaves
 of its own. If a generator will not make a cannabis plant, "a leafy green
 herb plant with serrated seven-fingered leaves" gets the same shape.
 
+### How to send them
+
+All six stand by themselves (nothing is attached, and none waits on
+another's result). Five go to Gemini as one batch, in one message, below;
+MM3 goes by itself, because it has the cannabis plant in it, and if the
+generator will not make that it should not take the other five down with
+it. If it will not, the second MM3 below is the same picture without the
+word. Each comes back as its own full-size picture, named by its number.
+
+The batch (MM1, MM2, MM4, MM5, MM6):
+
+```text
+Make each of the five pictures below as its own separate image: five images, one for each, in the order given. Do not put them together in one image, and do not write the numbers on them. Each is a clean photograph on a plain flat light-grey background, with no border, no frame and no text.
+
+MM1. Three photographs of the same fair-skinned man in his sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. He faces the camera in every one. He wears a plain blue short-sleeved T-shirt and a plain white cooking apron over it, tied at the waist. First: both forearms held forward at waist height, hands flat and palms down, as if resting them on a kitchen counter in front of him (the counter is not in the picture). Second: his right hand (the left of the picture) flat at waist height in the same way, and his left arm raised with the elbow bent and a fist held up beside his head, clear of it, thumb up. Third: his right hand flat at waist height, and his left arm held straight out to his side (the right of the picture) at the height of his chest, palm up and flat, as if holding out a plate. Nothing in his hands, and nothing covers his head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM2. Three photographs of the same fair-skinned woman in her sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. She sits on a stool facing the camera in every one. She wears a green cardigan, buttoned, over a white blouse with a collar. First: her arms folded across her at waist height, resting on a counter in front of her (the counter is not in the picture), shoulders up, cross. Second: one forearm resting forward at waist height, and her other hand raised to just under her chin as if about to take a bite of something small held in her fingers. Third: sat back and relaxed, both forearms resting forward at waist height a little apart, hands open and palms down. Nothing in her hands, and nothing covers her head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM4. Six things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background. First: a bar of dark chocolate, the red wrapper torn back from one end. Second: a red tin of cocoa powder with a cream label, standing upright, its lid on. Third: an empty clear glass rectangular baking dish, seen exactly from the side, at the height of its rim. Fourth: a kitchen knife with a black handle, lying flat, the blade pointing left. Fifth: a plain white dinner plate, seen from the front and a little from above. Sixth: one square chocolate brownie, seen from the front and a little from above. Each whole thing is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM5. Three photographs side by side with wide clear gaps between them, on one plain flat light-grey studio background, each of the same clear glass rectangular baking dish seen from straight above, the dish filling its photograph. First: full of raw, glossy chocolate brownie batter. Second: full of perfectly baked chocolate brownies, a dark crackled top, uncut. Third: full of burnt brownies, black and cracked, uncut. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM6. A photograph of the front of a 1970s cream-coloured electric oven, seen exactly from the front, on a plain flat light-grey studio background: the control panel along the top with four white knobs and a round wind-up kitchen timer dial on the right, and below it the oven door with a long chrome handle and a big rectangular window, the inside dark. The whole oven is in frame. Soft even light, no shadows on the background. No text, no borders. Square image.
+```
+
+By itself (MM3, the one below; or, if that is refused, this):
+
+```text
+Five things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background. First: a small leafy green herb plant with serrated seven-fingered leaves, in a terracotta clay pot, seen from the front, with a few leaves, and its stalks bare where leaves have been picked. Second: a single one of its leaves by itself, seven serrated fingers spread like a hand, its stalk at the bottom. Third: a steel saucepan with a black handle pointing to the right, seen from the front and a little from above, empty. Fourth: a big cream-coloured ceramic mixing bowl with two blue stripes round the outside, seen from the front and a little from above so that the inside shows, empty. Fifth: a long wooden spoon, standing upright, the bowl of the spoon at the bottom. Each whole thing is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+```
+
 ### MM1. Bill, behind the counter
 
 ```text
-Three photographs of the same man in his sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. He faces the camera in every one. He wears a plain blue short-sleeved T-shirt and a plain white cooking apron over it, tied at the waist. First: both forearms held forward at waist height, hands flat and palms down, as if resting them on a kitchen counter in front of him (the counter is not in the picture). Second: his right hand (the left of the picture) flat at waist height in the same way, and his left arm raised with the elbow bent and a fist held up beside his head, thumb up. Third: his right hand flat at waist height, and his left arm held straight out to his side (the right of the picture) at the height of his chest, palm up and flat, as if holding out a plate. Nothing in his hands, and nothing covers his head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Three photographs of the same fair-skinned man in his sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. He faces the camera in every one. He wears a plain blue short-sleeved T-shirt and a plain white cooking apron over it, tied at the waist. First: both forearms held forward at waist height, hands flat and palms down, as if resting them on a kitchen counter in front of him (the counter is not in the picture). Second: his right hand (the left of the picture) flat at waist height in the same way, and his left arm raised with the elbow bent and a fist held up beside his head, clear of it, thumb up. Third: his right hand flat at waist height, and his left arm held straight out to his side (the right of the picture) at the height of his chest, palm up and flat, as if holding out a plate. Nothing in his hands, and nothing covers his head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 ### MM2. Mammy, sat at the counter
 
 ```text
-Three photographs of the same woman in her sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. She sits on a stool facing the camera in every one. She wears a green cardigan, buttoned, over a white blouse with a collar. First: her arms folded across her at waist height, resting on a counter in front of her (the counter is not in the picture), shoulders up, cross. Second: one forearm resting forward at waist height, and her other hand raised to just under her chin as if about to take a bite of something small held in her fingers. Third: sat back and relaxed, both forearms resting forward at waist height a little apart, hands open and palms down. Nothing in her hands, and nothing covers her head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Three photographs of the same fair-skinned woman in her sixties from the waist up, side by side with wide clear gaps between them, on one plain flat light-grey studio background. She sits on a stool facing the camera in every one. She wears a green cardigan, buttoned, over a white blouse with a collar. First: her arms folded across her at waist height, resting on a counter in front of her (the counter is not in the picture), shoulders up, cross. Second: one forearm resting forward at waist height, and her other hand raised to just under her chin as if about to take a bite of something small held in her fingers. Third: sat back and relaxed, both forearms resting forward at waist height a little apart, hands open and palms down. Nothing in her hands, and nothing covers her head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 ### MM3. The herb, the butter, and the bowl
