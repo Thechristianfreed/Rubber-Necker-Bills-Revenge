@@ -40,16 +40,21 @@ mc.OUT = os.path.join(HERE, "assets")                        # where the pieces 
 BILL_SHEETS = [("TK1-bill-sheet1", ["mic", "point", "yell", "stance"]),
                ("TK2-bill-sheet2", ["knuckles", "neck", "box", "flex"]),
                ("TK3-bill-sheet3", ["shock", "cover", "sorry", "shake"])]
-MAN_SHEETS = [("TK4-trucker-sheet1", ["storm", "point", "fist", "thumb"])]
+MAN_SHEETS = [("TK4-trucker-sheet1", ["storm", "point", "fist", "thumb"]),
+              ("TK5-trucker-sheet2", ["yell", "knuckles", "folded", "shake"])]
+# The pose on each of his sheets that he stands up straightest in: each sheet is drawn to the size
+# that makes him MAN_TALL in it (the two sheets were made separately, and need not match).
+MAN_STANDS = {"TK4-trucker-sheet1": "point", "TK5-trucker-sheet2": "folded"}
 # The trucker's poses that have no photo yet, and the photo each borrows meanwhile.
-# (For the handshake, storming in: his fist is out in front of him at the height Bill's hand is.)
-STAND_INS = {"yell": "fist", "knuckles": "thumb", "folded": "thumb", "shake": "storm", "lunge": "storm"}
+STAND_INS = {"lunge": "storm"}
+# His face on the VS screen: everything of him above the collar of his shirt, in this pose.
+MUG = ("TK5-trucker-sheet2", "yell")
 # How big they are drawn: Bill's chin this high above the floor when he stands on the radio,
 # and the trucker this tall, cap to boots, pointing (a head shorter than Bill, as the story has it).
 BILL_CHIN = 252
 MAN_TALL = 272
 # Where the working hand is: the end of the arm, this way.
-HANDS = {("bill", "shake"): "right", ("man", "point"): "left", ("man", "storm"): "left"}
+HANDS = {("bill", "shake"): "right", ("man", "point"): "left", ("man", "storm"): "left", ("man", "shake"): "left"}
 
 # The backdrops: how big each is drawn (game pixels to one of the photo's), and the rows and
 # columns in the photo that the game puts things by.
@@ -129,28 +134,18 @@ def people(pieces, bodies):
                 at = (spot[0] + x0, spot[1] + y0)
                 if who == "bill" and pose == "mic":
                     scale["bill"] = BILL_CHIN / (at[1] - cy)
-                if who == "man" and pose == "point":
+                if who == "man" and MAN_STANDS[sheet] == pose:
                     ys, _ = np.where(head > 0.5)
-                    scale["man"] = MAN_TALL / (at[1] - ys.min())
+                    scale[sheet] = MAN_TALL / (at[1] - ys.min())
                 mc.save(f"{who}-{pose}.png", piece)
-                entry = dict(file=f"{who}-{pose}.png", at=(spot[0] / piece.shape[1], spot[1] / piece.shape[0]),
+                entry = dict(file=f"{who}-{pose}.png", sheet=sheet, at=(spot[0] / piece.shape[1], spot[1] / piece.shape[0]),
                              chin=(cx - at[0], cy - at[1]), tilt=tilt, tall=tall)
                 if (who, pose) in HANDS:
                     hx, hy = hand_of(piece, HANDS[(who, pose)])
                     entry["hand"] = (hx - spot[0], hy - spot[1])
                 bodies[(who, pose)] = entry
-                if who == "man" and pose == "point":
-                    # his face, big, for the VS screen
-                    # (Adobe's selection leaves out his open mouth and the front of his face: it is
-                    # closed up, and then only what the cutout has of him inside it is kept)
-                    ys, xs = np.where(head > 0.5)
-                    whole = cv2.morphologyEx((head > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
-                    outline, _ = cv2.findContours(whole, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-                    whole = np.zeros_like(whole)
-                    cv2.drawContours(whole, outline, -1, 1, thickness=cv2.FILLED)
-                    mug = cut.copy()
-                    mug[..., 3] = np.minimum(mug[..., 3], cv2.GaussianBlur(whole.astype(np.float32), (0, 0), 0.8))
-                    mc.save("man-mug.png", mug[ys.min() - 3:ys.max() + 4, xs.min() - 3:xs.max() + 4])
+                if (sheet, pose) == MUG:
+                    mug(cut, head, sheet)
     # Bill's heads are turned a little towards the right in every photo, which leans what is
     # measured: his own face is square to the camera, so it takes only how far each one tips
     # beside the rest of them.
@@ -161,10 +156,35 @@ def people(pieces, bodies):
     for pose, borrowed in STAND_INS.items():
         bodies[("man", pose)] = dict(bodies[("man", borrowed)], stand_in=borrowed)
     for (who, pose), e in bodies.items():
-        k = scale[who]
+        k = scale["bill"] if who == "bill" else scale[e["sheet"]]
         e["scale"] = k
         pieces.append(dict(key=f"trucker_{'bill' if who == 'bill' else 'man'}_{pose}", file=e["file"], scale=k, anchor=e["at"]))
     pieces.append(dict(key="trucker_mug", file="man-mug.png", h=210, border=3))
+
+
+def mug(cut, head, sheet):
+    """The trucker's whole head, big, for the VS screen: all there is of him round his head (Adobe's
+    cutout, so the cap, the hair, the ears, the open mouth and the beard are all there, which Adobe's
+    selection of his head is not), less his shirt and hands (Adobe's selection of those)."""
+    ys, xs = np.where(head > 0.5)
+    pad = 14
+    y0, y1, x0, x1 = ys.min() - pad, ys.max() + pad, xs.min() - pad, xs.max() + pad
+    shirt = cv2.dilate((mc.selection(f"{sheet}-clothesmask.png") > 0.5).astype(np.uint8), np.ones((3, 3), np.uint8))
+    # and it ends in a clean line from the bottom of his beard round to the back of his head (the
+    # outline of Adobe's head selection, pulled tight and let out a little), not wherever the box does
+    hull = np.zeros(head.shape, np.uint8)
+    cv2.fillConvexPoly(hull, cv2.convexHull(np.column_stack([xs, ys]).astype(np.int32)), 1)
+    hull = cv2.dilate(hull, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    part = cut[y0:y1, x0:x1].copy()
+    part[..., 3] *= (1 - shirt[y0:y1, x0:x1]) * hull[y0:y1, x0:x1]
+    # only the head and what hangs from it: the biggest piece, with no holes in it
+    n, lab, st, _ = cv2.connectedComponentsWithStats((part[..., 3] > 0.3).astype(np.uint8), 8)
+    keep = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    outline, _ = cv2.findContours(keep, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    keep = np.zeros_like(keep)
+    cv2.drawContours(keep, outline, -1, 1, thickness=cv2.FILLED)
+    part[..., 3] = np.minimum(part[..., 3], cv2.GaussianBlur(cv2.dilate(keep, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.7))
+    mc.save("man-mug.png", mc.trim(part))
 
 
 def things(pieces):

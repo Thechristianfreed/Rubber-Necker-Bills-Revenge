@@ -125,17 +125,15 @@ and the game uses those.
 ## Pictures
 
 **Made and in the game** (29 November 2026, from the owner's Drive folder "Big
-Rig Trucking Assets"): TK1, TK2, TK3, TK4, TK7, TK8, TK8D, TK8E, TK9, TK10 and
-TK11. **Not made yet: TK5 and TK6**, the trucker's other five poses (roaring,
-cracking his knuckles, arms folded, offering his hand, lunging) and his
-portrait. Until they come, each of those poses borrows one of his four
-(`STAND_INS` in `cut.py`: roaring is the raised fist, the knuckles and the arms
-folded are the thumb at his chest, the handshake and the lunge are storming in,
-which at least has his fist out in front of him where Bill's hand is), so there
-is no real handshake yet, and his face on the VS screen is cut from the pointing
-photo and is a little soft. When TK5 and TK6
-come: their poses go in `MAN_SHEETS`, out of `STAND_INS`, and the portrait
-becomes `man-mug.png`.
+Rig Trucking Assets"): TK1 to TK5, TK7, TK8, TK8D, TK8E, TK9, TK10 and TK11 (TK5
+came later, as "TK4_Set2"). **Not made: TK6**, the trucker lunging and his
+portrait. The lunge borrows his storming-in pose (`STAND_INS` in `cut.py`), and
+his face on the VS screen is the whole of his head from the roaring pose: all
+of the cutout round it (cap, hair, ears, open mouth, beard), less his shirt
+(Adobe's selection of it, `TK5-trucker-sheet2-clothesmask.png`), finished in a
+clean line from the bottom of his beard to the back of his head. His two sheets
+are each drawn to the size that makes him the same height standing up
+(`MAN_STANDS`).
 
 How they were cut: Adobe took the background off each sheet, and selected the
 heads on Bill's three and the trucker's (Hair, Face, ears, Beard, and Hat for
