@@ -4,6 +4,10 @@
 // to the shelf for the next. Says which games came up, in what order, how each went, and
 // every error, counting any file that did not load. Run it on the built page (dist-single),
 // where the sound files are. The picture is of the shelf at the end, with every mark on it.
+//
+// ONLY for a change to the shelf itself (src/scenes/MiniScene.ts). It takes about eight
+// minutes a bot. A game, new or being brought into main, is tested by its own tape alone:
+// mini_show.cjs, or &mini=<id> on the address.
 const { open, auto, tally } = require('./lib.cjs');
 (async () => {
   const [base, out, bot = '', width = '880'] = process.argv.slice(2);
