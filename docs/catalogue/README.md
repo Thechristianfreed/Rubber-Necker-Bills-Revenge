@@ -9,11 +9,19 @@ The size is how big the picture is drawn, in the game's own pixels (the page is 
 - [Cars](#cars) (22)
 - [People: bodies](#bodies) (77)
 - [People: faces](#faces) (32)
-- [People: everybody's faces](#cast) (206)
+- [People: everybody's faces](#cast) (208)
 - [The rubberneckers, and the animals](#gawkers) (51)
 - [Effects](#effects) (25)
-- [Words on bursts](#words) (51)
+- [Words on bursts](#words) (94)
 - [The interface](#interface) (26)
+- [The quick game "catbath"](#game-catbath) (57)
+- [The quick game "favorite"](#game-favorite) (8)
+- [The quick game "golf"](#game-golf) (68)
+- [The quick game "homecoming"](#game-homecoming) (32)
+- [The quick game "ownbasket"](#game-ownbasket) (36)
+- [The quick game "papillon"](#game-papillon) (52)
+- [The quick game "ride"](#game-ride) (47)
+- [The quick game "veggies"](#game-veggies) (27)
 
 <a id="places"></a>
 
@@ -359,6 +367,7 @@ One set for each of the family, every look the same size and hung from the same 
 | `face_branson_shocked` | 54 x 83 |  | `src/assets/scrap/face-branson-shocked.webp` |
 | `face_branson_smile` | 54 x 81 |  | `src/assets/scrap/face-branson-smile.webp` |
 | `face_branson_smug` | 54 x 81 |  | `src/assets/scrap/face-branson-smug.webp` |
+| `face_branson_stuffed` | 56 x 81 |  | `src/assets/scrap/face-branson-stuffed.webp` |
 | `face_branson_talking` | 54 x 81 |  | `src/assets/scrap/face-branson-talking.webp` |
 | `face_branson_worried` | 54 x 81 |  | `src/assets/scrap/face-branson-worried.webp` |
 | `face_branson_yell` | 54 x 83 |  | `src/assets/scrap/face-branson-yell.webp` |
@@ -458,6 +467,7 @@ One set for each of the family, every look the same size and hung from the same 
 | `face_pappy_laugh` | 62 x 83 |  | `src/assets/scrap/face-pappy-laugh.webp` |
 | `face_pappy_ouch` | 62 x 82 |  | `src/assets/scrap/face-pappy-ouch.webp` |
 | `face_pappy_photo` | 56 x 82 |  | `src/assets/scrap/face-pappy-photo.webp` |
+| `face_pappy_pucker` | 62 x 81 |  | `src/assets/scrap/face-pappy-pucker.webp` |
 | `face_pappy_shocked` | 62 x 85 |  | `src/assets/scrap/face-pappy-shocked.webp` |
 | `face_pappy_silly` | 60 x 84 |  | `src/assets/scrap/face-pappy-silly.webp` |
 | `face_pappy_smile` | 64 x 81 |  | `src/assets/scrap/face-pappy-smile.webp` |
@@ -645,6 +655,8 @@ Shown with `this.host.word('bonk', x, y)`: the name without "word_".
 
 ![Words on bursts, sheet 2](words-2.jpg)
 
+![Words on bursts, sheet 3](words-3.jpg)
+
 | Name | Size | | File |
 | --- | --- | --- | --- |
 | `stamp_lose` | 300 x 204 |  | paper |
@@ -655,6 +667,14 @@ Shown with `this.host.word('bonk', x, y)`: the name without "word_".
 | `word_bonk` | 106 x 75 |  | `src/assets/scrap/word-bonk.webp` |
 | `word_bop` | 106 x 75 |  | `src/assets/scrap/word-bop.webp` |
 | `word_busted` | 330 x 224 |  | paper |
+| `word_catbath_clean` | 460 x 313 |  | paper |
+| `word_catbath_hiss` | 120 x 82 |  | paper |
+| `word_catbath_mwah` | 130 x 88 |  | paper |
+| `word_catbath_out` | 170 x 116 |  | paper |
+| `word_catbath_rawr` | 130 x 88 |  | paper |
+| `word_catbath_scrub` | 118 x 80 |  | paper |
+| `word_catbath_splash` | 170 x 116 |  | paper |
+| `word_catbath_twist` | 118 x 80 |  | paper |
 | `word_clang` | 112 x 76 |  | paper |
 | `word_cough` | 126 x 86 |  | paper |
 | `word_crash` | 118 x 80 |  | paper |
@@ -663,11 +683,25 @@ Shown with `this.host.word('bonk', x, y)`: the name without "word_".
 | `word_dodged` | 108 x 73 |  | paper |
 | `word_extra` | 340 x 231 |  | paper |
 | `word_fatality` | 520 x 190 |  | paper |
+| `word_favorite_anniversary` | 310 x 164 |  | paper |
+| `word_favorite_hic` | 104 x 71 |  | paper |
 | `word_fight` | 360 x 245 |  | paper |
 | `word_flawless` | 560 x 92 |  | paper |
 | `word_gethim` | 320 x 218 |  | paper |
+| `word_golf_crash` | 330 x 224 |  | paper |
+| `word_golf_niceshot` | 330 x 224 |  | paper |
+| `word_golf_nothanks` | 136 x 92 |  | paper |
+| `word_golf_paid` | 360 x 245 |  | paper |
+| `word_golf_shanked` | 300 x 204 |  | paper |
+| `word_golf_sold` | 104 x 71 |  | paper |
 | `word_goodboy` | 118 x 80 |  | paper |
 | `word_grandslam` | 350 x 238 |  | paper |
+| `word_homecoming_bang` | 300 x 204 |  | paper |
+| `word_homecoming_click` | 130 x 88 |  | paper |
+| `word_homecoming_hmph` | 122 x 83 |  | paper |
+| `word_homecoming_kiss` | 128 x 87 |  | paper |
+| `word_homecoming_kiss2` | 128 x 87 |  | paper |
+| `word_homecoming_kiss3` | 128 x 87 |  | paper |
 | `word_homerun` | 330 x 224 |  | paper |
 | `word_inthebox` | 124 x 84 |  | paper |
 | `word_ko` | 380 x 258 |  | paper |
@@ -678,11 +712,27 @@ Shown with `this.host.word('bonk', x, y)`: the name without "word_".
 | `word_noeffect` | 136 x 92 |  | paper |
 | `word_nope` | 104 x 71 |  | paper |
 | `word_ow` | 86 x 58 |  | paper |
+| `word_ownbasket_boing` | 128 x 87 |  | paper |
+| `word_ownbasket_buzzer` | 150 x 102 |  | paper |
+| `word_ownbasket_clank` | 128 x 87 |  | paper |
+| `word_ownbasket_rebound` | 164 x 112 |  | paper |
+| `word_ownbasket_steal` | 128 x 87 |  | paper |
+| `word_ownbasket_stolen` | 136 x 92 |  | paper |
+| `word_ownbasket_swish` | 170 x 116 |  | paper |
+| `word_ownbasket_wrong` | 236 x 160 |  | paper |
 | `word_pah` | 300 x 204 |  | paper |
+| `word_papillon_badumtss` | 190 x 129 |  | paper |
+| `word_papillon_bonappetit` | 400 x 130 |  | paper |
+| `word_papillon_coincidence` | 430 x 140 |  | paper |
 | `word_perfect` | 124 x 84 |  | `src/assets/scrap/word-perfect.webp` |
 | `word_pff` | 120 x 82 |  | paper |
 | `word_pocketsand` | 470 x 320 |  | paper |
 | `word_pow` | 106 x 75 |  | `src/assets/scrap/word-pow.webp` |
+| `word_ride_boot` | 140 x 95 |  | paper |
+| `word_ride_mwah` | 130 x 88 |  | paper |
+| `word_ride_pop` | 118 x 80 |  | paper |
+| `word_ride_quack` | 124 x 84 |  | paper |
+| `word_ride_yip` | 96 x 65 |  | paper |
 | `word_roadrage` | 330 x 224 |  | paper |
 | `word_round` | 300 x 204 |  | paper |
 | `word_shove` | 150 x 102 |  | paper |
@@ -693,6 +743,11 @@ Shown with `this.host.word('bonk', x, y)`: the name without "word_".
 | `word_thwack` | 106 x 73 |  | `src/assets/scrap/word-thwack.webp` |
 | `word_tickles` | 136 x 92 |  | paper |
 | `word_toomany` | 140 x 95 |  | paper |
+| `word_veggies_burp` | 128 x 87 |  | paper |
+| `word_veggies_cleanplate` | 340 x 231 |  | paper |
+| `word_veggies_gulp` | 150 x 102 |  | paper |
+| `word_veggies_nope` | 132 x 90 |  | paper |
+| `word_veggies_ptooey` | 200 x 136 |  | paper |
 | `word_whack` | 106 x 74 |  | `src/assets/scrap/word-whack.webp` |
 | `word_whiff` | 140 x 95 |  | paper |
 | `word_yeowch` | 160 x 109 |  | paper |
@@ -735,3 +790,426 @@ Buttons, tape, meters and marks.
 | `title_card` | 440 x 232 |  | paper |
 | `title_sub` | 290 x 50 |  | paper |
 | `you_are` | 250 x 44 |  | paper |
+
+<a id="game-catbath"></a>
+
+## The quick game "catbath"
+
+Made by `src/minis/catbath`, and kept in its folder.
+
+![The quick game "catbath", sheet 1](game-catbath-1.jpg)
+
+![The quick game "catbath", sheet 2](game-catbath-2.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `catbath_arrow` | 60 x 120 |  | paper |
+| `catbath_basin` | 250 x 30 |  | paper |
+| `catbath_board` | 99 x 176 |  | `src/minis/catbath/assets/board.webp` |
+| `catbath_bubble` | 24 x 24 |  | paper |
+| `catbath_cat0_dry` | 75 x 160 |  | `src/minis/catbath/assets/cat0-dry.webp` |
+| `catbath_cat0_line` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
+| `catbath_cat0_mad` | 85 x 150 |  | `src/minis/catbath/assets/cat0-mad.webp` |
+| `catbath_cat0_out` | 56 x 150 |  | `src/minis/catbath/assets/cat0-out.webp` |
+| `catbath_cat0_sit` | 93 x 115 |  | `src/minis/catbath/assets/cat0-sit.webp` |
+| `catbath_cat0_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
+| `catbath_cat0_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat0-wet.webp` |
+| `catbath_cat0_wrung` | 230 x 58 |  | `src/minis/catbath/assets/cat0-wrung.webp` |
+| `catbath_cat1_dry` | 74 x 160 |  | `src/minis/catbath/assets/cat1-dry.webp` |
+| `catbath_cat1_line` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
+| `catbath_cat1_mad` | 85 x 150 |  | `src/minis/catbath/assets/cat1-mad.webp` |
+| `catbath_cat1_out` | 56 x 150 |  | `src/minis/catbath/assets/cat1-out.webp` |
+| `catbath_cat1_sit` | 74 x 115 |  | `src/minis/catbath/assets/cat1-sit.webp` |
+| `catbath_cat1_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
+| `catbath_cat1_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat1-wet.webp` |
+| `catbath_cat1_wrung` | 230 x 57 |  | `src/minis/catbath/assets/cat1-wrung.webp` |
+| `catbath_cat2_dry` | 74 x 160 |  | `src/minis/catbath/assets/cat2-dry.webp` |
+| `catbath_cat2_line` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
+| `catbath_cat2_mad` | 86 x 150 |  | `src/minis/catbath/assets/cat2-mad.webp` |
+| `catbath_cat2_out` | 56 x 150 |  | `src/minis/catbath/assets/cat2-out.webp` |
+| `catbath_cat2_sit` | 77 x 115 |  | `src/minis/catbath/assets/cat2-sit.webp` |
+| `catbath_cat2_soak` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
+| `catbath_cat2_wet` | 46 x 150 |  | `src/minis/catbath/assets/cat2-wet.webp` |
+| `catbath_cat2_wrung` | 230 x 58 |  | `src/minis/catbath/assets/cat2-wrung.webp` |
+| `catbath_counter` | 1012 x 200 | strip | `src/minis/catbath/assets/counter.jpg` |
+| `catbath_drop` | 10 x 14 |  | paper |
+| `catbath_fist_choke_0` | 17 x 17 |  | `src/minis/catbath/assets/pappy-choke-fist0.webp` |
+| `catbath_fist_choke_1` | 17 x 17 |  | `src/minis/catbath/assets/pappy-choke-fist1.webp` |
+| `catbath_fist_hang_0` | 17 x 17 |  | `src/minis/catbath/assets/pappy-hang-fist0.webp` |
+| `catbath_fist_hang_1` | 17 x 17 |  | `src/minis/catbath/assets/pappy-hang-fist1.webp` |
+| `catbath_fist_scrub_0` | 16 x 16 |  | `src/minis/catbath/assets/pappy-scrub-fist0.webp` |
+| `catbath_fist_scrub_1` | 16 x 16 |  | `src/minis/catbath/assets/pappy-scrub-fist1.webp` |
+| `catbath_fist_wring_0` | 17 x 17 |  | `src/minis/catbath/assets/pappy-wring-fist0.webp` |
+| `catbath_fist_wring_1` | 17 x 17 |  | `src/minis/catbath/assets/pappy-wring-fist1.webp` |
+| `catbath_fly` | 16 x 12 |  | paper |
+| `catbath_hand` | 30 x 30 |  | paper |
+| `catbath_head_pappy` | 90 x 104 |  | paper |
+| `catbath_hook` | 20 x 30 |  | paper |
+| `catbath_kitchen` | 1344 x 576 | strip | `src/minis/catbath/assets/kitchen.jpg` |
+| `catbath_pappy_choke` | 100 x 130 |  | `src/minis/catbath/assets/pappy-choke.webp` |
+| `catbath_pappy_grab` | 116 x 128 |  | `src/minis/catbath/assets/pappy-grab.webp` |
+| `catbath_pappy_hang` | 107 x 187 |  | `src/minis/catbath/assets/pappy-hang.webp` |
+| `catbath_pappy_scrub` | 81 x 124 |  | `src/minis/catbath/assets/pappy-scrub.webp` |
+| `catbath_pappy_stand` | 95 x 125 |  | `src/minis/catbath/assets/pappy-stand.webp` |
+| `catbath_pappy_wring` | 104 x 127 |  | `src/minis/catbath/assets/pappy-wring.webp` |
+| `catbath_peg` | 10 x 40 |  | `src/minis/catbath/assets/peg.webp` |
+| `catbath_rope` | 32 x 8 |  | paper |
+| `catbath_scratch` | 34 x 30 |  | paper |
+| `catbath_spin` | 150 x 150 |  | paper |
+| `catbath_sprayer` | 31 x 84 |  | `src/minis/catbath/assets/sprayer.webp` |
+| `catbath_stink` | 30 x 60 |  | paper |
+| `catbath_suds` | 196 x 84 |  | `src/minis/catbath/assets/suds.webp` |
+| `catbath_tap` | 66 x 100 |  | `src/minis/catbath/assets/tap.webp` |
+
+<a id="game-favorite"></a>
+
+## The quick game "favorite"
+
+Made by `src/minis/favorite`, and kept in its folder.
+
+![The quick game "favorite"](game-favorite.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `favorite_bottle` | 46 x 170 |  | `src/minis/favorite/assets/bottle.webp` |
+| `favorite_bottle_empty` | 46 x 170 |  | `src/minis/favorite/assets/bottle-empty.webp` |
+| `favorite_cup` | 61 x 131 |  | `src/minis/favorite/assets/hand-cup.webp` |
+| `favorite_heart` | 46 x 41 |  | `src/minis/favorite/assets/heart.webp` |
+| `favorite_heart_empty` | 46 x 41 |  | `src/minis/favorite/assets/heart-empty.webp` |
+| `favorite_no1` | 40 x 40 |  | paper |
+| `favorite_point` | 113 x 77 |  | `src/minis/favorite/assets/hand-point.webp` |
+| `favorite_shh` | 53 x 132 |  | `src/minis/favorite/assets/hand-shh.webp` |
+
+<a id="game-golf"></a>
+
+## The quick game "golf"
+
+Made by `src/minis/golf`, and kept in its folder.
+
+![The quick game "golf", sheet 1](game-golf-1.jpg)
+
+![The quick game "golf", sheet 2](game-golf-2.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `golf_aim` | 36 x 36 |  | paper |
+| `golf_bag` | 58 x 150 |  | `src/minis/golf/assets/bag.webp` |
+| `golf_ball` | 12 x 12 |  | `src/minis/golf/assets/ball.webp` |
+| `golf_ball_big` | 132 x 133 |  | `src/minis/golf/assets/ball.webp` |
+| `golf_bill_ohno` | 111 x 224 |  | `src/minis/golf/assets/bill-ohno.webp` |
+| `golf_bill_stand` | 110 x 202 |  | `src/minis/golf/assets/bill-stand.webp` |
+| `golf_boards` | 96 x 100 |  | paper |
+| `golf_bollard` | 17 x 92 |  | `src/minis/golf/assets/bollard.webp` |
+| `golf_bottle` | 12 x 36 |  | `src/minis/golf/assets/bottle.webp` |
+| `golf_btn_swing` | 176 x 86 |  | paper |
+| `golf_card` | 616 x 450 |  | `src/minis/golf/assets/card.jpg` |
+| `golf_chad_address` | 69 x 115 |  | `src/minis/golf/assets/chad-address.webp` |
+| `golf_chad_address_iron` | 69 x 114 |  | `src/minis/golf/assets/chad-address-iron.webp` |
+| `golf_chad_back` | 69 x 146 |  | `src/minis/golf/assets/chad-back.webp` |
+| `golf_chad_back_iron` | 69 x 144 |  | `src/minis/golf/assets/chad-back-iron.webp` |
+| `golf_chad_follow` | 79 x 125 |  | `src/minis/golf/assets/chad-follow.webp` |
+| `golf_chad_follow_iron` | 78 x 125 |  | `src/minis/golf/assets/chad-follow-iron.webp` |
+| `golf_club_driver` | 84 x 14 |  | `src/minis/golf/assets/club-driver.webp` |
+| `golf_club_iron` | 84 x 14 |  | `src/minis/golf/assets/club-iron.webp` |
+| `golf_coin` | 14 x 14 |  | paper |
+| `golf_cooler` | 70 x 86 |  | `src/minis/golf/assets/cooler.webp` |
+| `golf_dirt` | 128 x 64 |  | paper |
+| `golf_fairway` | 128 x 64 |  | paper |
+| `golf_fill` | 40 x 8 |  | paper |
+| `golf_flag` | 42 x 72 |  | paper |
+| `golf_gate` | 181 x 112 |  | `src/minis/golf/assets/gate.webp` |
+| `golf_green` | 150 x 26 |  | paper |
+| `golf_head_bill` | 84 x 86 |  | paper |
+| `golf_head_chad` | 84 x 86 |  | paper |
+| `golf_head_shane` | 84 x 86 |  | paper |
+| `golf_hills` | 512 x 150 |  | paper |
+| `golf_houses` | 240 x 84 |  | paper |
+| `golf_jar` | 32 x 54 |  | `src/minis/golf/assets/jar.webp` |
+| `golf_meter` | 56 x 268 |  | paper |
+| `golf_p0_walk1` | 128 x 206 |  | `src/minis/golf/assets/p0-walk1.webp` |
+| `golf_p0_walk2` | 52 x 209 |  | `src/minis/golf/assets/p0-walk2.webp` |
+| `golf_p1_walk1` | 126 x 204 |  | `src/minis/golf/assets/p1-walk1.webp` |
+| `golf_p1_walk2` | 54 x 207 |  | `src/minis/golf/assets/p1-walk2.webp` |
+| `golf_p2_walk1` | 124 x 206 |  | `src/minis/golf/assets/p2-walk1.webp` |
+| `golf_p2_walk2` | 54 x 209 |  | `src/minis/golf/assets/p2-walk2.webp` |
+| `golf_p3_run1` | 177 x 194 |  | `src/minis/golf/assets/p3-run1.webp` |
+| `golf_p3_run2` | 119 x 202 |  | `src/minis/golf/assets/p3-run2.webp` |
+| `golf_p4_run1` | 171 x 193 |  | `src/minis/golf/assets/p4-run1.webp` |
+| `golf_p4_run2` | 101 x 202 |  | `src/minis/golf/assets/p4-run2.webp` |
+| `golf_p5_run1` | 184 x 196 |  | `src/minis/golf/assets/p5-run1.webp` |
+| `golf_p5_run2` | 129 x 204 |  | `src/minis/golf/assets/p5-run2.webp` |
+| `golf_path` | 128 x 80 |  | paper |
+| `golf_pavement` | 128 x 64 |  | paper |
+| `golf_place_lot` | 1539 x 660 | strip | `src/minis/golf/assets/lot.jpg` |
+| `golf_place_tee` | 1539 x 660 | strip | `src/minis/golf/assets/tee.jpg` |
+| `golf_place_trail` | 1539 x 660 | strip | `src/minis/golf/assets/trail.jpg` |
+| `golf_shard` | 18 x 22 |  | paper |
+| `golf_sign` | 78 x 104 |  | `src/minis/golf/assets/sign.webp` |
+| `golf_sky` | 64 x 64 |  | paper |
+| `golf_smash` | 100 x 132 |  | paper |
+| `golf_stoppaint` | 150 x 40 |  | paper |
+| `golf_stopsign` | 50 x 168 |  | `src/minis/golf/assets/stopsign.webp` |
+| `golf_store` | 463 x 350 |  | `src/minis/golf/assets/store.webp` |
+| `golf_table` | 136 x 130 |  | `src/minis/golf/assets/table.webp` |
+| `golf_tee` | 6 x 14 |  | paper |
+| `golf_teebox` | 460 x 56 |  | paper |
+| `golf_trailsign` | 176 x 150 |  | `src/minis/golf/assets/trailsign.webp` |
+| `golf_trees` | 256 x 300 |  | paper |
+| `golf_want` | 56 x 56 |  | paper |
+| `golf_wind` | 112 x 112 |  | paper |
+| `golf_wind_arrow` | 80 x 30 |  | paper |
+| `golf_window_new` | 98 x 150 |  | `src/minis/golf/assets/window-new.webp` |
+| `golf_zone` | 40 x 30 |  | paper |
+
+<a id="game-homecoming"></a>
+
+## The quick game "homecoming"
+
+Made by `src/minis/homecoming`, and kept in its folder.
+
+![The quick game "homecoming"](game-homecoming.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `homecoming_arrow` | 372 x 112 |  | paper |
+| `homecoming_boards` | 96 x 64 |  | paper |
+| `homecoming_door` | 190 x 411 |  | `src/minis/homecoming/assets/door.webp` |
+| `homecoming_door_in` | 189 x 352 |  | `src/minis/homecoming/assets/door-in.webp` |
+| `homecoming_doorway` | 268 x 452 |  | paper |
+| `homecoming_glow` | 360 x 360 |  | paper |
+| `homecoming_hand_key` | 240 x 257 |  | `src/minis/homecoming/assets/hand-key.webp` |
+| `homecoming_key0` | 81 x 182 |  | `src/minis/homecoming/assets/key0.webp` |
+| `homecoming_key1` | 77 x 179 |  | `src/minis/homecoming/assets/key1.webp` |
+| `homecoming_key2` | 87 x 186 |  | `src/minis/homecoming/assets/key2.webp` |
+| `homecoming_lamp` | 50 x 84 |  | paper |
+| `homecoming_lips` | 30 x 22 |  | paper |
+| `homecoming_mammy_bent` | 103 x 205 |  | `src/minis/homecoming/assets/mammy-bent.webp` |
+| `homecoming_mammy_big_angry` | 283 x 292 |  | `src/assets/scrap/face-mammy-angry.webp` |
+| `homecoming_mammy_big_yell` | 282 x 293 |  | `src/assets/scrap/face-mammy-yell.webp` |
+| `homecoming_mammy_door` | 310 x 349 |  | `src/minis/homecoming/assets/mammy-door.webp` |
+| `homecoming_mammy_head_glad` | 110 x 110 |  | paper |
+| `homecoming_mammy_head_mad` | 110 x 110 |  | paper |
+| `homecoming_mammy_stand` | 124 x 205 |  | `src/minis/homecoming/assets/mammy-stand.webp` |
+| `homecoming_mat` | 250 x 34 |  | paper |
+| `homecoming_pappy_back` | 470 x 464 |  | `src/minis/homecoming/assets/pappy-back.webp` |
+| `homecoming_pappy_head_glad` | 110 x 110 |  | paper |
+| `homecoming_pappy_head_sorry` | 110 x 110 |  | paper |
+| `homecoming_pappy_kneel` | 114 x 164 |  | `src/minis/homecoming/assets/pappy-kneel.webp` |
+| `homecoming_pappy_smooch` | 130 x 156 |  | `src/minis/homecoming/assets/pappy-smooch.webp` |
+| `homecoming_pappy_stand` | 71 x 215 |  | `src/minis/homecoming/assets/pappy-stand.webp` |
+| `homecoming_point` | 110 x 76 |  | paper |
+| `homecoming_porch` | 1017 x 572 | strip | `src/minis/homecoming/assets/porch.jpg` |
+| `homecoming_ring` | 62 x 196 |  | `src/minis/homecoming/assets/ring.webp` |
+| `homecoming_siding` | 64 x 44 |  | paper |
+| `homecoming_temper` | 300 x 54 |  | paper |
+| `homecoming_window` | 140 x 170 |  | paper |
+
+<a id="game-ownbasket"></a>
+
+## The quick game "ownbasket"
+
+Made by `src/minis/ownbasket`, and kept in its folder.
+
+![The quick game "ownbasket"](game-ownbasket.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `ownbasket_away` | 170 x 37 |  | `src/minis/ownbasket/assets/away.webp` |
+| `ownbasket_ball` | 30 x 30 |  | `src/minis/ownbasket/assets/ball.webp` |
+| `ownbasket_board` | 270 x 106 |  | `src/minis/ownbasket/assets/board.webp` |
+| `ownbasket_btn_back` | 84 x 76 |  | paper |
+| `ownbasket_btn_fwd` | 84 x 76 |  | paper |
+| `ownbasket_btn_shoot` | 168 x 76 |  | paper |
+| `ownbasket_btn_steal` | 168 x 76 |  | paper |
+| `ownbasket_her_cheer` | 60 x 163 |  | `src/minis/ownbasket/assets/her-cheer.webp` |
+| `ownbasket_her_dribble` | 67 x 149 |  | `src/minis/ownbasket/assets/her-dribble.webp` |
+| `ownbasket_her_guard` | 88 x 127 |  | `src/minis/ownbasket/assets/her-guard.webp` |
+| `ownbasket_her_run1` | 85 x 136 |  | `src/minis/ownbasket/assets/her-run1.webp` |
+| `ownbasket_her_run2` | 83 x 146 |  | `src/minis/ownbasket/assets/her-run2.webp` |
+| `ownbasket_her_shoot` | 62 x 180 |  | `src/minis/ownbasket/assets/her-shoot.webp` |
+| `ownbasket_her_shrug` | 62 x 151 |  | `src/minis/ownbasket/assets/her-shrug.webp` |
+| `ownbasket_her_stand` | 67 x 149 |  | `src/minis/ownbasket/assets/her-dribble.webp` |
+| `ownbasket_her_steal` | 106 x 134 |  | `src/minis/ownbasket/assets/her-steal.webp` |
+| `ownbasket_herhead_laugh` | 76 x 60 |  | paper |
+| `ownbasket_herhead_plain` | 76 x 60 |  | paper |
+| `ownbasket_herhead_set` | 76 x 60 |  | paper |
+| `ownbasket_herhead_what` | 76 x 60 |  | paper |
+| `ownbasket_home` | 170 x 36 |  | `src/minis/ownbasket/assets/home.webp` |
+| `ownbasket_hoop` | 129 x 359 |  | `src/minis/ownbasket/assets/hoop.webp` |
+| `ownbasket_net` | 72 x 63 |  | `src/minis/ownbasket/assets/net.webp` |
+| `ownbasket_qmark` | 30 x 40 |  | paper |
+| `ownbasket_slip` | 430 x 112 |  | paper |
+| `ownbasket_steph_aim` | 55 x 111 |  | `src/minis/ownbasket/assets/steph-aim.webp` |
+| `ownbasket_steph_cheer` | 42 x 121 |  | `src/minis/ownbasket/assets/steph-cheer.webp` |
+| `ownbasket_steph_cheer_arms` | 94 x 56 |  | `src/minis/ownbasket/assets/steph-cheer-arms.webp` |
+| `ownbasket_steph_dribble` | 47 x 120 |  | `src/minis/ownbasket/assets/steph-stand.webp` |
+| `ownbasket_steph_guard` | 98 x 103 |  | `src/minis/ownbasket/assets/steph-guard.webp` |
+| `ownbasket_steph_run1` | 69 x 116 |  | `src/minis/ownbasket/assets/steph-run1.webp` |
+| `ownbasket_steph_run2` | 82 x 116 |  | `src/minis/ownbasket/assets/steph-run2.webp` |
+| `ownbasket_steph_shoot` | 36 x 123 |  | `src/minis/ownbasket/assets/steph-shoot.webp` |
+| `ownbasket_steph_shoot_arms` | 80 x 58 |  | `src/minis/ownbasket/assets/steph-shoot-arms.webp` |
+| `ownbasket_steph_stand` | 47 x 120 |  | `src/minis/ownbasket/assets/steph-stand.webp` |
+| `ownbasket_steph_steal` | 111 x 108 |  | `src/minis/ownbasket/assets/steph-steal.webp` |
+
+<a id="game-papillon"></a>
+
+## The quick game "papillon"
+
+Made by `src/minis/papillon`, and kept in its folder.
+
+![The quick game "papillon", sheet 1](game-papillon-1.jpg)
+
+![The quick game "papillon", sheet 2](game-papillon-2.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `papillon_amuse` | 108 x 34 |  | `src/minis/papillon/assets/amuse.webp` |
+| `papillon_butterfly` | 56 x 46 |  | paper |
+| `papillon_candle` | 28 x 104 |  | `src/minis/papillon/assets/candle.webp` |
+| `papillon_card` | 340 x 44 |  | paper |
+| `papillon_card_no` | 340 x 44 |  | paper |
+| `papillon_chair` | 184 x 394 |  | `src/minis/papillon/assets/chair.webp` |
+| `papillon_cloche` | 96 x 64 |  | `src/minis/papillon/assets/cloche.webp` |
+| `papillon_dish_cake` | 100 x 89 |  | `src/minis/papillon/assets/dish-cake.webp` |
+| `papillon_dish_cheesecake` | 100 x 72 |  | `src/minis/papillon/assets/dish-cheesecake.webp` |
+| `papillon_dish_chicken` | 100 x 74 |  | `src/minis/papillon/assets/dish-chicken.webp` |
+| `papillon_dish_escargots` | 100 x 73 |  | `src/minis/papillon/assets/dish-escargots.webp` |
+| `papillon_dish_lobster` | 100 x 71 |  | `src/minis/papillon/assets/dish-lobster.webp` |
+| `papillon_dish_salad` | 100 x 72 |  | `src/minis/papillon/assets/dish-salad.webp` |
+| `papillon_dish_salmon` | 100 x 72 |  | `src/minis/papillon/assets/dish-salmon.webp` |
+| `papillon_dish_shrimp` | 100 x 96 |  | `src/minis/papillon/assets/dish-shrimp.webp` |
+| `papillon_dish_soup` | 100 x 80 |  | `src/minis/papillon/assets/dish-soup.webp` |
+| `papillon_dish_steak` | 100 x 72 |  | `src/minis/papillon/assets/dish-steak.webp` |
+| `papillon_dish_sundae` | 76 x 96 |  | `src/minis/papillon/assets/dish-sundae.webp` |
+| `papillon_dish_tart` | 100 x 70 |  | `src/minis/papillon/assets/dish-tart.webp` |
+| `papillon_floor` | 120 x 120 |  | paper |
+| `papillon_frame0` | 86 x 104 |  | paper |
+| `papillon_frame1` | 86 x 104 |  | paper |
+| `papillon_frame2` | 86 x 104 |  | paper |
+| `papillon_frame3` | 86 x 104 |  | paper |
+| `papillon_glass` | 27 x 68 |  | `src/minis/papillon/assets/glass.webp` |
+| `papillon_glass_red` | 28 x 68 |  | `src/minis/papillon/assets/glass-red.webp` |
+| `papillon_glow` | 220 x 220 |  | paper |
+| `papillon_menu` | 175 x 153 |  | `src/minis/papillon/assets/menu.webp` |
+| `papillon_panel` | 150 x 190 |  | paper |
+| `papillon_plate` | 92 x 29 |  | `src/minis/papillon/assets/plate.webp` |
+| `papillon_puff` | 30 x 30 |  | paper |
+| `papillon_rank1` | 44 x 44 |  | paper |
+| `papillon_rank2` | 44 x 44 |  | paper |
+| `papillon_rank3` | 44 x 44 |  | paper |
+| `papillon_room` | 1344 x 662 | strip | `src/minis/papillon/assets/room.jpg` |
+| `papillon_rose` | 48 x 96 |  | `src/minis/papillon/assets/rose.webp` |
+| `papillon_sconce` | 60 x 96 |  | paper |
+| `papillon_sign` | 310 x 120 |  | `src/minis/papillon/assets/sign.webp` |
+| `papillon_sit_bill` | 187 x 221 |  | `src/minis/papillon/assets/sit-bill.webp` |
+| `papillon_sit_branson` | 191 x 221 |  | `src/minis/papillon/assets/sit-branson.webp` |
+| `papillon_sit_chad` | 192 x 220 |  | `src/minis/papillon/assets/sit-chad.webp` |
+| `papillon_sit_christian` | 189 x 220 |  | `src/minis/papillon/assets/sit-christian.webp` |
+| `papillon_sit_shane` | 192 x 220 |  | `src/minis/papillon/assets/sit-shane.webp` |
+| `papillon_sit_stephanie` | 161 x 217 |  | `src/minis/papillon/assets/sit-stephanie.webp` |
+| `papillon_table` | 720 x 417 |  | `src/minis/papillon/assets/table.webp` |
+| `papillon_table_long` | 1200 x 292 |  | `src/minis/papillon/assets/table-long.webp` |
+| `papillon_thought` | 250 x 150 |  | paper |
+| `papillon_thought_wide` | 350 x 150 |  | paper |
+| `papillon_tray` | 120 x 38 |  | `src/minis/papillon/assets/tray.webp` |
+| `papillon_waiter` | 104 x 312 |  | `src/minis/papillon/assets/waiter.webp` |
+| `papillon_waiter_serve` | 143 x 312 |  | `src/minis/papillon/assets/waiter-serve.webp` |
+| `papillon_wall` | 180 x 320 |  | paper |
+
+<a id="game-ride"></a>
+
+## The quick game "ride"
+
+Made by `src/minis/ride`, and kept in its folder.
+
+![The quick game "ride", sheet 1](game-ride-1.jpg)
+
+![The quick game "ride", sheet 2](game-ride-2.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `ride_beam` | 320 x 110 |  | paper |
+| `ride_bottle` | 27 x 96 |  | `src/minis/ride/assets/bottle.webp` |
+| `ride_can` | 44 x 62 |  | `src/minis/ride/assets/can.webp` |
+| `ride_cork` | 14 x 14 |  | paper |
+| `ride_curt_stand` | 47 x 132 |  | `src/minis/ride/assets/curt-stand.webp` |
+| `ride_dog0` | 100 x 120 |  | `src/minis/ride/assets/dog0.webp` |
+| `ride_dog0_head` | 76 x 72 |  | `src/minis/ride/assets/dog0-head.webp` |
+| `ride_dog1` | 98 x 120 |  | `src/minis/ride/assets/dog1.webp` |
+| `ride_dog1_head` | 73 x 72 |  | `src/minis/ride/assets/dog1-head.webp` |
+| `ride_dog2` | 92 x 120 |  | `src/minis/ride/assets/dog2.webp` |
+| `ride_dog2_head` | 80 x 72 |  | `src/minis/ride/assets/dog2-head.webp` |
+| `ride_duck` | 82 x 80 |  | `src/minis/ride/assets/duck.webp` |
+| `ride_duck_fly` | 88 x 84 |  | `src/minis/ride/assets/duck-fly.webp` |
+| `ride_duck_head` | 51 x 46 |  | `src/minis/ride/assets/duck-head.webp` |
+| `ride_edge` | 1400 x 600 | strip | `src/minis/ride/assets/edge.jpg` |
+| `ride_fill` | 40 x 8 |  | paper |
+| `ride_fizz` | 10 x 10 |  | paper |
+| `ride_forest` | 2924 x 470 | strip | `src/minis/ride/assets/forest.jpg` |
+| `ride_glass` | 34 x 52 |  | `src/minis/ride/assets/glass.webp` |
+| `ride_head_curt` | 90 x 104 |  | paper |
+| `ride_head_mammy` | 90 x 104 |  | paper |
+| `ride_head_pappy` | 90 x 104 |  | paper |
+| `ride_head_steph` | 90 x 104 |  | paper |
+| `ride_hole` | 110 x 30 |  | paper |
+| `ride_inside` | 1210 x 680 |  | `src/minis/ride/assets/inside.webp` |
+| `ride_mammy_glass` | 109 x 234 |  | `src/minis/ride/assets/mammy-glass.webp` |
+| `ride_meter` | 56 x 268 |  | paper |
+| `ride_moon` | 74 x 74 |  | paper |
+| `ride_owl` | 30 x 12 |  | paper |
+| `ride_pappy_bottle` | 103 x 242 |  | `src/minis/ride/assets/pappy-bottle.webp` |
+| `ride_pappy_kick` | 181 x 207 |  | `src/minis/ride/assets/pappy-kick.webp` |
+| `ride_pappy_kiss` | 106 x 207 |  | `src/minis/ride/assets/pappy-kiss.webp` |
+| `ride_pappy_ready` | 131 x 213 |  | `src/minis/ride/assets/pappy-ready.webp` |
+| `ride_pappy_wait` | 100 x 214 |  | `src/minis/ride/assets/pappy-wait.webp` |
+| `ride_roger` | 56 x 138 |  | `src/assets/scrap/roger-sit.webp` |
+| `ride_roger_head` | 73 x 78 |  | `src/minis/ride/assets/roger-head.webp` |
+| `ride_sign` | 133 x 190 |  | `src/minis/ride/assets/sign.webp` |
+| `ride_sill` | 96 x 12 |  | paper |
+| `ride_slider` | 397 x 570 |  | `src/minis/ride/assets/slider.jpg` |
+| `ride_steph_hold` | 59 x 141 |  | `src/minis/ride/assets/steph-hold.webp` |
+| `ride_steph_stand` | 49 x 137 |  | `src/minis/ride/assets/steph-stand.webp` |
+| `ride_trash0` | 26 x 18 |  | paper |
+| `ride_trash1` | 16 x 24 |  | paper |
+| `ride_trash2` | 30 x 16 |  | paper |
+| `ride_van` | 560 x 234 |  | `src/minis/ride/assets/van.webp` |
+| `ride_wheel` | 76 x 76 |  | paper |
+| `ride_zone` | 40 x 30 |  | paper |
+
+<a id="game-veggies"></a>
+
+## The quick game "veggies"
+
+Made by `src/minis/veggies`, and kept in its folder.
+
+![The quick game "veggies"](game-veggies.jpg)
+
+| Name | Size | | File |
+| --- | --- | --- | --- |
+| `veggies_arm_bill` | 194 x 63 |  | `src/minis/veggies/assets/arm-bill.webp` |
+| `veggies_arm_steph` | 79 x 48 |  | `src/minis/veggies/assets/arm-steph.webp` |
+| `veggies_body` | 130 x 165 |  | `src/minis/veggies/assets/body.webp` |
+| `veggies_branson_angry` | 134 x 202 |  | `src/assets/scrap/face-branson-angry.webp` |
+| `veggies_branson_cry` | 134 x 202 |  | `src/assets/scrap/face-branson-cry.webp` |
+| `veggies_branson_dazed` | 136 x 204 |  | `src/assets/scrap/face-branson-dazed.webp` |
+| `veggies_branson_disgusted` | 134 x 202 |  | `src/assets/scrap/face-branson-disgusted.webp` |
+| `veggies_branson_shocked` | 134 x 207 |  | `src/assets/scrap/face-branson-shocked.webp` |
+| `veggies_branson_smile` | 136 x 202 |  | `src/assets/scrap/face-branson-smile.webp` |
+| `veggies_branson_smug` | 135 x 202 |  | `src/assets/scrap/face-branson-smug.webp` |
+| `veggies_branson_stuffed` | 141 x 202 |  | `src/assets/scrap/face-branson-stuffed.webp` |
+| `veggies_branson_worried` | 134 x 202 |  | `src/assets/scrap/face-branson-worried.webp` |
+| `veggies_broccoli` | 176 x 151 |  | `src/minis/veggies/assets/broccoli.webp` |
+| `veggies_carrot` | 190 x 61 |  | `src/minis/veggies/assets/carrot.webp` |
+| `veggies_corn` | 170 x 56 |  | `src/minis/veggies/assets/corn.webp` |
+| `veggies_fist` | 60 x 35 |  | `src/minis/veggies/assets/fist.webp` |
+| `veggies_forearm` | 84 x 28 |  | `src/minis/veggies/assets/forearm.webp` |
+| `veggies_kidarm` | 89 x 22 |  | `src/minis/veggies/assets/kidarm.webp` |
+| `veggies_leaf` | 28 x 15 |  | `src/minis/veggies/assets/leaf.webp` |
+| `veggies_lump` | 58 x 40 |  | paper |
+| `veggies_neck` | 36 x 60 |  | paper |
+| `veggies_noodles` | 140 x 96 |  | `src/minis/veggies/assets/noodles.webp` |
+| `veggies_palm` | 33 x 72 |  | `src/minis/veggies/assets/palm.webp` |
+| `veggies_pinch` | 61 x 50 |  | `src/minis/veggies/assets/pinch.webp` |
+| `veggies_teeth_bot` | 66 x 36 |  | `src/minis/veggies/assets/teeth-bot.webp` |
+| `veggies_teeth_top` | 66 x 34 |  | `src/minis/veggies/assets/teeth-top.webp` |
+| `veggies_tongue` | 76 x 34 |  | `src/minis/veggies/assets/tongue.webp` |

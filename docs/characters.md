@@ -139,10 +139,10 @@ name of its own from the start, and is asked for like any other:
 | Chad | `chad` | 15 | | `grin` (the base photo), `angel` (smiling), `joy` (laughing), `scowl` |
 | Shane | `shane` | 15 | | `beam` (the base photo), `wary`, `smirk`, `doe` (doe eyes), `startled` (his first shocked face, from another photo) |
 | Mammy | `mammy` | 15 | | `photo` (the Christmas photo her set was made from: its own smile) |
-| Pappy | `pappy` | 15 | | `photo` (a real photo: a closed-mouth smile, in the leaf-print shirt), `silly` (tongue out, in his sunglasses) |
+| Pappy | `pappy` | 15 | | `photo` (a real photo: a closed-mouth smile, in the leaf-print shirt), `silly` (tongue out, in his sunglasses), `pucker` (eyes shut, lips out for a kiss: made for Pappy comes home) |
 | Nanner | `nanner` | 15 | | `photo` (the wedding photo her set was made from: its own smile) |
 | Christian | `christian` | 15 (his calm, smile and laugh are real photos) | | `gentle` (a gentle smile, 2021), and three made from the photo his smile is: `yell2`, `dazed2`, `worried2` (a nervous grin) |
-| Branson | `branson` | 15 (his laugh is a real photo) | | |
+| Branson | `branson` | 15 (his laugh is a real photo) | | `stuffed` (his cheeks puffed out, crammed full: made for the vegetables) |
 | Shorty | `shorty` | 15 (her smile is the photo itself) | | `pout` |
 | Curt | `curt` | 15 (his laugh is a real photo of him as he is now; the rest are him at his wedding, years younger, with a moustache) | | `photo` (as he is now, smiling, on the rooftop) |
 | Sabra | `sabra` | 15 (her calm is a real photo, on the train, looking away) | | `photo` (smiling, in the restaurant) |
@@ -191,8 +191,9 @@ for):
   that person's smile. Adobe's cutouts of them are in `art-src/cast/<who>`.
 - **Bill's smile is the base photo,** a big open grin. His laugh is an edit
   of it that the owner sent in the chat on 26 November (eyes creased shut,
-  mouth wide open), as was Mammy's ouch: neither is in his Drive, so both are
-  kept here, in `art-src/generated` (`face-bill-laugh`, `face-mammy-ouch`).
+  mouth wide open), as were Mammy's ouch and Pappy's pucker: none is in his
+  Drive, so all three are kept here, in `art-src/generated`
+  (`face-bill-laugh`, `face-mammy-ouch`, `face-pappy-pucker`).
   The picture that came as Bill's calm was the same file as his talking; his
   calm is the photo of him at the lookout in Hawaii, years ago, and the owner
   has said that one is final.
@@ -304,7 +305,9 @@ cheerleader in the fight, the mother at the back door.
   and white with pom-poms (`cheer_*`, seven poses); at the back door, about
   1990, in a yellow short-sleeved blouse and high-waisted jeans
   (`batmom_akimbo`); the same seen from below, with a forearm that wags
-  (`mom_below`, `mom_forearm`).
+  (`mom_below`, `mom_forearm`); and at twelve, in her basketball uniform,
+  red and white, number 01 (`ownbasket_steph_*`, eight poses, in that game's
+  own folder: `src/minis/ownbasket`).
 
 ### Chad
 
@@ -364,8 +367,10 @@ Shane's "sweet" is his beam), which is why one file can have two names.
 | Who | What there is | Needs more? |
 | --- | --- | --- |
 | **Trouble**, the other girl in the fight | Seven whole figures, her own face on each: walking up, pointing, charging, flicking, flinching, hulked out, arms folded (`rival_*`), and an arm that swings | No. She is generated, and in one game. |
+| **The other girl at basketball** (Stephanie's only basket) | Eight whole figures, her own face on each: bouncing the ball, running (two), shooting, on defense, lunging, baffled, jumping for joy (`ownbasket_her_*`, in that game's folder) | No. She is generated, and in one game. Who she was has not been said: she has no name. |
 | **The rubberneckers** | Twelve heads, each gawking and each dazed (`head0` to `head11`) | No |
 | **The mailman** | A whole figure, twice: with a letter, and shaking his fist | No |
+| **The waiter** at Le Papillon | A whole figure, twice, his own face on each: standing with a cloth over his arm, and holding a hand out for a tray (`papillon_waiter`, `papillon_waiter_serve`). | No. He is generated whole, like Trouble, and is in all three games set at the restaurant. |
 | **The boys at the sleepover:** DJ, Neil, Forrest, Christian, and Alex's dad | Cut paper only. The prompts for photos are written (HC1 to HC6 in `art-prompts.md`) and none is made. | Only when that level gets its photos |
 | **The bully, the teacher** | Named in the story of the locker; never seen | No |
 
