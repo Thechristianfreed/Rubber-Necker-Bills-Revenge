@@ -1,0 +1,43 @@
+// Written by song.py: do not edit by hand. When each line of the song is sung in the
+// game's cut of it (public/music/medicine.mp3), in seconds from its start.
+export const SONG = {
+  /** How long it is. */
+  seconds: 49.65,
+  /** A beat, and where the first bar starts (every bar is four beats). */
+  beat: 0.8,
+  firstBar: 0.335,
+  at: {
+    mil: 0.23,
+    stress: 5.29,
+    heart: 6.17,
+    herb: 6.65,
+    simmer: 9.85,
+    butter: 11.47,
+    add: 12.99,
+    chocolate: 14.39,
+    cocoa: 15.71,
+    complete: 17.35,
+    pour: 19.47,
+    oven: 20.99,
+    aroma: 23.15,
+    mil2: 26.01,
+    sniff: 27.59,
+    smile: 28.21,
+    smells: 28.89,
+    chorus: 31.97,
+    feelgood: 35.43,
+    medicine: 38.89,
+    taste: 41.55,
+    need: 44.41,
+    trick: 46.10,
+    yes: 47.91,
+    bar_verse: 6.73,
+    bar_stir: 13.14,
+    bar_pour: 19.53,
+    bar_bake: 22.73,
+    bar_cut: 29.14,
+    bar_chorus: 32.34,
+    bar_serve: 35.53,
+    bar_end: 45.14,
+  },
+} as const;
