@@ -172,11 +172,57 @@ at the chin. The counter hides everything from the waist down.
 | MM4 | `medicine_choc`, `medicine_cocoa`, `medicine_dish`, `medicine_knife`, `medicine_plate`, `medicine_square` |
 | MM5 | `medicine_tray_raw`, `medicine_tray`, `medicine_tray_burnt` |
 | MM6 | `medicine_oven` (its window cut out, so the dish shows through it) |
+| MM4b | `medicine_dish`, again: from the side this time |
+| MM7 | `medicine_counter`: the top of the counter, a strip |
+| MM8 | `medicine_burner`: the hot plate |
 
 The leaves on the plant are one leaf (MM3), put on the plant seven times, so
 that each can be picked; the plant itself is wanted with only a few leaves
 of its own. If a generator will not make a cannabis plant, "a leafy green
 herb plant with serrated seven-fingered leaves" gets the same shape.
+
+### What came back, and what is still to make
+
+MM1 to MM6 came back on 29 November 2026 (the owner's Drive, "Mammy
+Medicine assets"), and are kept as they came in `art-src/games/medicine`
+(`MM1-bill.jpg` ... `MM6-oven.jpg`). All but one thing in them is right:
+
+- **MM1, MM2:** the three poses each, as asked. The hands on the counter
+  are lower than the paper ones, and go behind the counter's front.
+- **MM3:** all five. The plant has more leaves of its own than was asked,
+  which is fine: the seven to pick go on over it.
+- **MM4:** all but the dish. The chocolate, the tin (with a blank label),
+  the knife, the plate and the brownie are right; **the glass dish came
+  from above**, not from the side, and small, so the batter could not be
+  seen to rise in it to a line. It is asked for again (MM4b).
+- **MM5:** all three, but standing up the picture (tall, not wide): they
+  are turned on their side when they are cut, to lie the way the cutting
+  lines go.
+- **MM6:** a range, with two hot plates on top, the knobs, a clock dial for
+  the timer on the right, and the window. Its window is cut out, for the
+  dish behind it to show through.
+
+Still to make, all three standing by themselves, so one batch:
+
+| Prompt | What it is in the game |
+| --- | --- |
+| MM4b | `medicine_dish`: the glass dish from the side, which the batter is poured into |
+| MM7 | `medicine_counter`: the top of the counter, a strip, so that the last of the kitchen is a photo too (it goes over Bath time's cupboards) |
+| MM8 | `medicine_burner`: the hot plate the butter melts on |
+
+The glass is see-through: `cut.py` keeps its edges and lets the rest of it
+show what is behind, by how far each pixel is from the grey of the
+background.
+
+```text
+Make each of the three pictures below as its own separate image: three images, one for each, in the order given. Do not put them together in one image, and do not write the numbers on them. Each is a clean photograph on a plain flat light-grey background, with no border, no frame and no text.
+
+MM4b. A photograph of an empty clear glass rectangular baking dish with a handle moulded into each end, seen exactly from the side at the height of its rim, so that only its long front wall shows and none of the inside of it: a long, low, see-through rectangle with slightly rounded bottom corners, the two handles sticking out at the left and right ends. It fills most of the width of the picture. On a plain flat light-grey studio background. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+
+MM7. A photograph of a long strip of 1970s kitchen countertop seen from the front and a little from above, filling the picture from edge to edge: the top is beige laminate with a fine speckle of grey and brown, shown as a wide band across the picture, and along its near edge a narrow rounded strip of brushed steel trim. Nothing on the counter, and nothing below the steel edge but the plain flat light-grey studio background. Soft even light. No text, no borders. Very wide 21:9 image.
+
+MM8. A photograph of a small portable electric hot plate with one black coiled burner on top and a cream-coloured enamel body with one white knob on its front, seen from the front and a little from above, on a plain flat light-grey studio background. The whole hot plate is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+```
 
 ### How to send them
 
