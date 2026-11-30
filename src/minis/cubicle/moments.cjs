@@ -16,6 +16,7 @@ module.exports = (bot) => [
   ['09-sit', "m.beat === 'seated'"],
   ['10-chain', "m.stage === 'chain' && m.loops.length === 3"],
   ['11-padlock', "m.beat === 'locked'"],
+  ['11b-opossums', "said('OPOSSUMS')"],
   ['12-aim', "m.stage === 'sling' && m.aiming && m.shots === 0"],
   ...(bot ? [
     ['13-at-dan', "m.stage === 'sling' && m.flight && m.shots === 1 && m.flight.x > m.christian.box.x + 60"],
@@ -25,7 +26,6 @@ module.exports = (bot) => [
   ] : [
     ['13-first-pill', "m.stage === 'sling' && m.flight && m.shots === 1 && m.flight.x > m.christian.box.x - 80"],
     ['14-gulp', "m.beat === 'gulp1'"],
-    ['14b-opossums', "said('OPOSSUMS')"],
     ['15-vyvanse', "m.stage === 'sling' && m.hits === 1 && m.aiming"],
     ['16-focus', "m.beat === 'typing' && m.bits.length > 4"],
     ['17-spreadsheet', "m.beat === 'here' && said('EXCEL') && m.said.some((b) => b.left < 2.6)"],

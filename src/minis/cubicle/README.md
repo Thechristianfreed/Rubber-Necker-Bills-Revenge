@@ -154,19 +154,48 @@ should be (with looks of his own made from his photo, as Rick DeGour, Cindy and
 Betty are to have six) is the owner's to say, since that is a change for every
 game.
 
-Everything else is cut paper, until there are photos of it. Each prompt is
-below; the pieces they would become are in the table.
+**Everything else is a photo too**, from the prompts below: the owner made CU1 to
+CU8 (Nano Banana, in a batch) and put them in his Drive on 30 November 2026. They
+are kept as they came in `art-src/games/cubicle`, with Adobe's answers beside
+them. What went to Adobe: CU3 to CU8, each whole and at twice its size, for its
+background (`-cutout.png`); the heads on the three sheets of people, all of a
+sheet at once (`-headmask.png`: it found every one); and the wooden slingshot
+Branson came holding (`CU6-branson-slingmask.png`), which is taken out of his
+hand for the game's own, made of pencils. CU1 and CU2 are places, and went
+nowhere.
 
-| Prompt | What it would be in the game |
+| Prompt | What it is in the game |
 | --- | --- |
-| CU1 | `cubicle_aerial`: the map, held at its middle (the pin and the tags are put on it by the game) |
-| CU2 | the office itself: the wall, the ceiling with its lights and the carpet, in place of `cubicle_wall`, `cubicle_ceiling` and `cubicle_carpet` |
-| CU3 | `cubicle_partition`, `cubicle_desk`, `cubicle_chair`, `cubicle_cooler` |
-| CU4 | Christian in his chair: `cubicle_christian_sit`, `_type`, `_wriggle`, heads off |
-| CU5 | Christian loose: `cubicle_christian_run`, `_dance`, `_perch`, `_hang`, heads off |
-| CU6 | Branson: `cubicle_branson_stand`, `_smug`, `_walk`, `_lunge`, `_aim`, heads off |
-| CU7 | `cubicle_chain`, `cubicle_lock`, `cubicle_slingshot`, `cubicle_bottle`, `cubicle_adderall`, `cubicle_vyvanse` |
+| CU1 | `cubicle_aerial`: the map, held at its middle; the pin, the tags and where the two of them land are written by `cut.py` (`AERIAL`) |
+| CU2 | `cubicle_office`: the whole office, put so that its floor line is where the paper one has it (`officePhoto` in `layout.ts`); its three lights flicker by a shadow put over each |
+| CU3 | `cubicle_partition` (the panel twice, in a row), `cubicle_lowpart` (the panel once, in front of Dan), `cubicle_desk`, `cubicle_chair` (held at its seat), `cubicle_cooler` |
+| CU4 | Christian in his chair: `cubicle_christian_sit`, `_type`, `_wriggle`, heads off, held at the seat |
+| CU5 | Christian loose: `cubicle_christian_run` (turned round, to face right), `_dance`, `_perch`, held by the feet, and `_hang`, held by the hands |
+| CU6 | Branson: `cubicle_branson_stand`, `_smug`, `_walk`, `_aim`, held by the feet, and `_lunge`, held by the middle |
+| CU7 | `cubicle_chain`, `cubicle_lock`, `cubicle_slingshot` (held at the tape; its prongs found), `cubicle_bottle` (the game writes CHRISTIAN, VYVANSE, 70 MG on the label), `cubicle_adderall`, `cubicle_vyvanse` |
 | CU8 | `cubicle_door` (the game writes DAN on its plate) and `cubicle_poster` (the game writes WINDOW under it) |
+
+How they came, and what was done about it:
+
+- **The fourth of CU5** is a jump with both fists up, not hanging from
+  anything: held by the fists, it hangs from a light well enough.
+- **CU6's aiming pose** came holding a real wooden slingshot, drawn back: it
+  is cut out (Adobe's selection of it), and the game's pencil one goes in his
+  front fist, which `cut.py` finds.
+- **CU8's poster** came with "poster of a hypothetical window" written along
+  its foot: the strip is painted the colour of its own paper, and the game
+  writes WINDOW there.
+- **The people are drawn the size of the paper bodies,** chin to feet (a
+  standing one 204, a seated one 92 to the seat and 90 more to the feet), so
+  their heads, which are everybody's faces at the usual size, are as big on
+  them as on the paper: bigger than the heads they came with. It is a
+  scrapbook.
+- **The diving pose** has its head tipped forward (`TIPS` in `layout.ts`).
+
+Each piece's numbers (how tall it is drawn, where it is held, where the chin
+goes, where a hand is) are written by `cut.py` into `cut.ts`. The paper
+stand-ins are all still in `art.ts`: a page that cannot fetch its pictures
+plays in paper.
 
 Meant to stay paper: the dial over Dan's door and its needle, the dust cloud
 they wrestle in, the fly, the gulls over the dump, the sheets of paper flying
@@ -178,7 +207,7 @@ For Nano Banana in the Gemini app (`docs/art-prompts.md`), one to a message,
 each standing by itself: only CU1 has a picture attached. Clean photos on a
 plain background: the game adds the white border and the shadow itself. The
 clothes are made up, as everywhere above: a picture made again with what they
-really wear goes in under the same number. Asked for 30 November 2026.
+really wear goes in under the same number. Asked for, and made, 30 November 2026.
 
 **CU1. The office from the air** (attach the owner's satellite map with the
 blue scribbles: it is only a guide to where the dump is)

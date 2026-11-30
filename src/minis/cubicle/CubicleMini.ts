@@ -8,7 +8,8 @@ import { label, tape } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { FACE, face } from '../shared/people';
 import {
-  CEIL, CHRISTIAN, COOLER, DAN_Y, DESK, DIAL_Y, FEET, GRIP, HEAD, MAP, MIDDLE, PART, PRONGS, Plan, SEAT_Y, SKIRT, bodyOf, plan,
+  CEIL, CHRISTIAN, COOLER, DAN_Y, DESK, DIAL_Y, FEET, HEAD, PART, Plan, SEAT_Y, SKIRT, bodyOf, gripOf, mapPlan, middleOf, officePhoto, plan, prongsOf,
+  walkHand,
 } from './layout';
 import { SOUNDS } from './sounds';
 
@@ -189,7 +190,9 @@ export class CubicleMini extends Mini {
   private chair?: Image;
   private needle?: Image;
   private shade?: Phaser.GameObjects.Rectangle;
-  private lights: { on: Image; glow: Image }[] = [];
+  /** The lights: where each is (its middle, and the bottom of it, which is what he hangs from), and what is
+   *  drawn of it: a paper light and its glow, or (on the photo of the office) a shadow put over it when it is off. */
+  private lights: { x: number; y: number; on?: Image; glow?: Image; dark?: Phaser.GameObjects.Rectangle }[] = [];
   private flickerIn = 3;
   private flickers = 0;
   private humIn = 0;
@@ -278,7 +281,7 @@ export class CubicleMini extends Mini {
       [1.3, () => {
         this.beat = 'dump';
         this.words('THE DUMP. ON THREE SIDES.');
-        MAP.tags.forEach(([x, y], i) => this.after(i * 0.22, () => {
+        mapPlan().tags.forEach(([x, y], i) => this.after(i * 0.22, () => {
           const tag = tape(this.scene, x, y, 'THE DUMP', 16).setRotation((i - 1) * 0.06);
           this.map!.add(tag);
           tag.setScale(0.2);
@@ -294,7 +297,8 @@ export class CubicleMini extends Mini {
   private aerial(pinned: boolean): void {
     const s = this.scene;
     const map = this.keep(s.add.container(this.cx, H / 2).setDepth(1));
-    map.add(img(s, 0, 0, 'cubicle_aerial'));
+    // (a photo of it is kept at its own size, not twice the game's: it is drawn at whatever that is)
+    map.add(img(s, 0, 0, 'cubicle_aerial').setScale(1 / (ART.cubicle_aerial?.tex ?? TEX)));
     this.map = map;
     this.gulls = [];
     for (let i = 0; i < 6; i++) {
@@ -307,7 +311,7 @@ export class CubicleMini extends Mini {
   }
 
   private dropPin(now = false): void {
-    const s = this.scene, [x, y] = MAP.pin;
+    const s = this.scene, [x, y] = mapPlan().pin;
     const pin = img(s, x, y, 'cubicle_pin');
     const tag = label(s, x + 62, y - 56, 'WORK', 24);
     this.map!.add([pin, tag]);
@@ -321,7 +325,7 @@ export class CubicleMini extends Mini {
 
   /** Down onto the pin, and in. */
   private zoomIn(): void {
-    const s = this.scene, [x, y] = MAP.pin, k = 5;
+    const s = this.scene, [x, y] = mapPlan().pin, k = 5;
     this.beat = 'zoom';
     this.caption?.destroy();
     s.tweens.add({ targets: this.map, scale: k, x: this.cx - x * k, y: H / 2 - y * k, duration: 700, ease: 'Quad.in' });
@@ -340,18 +344,31 @@ export class CubicleMini extends Mini {
       const d = ART[key]?.tex ?? TEX;
       return this.keep(s.add.tileSprite(-BLEED, y, (MAX_W + BLEED * 2) * d, tall * d, key).setOrigin(0, 0).setScale(1 / d).setDepth(depth));
     };
-    strip('cubicle_wall', -BLEED, SKIRT + BLEED, 1);
-    strip('cubicle_carpet', SKIRT, H - SKIRT + BLEED, 1.5);
-    // (the skirting, and the edge of the ceiling)
-    this.keep(s.add.rectangle(-BLEED, SKIRT - 7, MAX_W + BLEED * 2, 8, 0x2a2a30).setOrigin(0, 0).setDepth(1.6));
-    strip('cubicle_ceiling', -BLEED, CEIL + BLEED, 4);
-    this.keep(s.add.rectangle(-BLEED, CEIL - 2, MAX_W + BLEED * 2, 3, 0x8c8c84).setOrigin(0, 0).setDepth(4.1));
-    this.lights = P.lights.map((x) => ({
-      glow: this.keep(img(s, x, CEIL, 'cubicle_glow').setDepth(2)),
-      on: this.keep(img(s, x, CEIL - 30, 'cubicle_troffer').setDepth(4.2)),
-    }));
+    const photo = officePhoto(W);
+    if (photo) {
+      // the photo of it (CU2): its own walls, ceiling, carpet and lights
+      const d = ART.cubicle_office.tex ?? TEX;
+      this.keep(s.add.image(photo.left, photo.top, 'cubicle_office').setOrigin(0, 0).setScale(1 / d).setDepth(1));
+      this.lights = photo.lights.map(([x0, y0, x1, y1]) => ({
+        x: (x0 + x1) / 2, y: y1,
+        dark: this.keep(s.add.rectangle(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4, 0x30362f).setOrigin(0, 0).setDepth(1.2).setAlpha(0.92).setVisible(false)),
+      }));
+    } else {
+      strip('cubicle_wall', -BLEED, SKIRT + BLEED, 1);
+      strip('cubicle_carpet', SKIRT, H - SKIRT + BLEED, 1.5);
+      // (the skirting, and the edge of the ceiling)
+      this.keep(s.add.rectangle(-BLEED, SKIRT - 7, MAX_W + BLEED * 2, 8, 0x2a2a30).setOrigin(0, 0).setDepth(1.6));
+      strip('cubicle_ceiling', -BLEED, CEIL + BLEED, 4);
+      this.keep(s.add.rectangle(-BLEED, CEIL - 2, MAX_W + BLEED * 2, 3, 0x8c8c84).setOrigin(0, 0).setDepth(4.1));
+      this.lights = P.lights.map((x) => ({
+        x, y: CEIL,
+        glow: this.keep(img(s, x, CEIL, 'cubicle_glow').setDepth(2)),
+        on: this.keep(img(s, x, CEIL - 30, 'cubicle_troffer').setDepth(4.2)),
+      }));
+    }
 
-    this.keep(img(s, W * 0.2, 158, 'cubicle_poster').setDepth(3).setRotation(-0.02));
+    // (on the photo, the wall starts lower: under the ceiling's own edge)
+    this.keep(img(s, W * 0.2, photo ? 228 : 158, 'cubicle_poster').setDepth(3).setRotation(-0.02));
     this.keep(img(s, P.door, SKIRT + 2, 'cubicle_door').setDepth(3));
     this.keep(img(s, P.door, DIAL_Y, 'cubicle_dial').setDepth(3.2));
     this.needle = this.keep(img(s, P.door, DIAL_Y, 'cubicle_needle').setDepth(3.3));
@@ -363,7 +380,8 @@ export class CubicleMini extends Mini {
     this.keep(img(s, P.dan, DAN_Y, 'cubicle_dan').setDepth(9));
     this.danHead = this.keep(img(s, P.dan, DAN_Y, 'cubicle_dan_head').setDepth(9.1));
     this.danHead.setScale(HEAD / FACE / TEX);
-    this.keep(img(s, P.dan, 470, 'cubicle_lowpart').setDepth(10));
+    // (Dan's photo is turned a little: most of him is to the left of his chin)
+    this.keep(img(s, P.dan - 14, 470, 'cubicle_lowpart').setDepth(10));
     this.chair = this.keep(img(s, P.chair, SEAT_Y, 'cubicle_chair').setDepth(12));
     this.christian = new Person(s, 'christian', 'type', 'calm', P.chair, SEAT_Y);
     this.keep(this.christian.box.setDepth(13));
@@ -410,13 +428,13 @@ export class CubicleMini extends Mini {
   private spotList(): Spot[] {
     const P = this.P;
     return [
-      { pose: 'dance', x: P.desk + 112, y: DESK.top },
+      { pose: 'dance', x: P.desk + ART.cubicle_desk.w * 0.72, y: DESK.top },
       { pose: 'perch', x: P.cx - 118, y: PART.top + 4 },
-      { pose: 'hang', x: P.lights[0], y: CEIL + 2 },
       { pose: 'dance', x: P.cooler, y: FEET - COOLER.h + 2 },
       { pose: 'run', x: P.dan - 70, y: FEET + 10, dan: true },
-      { pose: 'hang', x: P.lights[2], y: CEIL + 2, dan: true },
       { pose: 'run', x: P.desk + 200, y: FEET + 14 },
+      // (hanging from any light that is far enough in from the edges of the page; the one by Dan is next to Dan)
+      ...this.lights.filter((l) => l.x > 80 && l.x < view.W - 90).map((l): Spot => ({ pose: 'hang', x: l.x, y: l.y + 2, dan: l.x > P.dan - 120 })),
     ];
   }
 
@@ -464,7 +482,7 @@ export class CubicleMini extends Mini {
 
   /** The middle of him, wherever he is: a tap has to be near it. */
   middle(): Point {
-    const c = this.christian!, m = MIDDLE[c.pose] ?? [0, -100];
+    const c = this.christian!, m = middleOf(c.pose);
     return { x: c.box.x + m[0], y: c.box.y + m[1] };
   }
 
@@ -705,13 +723,15 @@ export class CubicleMini extends Mini {
   }
 
   private grip(): Point {
-    return { x: this.P.branson + GRIP[0], y: FEET + GRIP[1] };
+    const [gx, gy] = gripOf();
+    return { x: this.P.branson + gx, y: FEET + gy };
   }
 
   /** Where the band rests, between the tips of the prongs. */
   private rest(): Point {
     const g = this.grip();
-    return { x: g.x + (PRONGS[0][0] + PRONGS[1][0]) / 2, y: g.y + (PRONGS[0][1] + PRONGS[1][1]) / 2 };
+    const [a, b] = prongsOf();
+    return { x: g.x + (a[0] + b[0]) / 2, y: g.y + (a[1] + b[1]) / 2 };
   }
 
   /** The next pill in the pouch: the Adderall first, then the Vyvanse. */
@@ -933,11 +953,11 @@ export class CubicleMini extends Mini {
     this.beat = 'dumped';
     this.aerial(true);
     this.words('FIRED. ONTO THE DUMP.');
-    const [px, py] = MAP.pin;
+    const [px, py] = mapPlan().pin;
     ([['christian', 'yell2'], ['branson', 'shocked']] as [Who, string][]).forEach(([who, look], i) => {
       const h = img(s, px, py - 40, headKey(s, who, look)).setScale((HEAD / FACE / TEX) * 1.5);
       this.map!.add(h);
-      const [lx, ly] = MAP.land[i], k = { t: 0 };
+      const [lx, ly] = mapPlan().land[i], k = { t: 0 };
       s.tweens.add({
         targets: k, t: 1, duration: 900, delay: 300 + i * 250, ease: 'Sine.in',
         onUpdate: () => h.setPosition(px + (lx - px) * k.t, py - 40 + (ly - py + 40) * k.t - Math.sin(k.t * Math.PI) * 220).setRotation(k.t * 9 * (i ? -1 : 1)),
@@ -1215,8 +1235,9 @@ export class CubicleMini extends Mini {
         const which = this.lights[this.flickers % this.lights.length] ?? this.lights[0];
         for (const l of this.lights) {
           const dark = this.beat === 'lights' ? off : off && l === which;
-          applyArt(l.on, dark ? 'cubicle_troffer_off' : 'cubicle_troffer');
-          l.glow.setVisible(!dark);
+          if (l.on) applyArt(l.on, dark ? 'cubicle_troffer_off' : 'cubicle_troffer');
+          l.glow?.setVisible(!dark);
+          l.dark?.setVisible(dark);
         }
         this.shade.setData('off', off);
       } else {
@@ -1281,7 +1302,7 @@ export class CubicleMini extends Mini {
     }
     // the chain, from his hands to the last turn round him
     // (his front hand, as the walking pose has it)
-    const g = this.strand!, hand = { x: b.box.x + 72 * b.box.scaleX * (b.body.flipX ? -1 : 1), y: b.box.y - 142 * b.box.scaleY };
+    const [hx, hy] = walkHand(), g = this.strand!, hand = { x: b.box.x + hx * b.box.scaleX * (b.body.flipX ? -1 : 1), y: b.box.y + hy * b.box.scaleY };
     const end = { x: c.box.x + (hand.x < c.box.x ? -60 : 60), y: c.box.y - 30 };
     g.clear();
     g.lineStyle(5, 0x4a4a52, 1);
@@ -1347,7 +1368,7 @@ export class CubicleMini extends Mini {
     if (band) {
       band.clear();
       band.lineStyle(3.5, 0xb83a2e, 1);
-      for (const [dx, dy] of PRONGS) {
+      for (const [dx, dy] of prongsOf()) {
         band.beginPath();
         band.moveTo(g.x + dx, g.y + dy);
         band.lineTo(pouch.x, pouch.y);

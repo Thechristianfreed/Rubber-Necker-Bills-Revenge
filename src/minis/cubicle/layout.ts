@@ -1,5 +1,6 @@
 import { Doll } from '../../art/fight';
 import { FROM } from '../../art/sticker';
+import { CUT } from './cut';
 
 /** Where things are in "Cubicle prison": what the art and the game both have to agree
  *  on. Everything is in the game's own pixels (the page is 540 tall, and 880 to 1240
@@ -173,12 +174,54 @@ export const MAP = {
 
 // ---- paper, or the photo that has taken its place ----------------------------------------------
 
+/** What cut.py wrote about a photo: how tall it is drawn, where it is held, and the rest (a chin, a
+ *  hand, the prongs of the slingshot, where the label is...), all in the game's own pixels. */
+export interface Row { h: number; at: number[]; chin?: number[]; middle?: number[]; hand?: number[]; prongs?: number[][]; label?: number[]; plate?: number[]; strip?: number[] }
+export const PIECE: Record<string, Row> = (CUT as unknown as { pieces?: Record<string, Row> }).pieces ?? {};
+
 /** Whether one of this game's pictures is its photo yet (and not the paper it is drawn as until then). */
 export const isPhoto = (name: string): boolean => !!FROM[`cubicle_${name}`];
+
+/** How far a head tips on each photo of a body (they came with their own heads up, and the diving one
+ *  has his out in front of him). */
+const TIPS: Record<string, number> = { branson_lunge: 0.55 };
 
 /** A body: its picture, where its chin goes, and how far the head tips. */
 export function bodyOf(who: string, pose: string): { key: string; chin: V; tilt: number } {
   if (who === 'dan') return { key: 'cubicle_dan', chin: [0, 0], tilt: 0 };
+  const key = `cubicle_${who}_${pose}`, row = PIECE[`${who}-${pose}`];
+  if (isPhoto(`${who}_${pose}`) && row?.chin) return { key, chin: row.chin as V, tilt: TIPS[`${who}_${pose}`] ?? 0 };
   const b = (who === 'christian' ? CHRISTIAN : BRANSON)[pose];
-  return { key: `cubicle_${who}_${pose}`, chin: b.chin, tilt: b.tilt };
+  return { key, chin: b.chin, tilt: b.tilt };
+}
+
+/** The middle of Christian, loose, from the spot he is held by. */
+export function middleOf(pose: string): V {
+  const row = PIECE[`christian-${pose}`];
+  return isPhoto(`christian_${pose}`) && row?.middle ? (row.middle as V) : MIDDLE[pose] ?? [0, -100];
+}
+
+/** Where Branson holds the slingshot, aiming, from his feet; and the prongs of it, from where it is held. */
+export const gripOf = (): V => (isPhoto('branson_aim') && PIECE['branson-aim']?.hand ? (PIECE['branson-aim'].hand as V) : GRIP);
+export const prongsOf = (): [V, V] => (isPhoto('slingshot') && PIECE.slingshot?.prongs ? (PIECE.slingshot.prongs as [V, V]) : PRONGS);
+/** His front hand, walking round the chair with the chain. */
+export const walkHand = (): V => (isPhoto('branson_walk') && PIECE['branson-walk']?.hand ? (PIECE['branson-walk'].hand as V) : [72, -142]);
+
+/** The map: the photo of it (CU1) or the paper. */
+export function mapPlan(): { pin: V; tags: V[]; land: V[] } {
+  const a = (CUT as unknown as { aerial?: { pin: V; tags: V[]; land: V[] } }).aerial;
+  return isPhoto('aerial') && a ? a : MAP;
+}
+
+/** How tall the photo of the office (CU2) is drawn: a little more than the page, so that its floor
+ *  line is where the paper office has it. */
+export const OFFICE_TALL = 600;
+
+/** The photo of the office, on a page W wide: where it goes (its top left), how big each of its pixels
+ *  is, and its three lights (left, top, right, bottom) on the page. Nothing, if it is paper. */
+export function officePhoto(W: number): { left: number; top: number; k: number; lights: number[][] } | undefined {
+  const o = (CUT as unknown as { office?: { size: number[]; floor: number; lights: number[][] } }).office;
+  if (!isPhoto('office') || !o) return undefined;
+  const k = OFFICE_TALL / o.size[1], top = SKIRT - o.floor * k, left = W / 2 - (o.size[0] * k) / 2;
+  return { left, top, k, lights: o.lights.map(([x0, y0, x1, y1]) => [left + x0 * k, top + y0 * k, left + x1 * k, top + y1 * k]) };
 }
