@@ -5,6 +5,10 @@ worked with who would take a running start and slide round the aisles on his
 stomach like a penguin, and the day he bowled the manager over. Its short
 name is `penguin`; on its tape it is THE PENGUIN.
 
+**By itself:** https://claude.ai/artifact/3EJi4aeYQKvFCJ2UNciosc (built with
+`node tools/make_preview.mjs <out>/penguin.html --only penguin`, and published
+from the same file each time, which keeps the address).
+
 ## The story
 
 In the owner's words (29 November 2026):
