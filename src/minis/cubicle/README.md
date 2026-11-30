@@ -166,55 +166,67 @@ below; the pieces they would become are in the table.
 | CU5 | Christian loose: `cubicle_christian_run`, `_dance`, `_perch`, `_hang`, heads off |
 | CU6 | Branson: `cubicle_branson_stand`, `_smug`, `_walk`, `_lunge`, `_aim`, heads off |
 | CU7 | `cubicle_chain`, `cubicle_lock`, `cubicle_slingshot`, `cubicle_bottle`, `cubicle_adderall`, `cubicle_vyvanse` |
+| CU8 | `cubicle_door` (the game writes DAN on its plate) and `cubicle_poster` (the game writes WINDOW under it) |
 
-Meant to stay paper: Dan's door with his name on it, the dial over it and its
-needle, the poster of a window, the dust cloud they wrestle in, the fly, the
-gulls over the dump, the sheets of paper flying off his desk, the arrow that
-goes round, and the words.
+Meant to stay paper: the dial over Dan's door and its needle, the dust cloud
+they wrestle in, the fly, the gulls over the dump, the sheets of paper flying
+off his desk, the arrow that goes round, and the words.
 
 ### The prompts
 
+For Nano Banana in the Gemini app (`docs/art-prompts.md`), one to a message,
+each standing by itself: only CU1 has a picture attached. Clean photos on a
+plain background: the game adds the white border and the shadow itself. The
+clothes are made up, as everywhere above: a picture made again with what they
+really wear goes in under the same number. Asked for 30 November 2026.
+
 **CU1. The office from the air** (attach the owner's satellite map with the
-blue scribbles, as a guide to where the dump is)
+blue scribbles: it is only a guide to where the dump is)
 
 ```text
-An aerial photograph looking straight down from high above, like a satellite map, of a small business park in dry brown California fields: rows of long flat white-roofed warehouses and office buildings along a loop of road, with a few parking lots. On three sides of the business park, north, east and south, it is surrounded by an enormous landfill: towering mountains of garbage, brown and grey with bright specks of trash all over them, bulldozers on top, seagulls circling. A railway line runs diagonally down the left side, and a straight road runs along the bottom edge. Clear daylight. No text, no labels, no map pins. Very wide 21:9 image.
+Using the attached map only as a guide to the layout, make an aerial photograph looking straight down from high above, like a satellite picture, of a small business park in dry brown California fields: rows of long, flat, white-roofed warehouses and office buildings around a loop of road, with a few parking lots. On three sides of the business park (the top, the right and the bottom of the picture, where the map is scribbled in blue) it is surrounded by an enormous landfill: towering mountains of garbage, brown and grey with bright specks of trash all over them, a few bulldozers on top, seagulls circling. A railway line runs diagonally down the left side, and a straight road runs along the bottom edge. Clear daylight. No text, no labels, no map pins, no blue scribbles. Very wide 21:9 image.
 ```
 
 **CU2. The office** (the new place)
 
 ```text
-A wide photograph of the inside of a bleak, windowless office, seen straight on at the height of a person's chest, looking at the far wall: a wall of painted cinder block in a dull grey-green, a grey office carpet, and a low drop ceiling of speckled white tiles with three long fluorescent light panels set into it, casting a flat greenish light. The room is completely empty: no furniture, no people, no windows, nothing on the walls. Depressing and fluorescent. No text. Very wide 21:9 image.
+A wide photograph of the inside of a bleak, windowless office, seen straight on at the height of a person's chest, looking at the far wall: a wall of painted cinder block in a dull grey-green, a strip of dark skirting along its foot, a grey office carpet in front, and a low drop ceiling of speckled white tiles in a metal grid with three long fluorescent light panels set into it, casting a flat, greenish light. The room is completely empty: no furniture, no people, no doors, no windows, nothing on the walls. Depressing and fluorescent. No text. Very wide 21:9 image.
 ```
 
 **CU3. The cubicle** (four on one sheet)
 
 ```text
-Four things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background, each seen straight from the front. First: one office cubicle partition panel, wide and about chest high, covered in grey-blue fabric with an aluminium edge, standing on the floor, with a calendar, three yellow sticky notes and a printed report pinned to it. Second: a plain office desk in light wood laminate seen from the side, with a drawer pedestal, a computer monitor showing a spreadsheet, a keyboard and a red coffee mug on it. Third: a black office chair on five wheels, seen from the front, empty. Fourth: an office water cooler with a big blue water bottle upside down on top. Each whole thing is in frame. Soft even light, no shadows on the background. No text on anything but the report, no borders. Wide 16:9 image.
+Four things photographed side by side with wide clear gaps between them, all on one continuous plain flat light-grey studio background with no dividing lines or panels, each seen straight from the front. First: one office cubicle partition panel, wide and about chest high, covered in grey-blue fabric with an aluminium edge, standing on the floor, with a calendar, three yellow sticky notes and a printed report pinned to it. Second: a plain office desk in light wood laminate with a pedestal of drawers on its right, a computer monitor showing a spreadsheet, a black keyboard and a red coffee mug on top. Third: a black office chair on five wheels, empty, seen from the front. Fourth: an office water cooler with a big blue water bottle upside down on top. Each whole thing is in frame. Soft even light, no shadows on the background. No text on anything but the report, no borders. Wide 16:9 image.
 ```
 
-**CU4. Christian in his chair** (three on one sheet; heads go on afterwards)
+**CU4. Christian, sitting** (three on one sheet; his own head goes on afterwards)
 
 ```text
-Three photographs of the same man in his thirties side by side with wide clear gaps between them, on one plain flat light-grey studio background, each sitting on a black office chair (the chair is in the picture) seen straight from the front. He wears a light blue button-down shirt and grey trousers and white sneakers. First: sitting still, hands in his lap. Second: sitting turned a little to his left, both hands reaching out to his left as if typing on a keyboard (the keyboard is not in the picture). Third: wriggling in the chair, both arms flung up in the air, knees bouncing. Nothing covers his head or neck in any of them. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Three full-length photographs of the same slim man in his thirties side by side with wide clear gaps between them, all on one continuous plain flat light-grey studio background with no dividing lines or panels. He wears a light blue button-down shirt with the sleeves down, grey trousers and white sneakers. In all three he is sitting as if on an office chair, but there is no chair in the picture: he sits on nothing, facing the camera, his thighs level and his feet on the floor. First: sitting still, hands resting in his lap. Second: turned a little to his left, both hands reaching out to his left at chest height as if typing on a keyboard (the keyboard is not in the picture). Third: wriggling, both arms flung up in the air, knees bouncing. Nothing covers his face or neck in any of them: his hands stay clear of his head. The whole of him is in frame in each. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 **CU5. Christian, out of his chair** (four on one sheet)
 
 ```text
-Four photographs of the same man in his thirties side by side with wide clear gaps between them, on one plain flat light-grey studio background, comic, full of manic energy. He wears a light blue button-down shirt and grey trousers and white sneakers. First: running flat out, one arm thrown up in the air. Second: dancing on one leg, the other knee up, both arms up over his head. Third: crouching low, knees up, hands on his knees, as if perched on top of something. Fourth: hanging by both hands from something above him (not in the picture), arms straight up, legs kicking. The whole of him is in frame in each, facing the camera, and nothing covers his head or neck. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Four full-length photographs of the same slim man in his thirties side by side with wide clear gaps between them, all on one continuous plain flat light-grey studio background with no dividing lines or panels, comic and full of manic energy. He wears a light blue button-down shirt with the sleeves down, grey trousers and white sneakers, and faces the camera in all four. First: running flat out, one arm thrown up in the air. Second: dancing on one leg, the other knee up, both arms up over his head. Third: crouching low, knees up, hands on his knees, as if perched on top of a wall. Fourth: hanging by both hands from something above him (it is not in the picture), arms straight up, legs kicking. Nothing covers his face or neck in any of them: his hands and arms stay clear of his head. The whole of him is in frame in each. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 **CU6. Branson** (five on one sheet)
 
 ```text
-Five photographs of the same big bearded man in his thirties side by side with wide clear gaps between them, on one plain flat light-grey studio background, facing the camera. He wears a green polo shirt, blue jeans and white sneakers. First: standing, hands on his hips. Second: standing, arms folded, pleased with himself. Third: walking to his left, both hands held out in front of him at chest height as if holding a heavy chain (not in the picture). Fourth: diving through the air head first to his left, body flat out like a football tackle, arms out in front. Fifth: standing side on, left arm held straight out at shoulder height gripping a small slingshot, right hand pulled back to his chest as if drawing it back. Nothing covers his head or neck in any of them. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Five full-length photographs of the same big, broad, bearded man in his thirties side by side with wide clear gaps between them, all on one continuous plain flat light-grey studio background with no dividing lines or panels. He wears a green polo shirt, blue jeans and white sneakers, and faces the camera. First: standing, hands on his hips. Second: standing, arms folded, pleased with himself. Third: walking to his left, both hands held out in front of him at chest height as if carrying a heavy chain (the chain is not in the picture). Fourth: diving through the air head first to his left, body flat out like a football tackle, arms out in front of him. Fifth: standing side on, his left arm held straight out at shoulder height gripping a small slingshot, his right hand pulled back to his chest as if drawing it. Nothing covers his face or neck in any of them: his hands and arms stay clear of his head. The whole of him is in frame in each. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
 ```
 
 **CU7. The chain, the slingshot and the pills** (six on one sheet)
 
 ```text
-Six things photographed side by side with wide clear gaps between them, on one plain flat light-grey studio background. First: a short straight length of heavy steel chain, lying flat. Second: a brass padlock, closed. Third: a homemade slingshot made of two yellow pencils taped together into a Y with grey tape, a red rubber band tied between the tips. Fourth: an orange plastic prescription pill bottle with a white cap and a white label. Fifth: a single round orange tablet. Sixth: a single capsule, half blue and half white. Each whole thing is in frame. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+Six things photographed side by side with wide clear gaps between them, all on one continuous plain flat light-grey studio background with no dividing lines or panels. First: a short straight length of heavy steel chain, lying flat. Second: a brass padlock, closed. Third: a homemade slingshot made of two yellow pencils taped together into a Y with grey tape, a red rubber band tied between the tips, standing upright. Fourth: an orange plastic prescription pill bottle with a white cap and a plain white label. Fifth: a single round orange tablet. Sixth: a single capsule, half blue and half white. Each whole thing is in frame, and the small ones are shown big enough to see clearly. Soft even light, no shadows on the background. No text, no borders. Wide 16:9 image.
+```
+
+**CU8. Dan's door, and a poster of a window** (two on one sheet)
+
+```text
+Two things photographed side by side with a wide clear gap between them, on one continuous plain flat light-grey studio background with no dividing lines or panels, each seen straight from the front. First: a plain brown wood office door in a grey metal frame, closed, with a brass door handle and a small blank brass name plate at eye height. Second: a cheap framed poster of a sunny view through a window, blue sky, a green hill and the sun, in a thin white frame, with a plain white strip along its bottom edge. Each whole thing is in frame. Soft even light, no shadows on the background. No text anywhere, no borders. Wide 16:9 image.
 ```
 
 ## Sound
