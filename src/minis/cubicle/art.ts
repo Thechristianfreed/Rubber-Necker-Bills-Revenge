@@ -658,7 +658,6 @@ function words(scene: Phaser.Scene): void {
   makeWord(scene, 'word_cubicle_gulp', 'GULP!', 'green', 'yellow', 130, 32, 6);
   makeWord(scene, 'word_cubicle_focus', 'FOCUS!', 'sky', 'blue', 170, 34, 8);
   makeWord(scene, 'word_cubicle_ding', 'DING!', 'yellow', 'black', 110, 28, 9);
-  makeWord(scene, 'word_cubicle_plink', 'PLINK!', 'white', 'red', 120, 26, 10);
   makeWord(scene, 'word_cubicle_fired', 'FIRED!', 'red', 'white', 190, 40, 11);
 }
 

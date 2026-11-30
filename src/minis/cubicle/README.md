@@ -105,9 +105,10 @@ typing; Branson by the water cooler; Dan behind the low wall by his door.
    bouncing, and talking without a breath ("DID YOU KNOW OPOSSUMS CAN'T GET
    RABIES?..."). Branson has the office slingshot.
    **Press anywhere and pull back, and let go**: dots show where the pill will
-   go. Into his mouth (GULP) and it counts; off his face (PLINK), onto the
-   floor (MISSED), or into Dan (BONK) and it does not, and Dan's temper goes up
-   again. The Adderall first, which slows him down; then the Vyvanse.
+   go. Anywhere on his head and it counts (he never stops talking, so his mouth
+   is always open: GULP). Under his chin, or past him onto the floor (MISSED),
+   or into Dan (BONK), and it does not, and Dan's temper goes up again. The
+   Adderall first, which slows him down; then the Vyvanse.
 
 Then he stops, stares, turns to his computer and types faster than anybody
 has ever typed, paper flying off his desk (FOCUS!), and Dan's temper comes
@@ -130,7 +131,7 @@ part (`RATE`) and what each mistake costs (`COST`), how long Christian stays
 anywhere (`STAY`), how near a tap has to be (`REACH`), how far each tap gets
 the wrestling (`PUSH`, `BACK`), how many turns of chain and how soon one
 slips (`TURNS`, `SLIPS_AFTER`), and the slingshot (`MAX_PULL`, `SPRING`,
-`GRAVITY`, and how near his mouth is near enough: `MOUTH`). Where things are
+`GRAVITY`, and how big his head is to a pill, across and up and down: `HIT`). Where things are
 on the page, and how each paper body is posed, is `layout.ts`.
 
 ## Pictures
@@ -242,7 +243,7 @@ where the mouth "bonk" reads 0.20 (each by its loudest 46 ms, each by itself):
 | `creak` | the rubber band, pulled further (over and over, while it is pulled) | 0.09 |
 | `twang` | ...and let go | 0.16 |
 | `gulp` | a pill, swallowed | 0.20 |
-| `plink` | a pill off his face, or the floor | 0.13 |
+| `plink` | a pill on the floor | 0.13 |
 | `ding` | Dan's temper, a floor further | 0.19 |
 | `steam` | Dan, letting off steam | 0.11 |
 | `typing` | Christian, working | 0.10 |

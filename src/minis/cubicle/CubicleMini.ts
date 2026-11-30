@@ -66,9 +66,11 @@ const SLIPS_AFTER = 1.3;
 const MAX_PULL = 115;
 const SPRING = 7;
 const GRAVITY = 1100;
-/** How near his mouth a pill has to go to go in, and near his face to bounce off it. */
-const MOUTH = 26;
-const FACE_R = 34;
+/** How near the middle of his face a pill has to go to go in, across and up and down: anywhere on his
+ *  head will do (he never stops talking, so his mouth is always open). His head is taller than it is
+ *  wide; each is half of it, and the pill's own size. And the same for Dan, to hit Dan. */
+const HIT = { x: 36, y: 47 };
+const DAN_R = { x: 34, y: 44 };
 /** Each turn of the chain round him, from the middle of his seat: how far up, and how it lies. */
 const LOOPS: [number, number, number][] = [[0, -60, 0.06], [0, -36, -0.05], [0, -12, 0.06], [0, 14, -0.05], [0, 38, 0.05]];
 
@@ -76,6 +78,15 @@ type Stage = 'aerial' | 'office' | 'chase' | 'wrestle' | 'chain' | 'sling' | 'be
 interface Spot { pose: string; x: number; y: number; dan?: boolean }
 interface Move { box: Box; from: Point; to: Point; k: number; secs: number; lift: number; then?: () => void }
 interface Flight { im: Image; x: number; y: number; vx: number; vy: number; off: boolean }
+
+/** Whether something going from `a` to `b` passes through the oval round `c` (`r` across, and up and
+ *  down) on the way. */
+function passes(a: Point, b: Point, c: Point, r: { x: number; y: number }): boolean {
+  // (squashed so that the oval is a circle of radius 1, and then the nearest point of the way to it)
+  const ax = (a.x - c.x) / r.x, ay = (a.y - c.y) / r.y, dx = (b.x - a.x) / r.x, dy = (b.y - a.y) / r.y, len = dx * dx + dy * dy;
+  const k = len ? Phaser.Math.Clamp(-(ax * dx + ay * dy) / len, 0, 1) : 0;
+  return Math.hypot(ax + dx * k, ay + dy * k) < 1;
+}
 
 /** A face: theirs, from everybody's set, or (on a page that could not fetch its photos) paper. */
 function headKey(scene: Phaser.Scene, who: Who, look: string): string {
@@ -725,8 +736,9 @@ export class CubicleMini extends Mini {
     return { x: this.P.chair + k.x + cx + Math.sin(a) * m, y: SEAT_Y + k.y + cy - Math.cos(a) * m };
   }
 
-  private faceAt(t: number): Point {
-    const k = this.rock(t), [cx, cy] = CHRISTIAN.sit.chin, a = CHRISTIAN.sit.tilt + k.r, m = HEAD * 0.52;
+  /** The middle of his face (half a head up from his chin), at a moment of his rocking about. */
+  headAt(t: number): Point {
+    const k = this.rock(t), [cx, cy] = CHRISTIAN.sit.chin, a = CHRISTIAN.sit.tilt + k.r, m = HEAD * 0.5;
     return { x: this.P.chair + k.x + cx + Math.sin(a) * m, y: SEAT_Y + k.y + cy - Math.cos(a) * m };
   }
 
@@ -751,9 +763,10 @@ export class CubicleMini extends Mini {
 
   /** In his mouth. */
   private gulp(): void {
-    const c = this.christian!, m = this.mouthAt(this.bob);
-    this.flight!.im.destroy();
+    const c = this.christian!, m = this.mouthAt(this.bob), pill = this.flight!.im;
     this.flight = undefined;
+    // (wherever on his face it got him, it goes in at his mouth)
+    this.scene.tweens.add({ targets: pill, x: m.x, y: m.y, scale: pill.scale * 0.5, duration: 70, onComplete: () => pill.destroy() });
     this.hits++;
     this.beat = `gulp${this.hits}`;
     SOUNDS.gulp();
@@ -772,15 +785,6 @@ export class CubicleMini extends Mini {
         this.words('NOW THE VYVANSE!');
       });
     } else this.focus();
-  }
-
-  /** Off his face: it bounces. */
-  private bounce(f: Flight): void {
-    f.off = true;
-    f.vx = -Math.abs(f.vx) * 0.35;
-    f.vy = -240;
-    SOUNDS.plink();
-    this.host.word('cubicle_plink', f.x + 30, f.y - 60);
   }
 
   /** Off Dan. */
@@ -1362,15 +1366,15 @@ export class CubicleMini extends Mini {
     // the pill on its way
     const f = this.flight;
     if (!f) return;
+    const from = { x: f.x, y: f.y };
     f.x += f.vx * dt;
     f.vy += GRAVITY * dt;
     f.y += f.vy * dt;
     f.im.setPosition(f.x, f.y).setRotation(f.im.rotation + dt * 14);
+    // (all the way along where it went this frame, so that a fast one cannot go through him)
     if (!f.off) {
-      const m = this.mouthAt(this.bob), fc = this.faceAt(this.bob), d = this.danFace();
-      if (Math.hypot(f.x - m.x, f.y - m.y) < MOUTH) return this.gulp();
-      if (Math.hypot(f.x - fc.x, f.y - fc.y) < FACE_R) this.bounce(f);
-      else if (Math.hypot(f.x - d.x, f.y - d.y) < FACE_R) this.bonkDan(f);
+      if (passes(from, f, this.headAt(this.bob), HIT)) return this.gulp();
+      if (passes(from, f, this.danFace(), DAN_R)) this.bonkDan(f);
     }
     if (f.y > FEET + 10 || f.x > view.W + 40 || f.x < -40) this.landed(f);
   }
