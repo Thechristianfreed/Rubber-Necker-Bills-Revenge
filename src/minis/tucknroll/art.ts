@@ -281,6 +281,13 @@ function suburban(scene: Phaser.Scene): void {
     c.fill();
   }, { border: 0, ax: 52, ay: 6 });
 
+  // rubber laid on the road by a tyre sliding sideways: a short piece of it at a time, end to end
+  makeArt(scene, 'tucknroll_rubber', 24, 9, (c) => {
+    rr(c, 0, 0.5, 24, 8, 4);
+    c.fillStyle = 'rgba(16, 12, 10, 0.62)';
+    c.fill();
+  }, { border: 0, ax: 22, ay: 4.5 });
+
   // rubber on the road, where the back wheels spun
   makeArt(scene, 'tucknroll_skid', 120, 10, (c) => {
     const g = c.createLinearGradient(0, 0, 120, 0);

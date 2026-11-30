@@ -41,6 +41,13 @@ const BUFFER = 0.12;
 /** Run into something: he is knocked back for this long, then sees stars for this long. */
 const KNOCKED = 0.22;
 const DAZED = 0.75;
+/** The U-turn: the Suburban slides round half a circle, this far forward at the most (`r`), over
+ *  into the far lane (`far` higher up the page, and `shrink` smaller, being further off), in this
+ *  long; and the back of it comes round ahead of the way it is going (`slide`: it is sliding). The
+ *  back door flies open, and out they go, this far round (`throw`, of the half circle). */
+const ARC = { r: 150, far: 54, shrink: 0.12, secs: 0.9, slide: 1.25, throw: 0.3 };
+/** Rubber on the road behind each wheel as it slides: a piece of it this far apart. */
+const RUBBER = 9;
 /** Thrown out of the car by the swing of it: this fast along (they slow to SPEED as they roll). */
 const THROWN = [760, 690];
 const SLOWS = 520;
@@ -53,7 +60,7 @@ const SPLASHED = 0.5;
 /** From the moment they are out of the car to the bell. A careful run gets to the classroom door
  *  with about three and a half seconds to spare, which is two things run into, and a little over
  *  (the careless bot, three things and the puddle, is half a second late). */
-const BELL = 16.5;
+const BELL = 16.2;
 
 /** What is in the way, and what it does: hopped over (a block, as tall as `h`), rolled under (a
  *  bar, its underside `lo` above the ground: a hop runs into it), a puddle (slows him down), or
@@ -204,6 +211,12 @@ export class TucknrollMini extends Mini {
   private sub!: CarFit;
   private car!: Box;
   private carX = SUB_X;
+  /** Where the ground under it is on the page, how big it is drawn, which way it faces (1 is right,
+   *  -1 left, and in between it is turning), and how far round the U-turn it is. */
+  private carY = G;
+  private carScale = 1;
+  private facing = 1;
+  private drift?: { start: number; x0: number; rubber: Point[] };
   private carV = 0;
   private carGone = false;
   private wheels: Image[] = [];
@@ -491,7 +504,7 @@ export class TucknrollMini extends Mini {
   /** Where somebody's mouth is in the car, on the page. */
   private mouth(who: Who): Point {
     const [x, y] = this.sub.windows[who === 'stephanie' ? 'mom' : who];
-    return { x: this.carX - this.camX + x * this.car.scaleX, y: G + y - this.sub.head * 0.27 };
+    return { x: this.carX - this.camX + x * this.carScale * this.facing, y: this.carY + (y - this.sub.head * 0.27) * this.carScale };
   }
 
   /** She peels out: the back wheels spin and smoke, and she whips it round in a U-turn, sliding.
@@ -502,33 +515,28 @@ export class TucknrollMini extends Mini {
     this.beat = 'screech';
     this.face('stephanie', 'laugh');
     this.spinning = 1;
-    SOUNDS.screech(1.3);
+    SOUNDS.screech(1.4);
     const rear = this.carX + this.sub.wheels[0][0];
     this.host.word('tucknroll_screech', rear - this.camX - 30, G - 150);
     this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(1.2 / TEX, 1 / TEX), rear);
     s.tweens.add({ targets: car, angle: -2, duration: 110, yoyo: true });
     this.after(0.24, () => {
-      // the snap: round she goes. Side on, the Suburban swings to face us (thinner and thinner),
-      // and round to face the other way; its back end kicks up as it slides
+      // the snap: round she goes, sliding, in half a circle across the road (slide())
       this.beat = 'drift';
-      SOUNDS.screech(0.8);
-      s.tweens.add({
-        targets: car, scaleX: 0.28, angle: -8, duration: 260, ease: 'Quad.in',
-        onComplete: () => s.tweens.add({ targets: car, scaleX: -1, angle: 0, duration: 320, ease: 'Back.out' }),
-      });
-      s.tweens.add({ targets: this, carX: this.carX + 90, duration: 560, ease: 'Sine.inOut' });
-      this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(-1.4 / TEX, 1 / TEX).setRotation(0.03), this.carX + this.sub.wheels[1][0]);
+      SOUNDS.screech(0.9);
+      this.drift = { start: this.t, x0: this.carX, rubber: [] };
     });
-    this.after(0.36, () => {
-      // the door, and Christian
+    // the back door flies open in the swing of it, and out they go
+    const thrown = 0.24 + ARC.secs * (Math.acos(1 - 2 * ARC.throw) / Math.PI);
+    this.after(thrown, () => {
       this.beat = 'tuck';
       SOUNDS.door();
       s.tweens.add({ targets: this.door, scaleX: 0.3 / TEX, duration: 120, ease: 'Back.out' });
       this.popOut(this.c, THROWN[0]);
       this.stage = 'roll';
     });
-    this.after(0.48, () => this.popOut(this.b, THROWN[1]));
-    this.after(0.9, () => {
+    this.after(thrown + 0.12, () => this.popOut(this.b, THROWN[1]));
+    this.after(0.24 + ARC.secs + 0.05, () => {
       // and away she goes, back the way she came
       this.beat = 'away';
       this.spinning = 0;
@@ -542,13 +550,50 @@ export class TucknrollMini extends Mini {
     });
   }
 
+  /** The U-turn, a frame at a time. Seen from the side, it goes forward and over into the far lane in
+   *  half a circle: further off as it goes (higher up the page, and smaller), and turning as it goes,
+   *  from side on, to facing away (thin), to side on the other way; its back end comes round ahead
+   *  of the way it is going, and it leans. Its wheels leave rubber on the road all the way round. */
+  private slide(): void {
+    const d = this.drift!, p = Phaser.Math.Clamp((this.t - d.start) / ARC.secs, 0, 1);
+    const round = Math.PI * (1 - Math.cos(Math.PI * p)) / 2, deep = (1 - Math.cos(round)) / 2;
+    this.carX = d.x0 + ARC.r * Math.sin(round);
+    this.carY = G - ARC.far * deep;
+    this.carScale = 1 - ARC.shrink * deep;
+    this.facing = Math.cos(Math.min(Math.PI, round * ARC.slide));
+    this.car.setAngle(-8 * Math.sin(round));
+    this.sub.wheels.forEach((_, i) => {
+      const at = this.wheelOnRoad(i), last = d.rubber[i];
+      if (!last) {
+        d.rubber[i] = at;
+        return;
+      }
+      const far = Math.hypot(at.x - last.x, at.y - last.y);
+      if (far < RUBBER) return;
+      const mark = this.prop(img(this.scene, 0, at.y, 'tucknroll_rubber').setDepth(2.4), at.x);
+      mark.setScale((far + 2) / ART.tucknroll_rubber.w / TEX, 1 / TEX).setRotation(Math.atan2(at.y - last.y, at.x - last.x));
+      d.rubber[i] = at;
+    });
+    if (p >= 1) {
+      this.drift = undefined;
+      this.facing = -1;
+      this.car.setAngle(0);
+    }
+  }
+
+  /** Where one of the Suburban's wheels meets the road: world x, and y on the page. */
+  private wheelOnRoad(i: number): Point {
+    const [wx, wy] = this.sub.wheels[i], k = this.carScale;
+    return { x: this.carX + wx * k * this.facing, y: this.carY + (wy + this.sub.tyre) * k };
+  }
+
   /** One of them, out of the back door, rolled up already, and thrown clear by the swing of the car. */
   private popOut(ball: Ball, along: number): void {
     const d = this.sub.door;
     this.faces[ball.who]?.setVisible(false);
     this.sills[ball.who]?.setVisible(false);
-    ball.x = this.carX + this.car.scaleX * ((d.x0 + d.x1) / 2);
-    ball.h = -(d.y0 + d.y1) / 2 - R;
+    ball.x = this.carX + this.carScale * this.facing * ((d.x0 + d.x1) / 2);
+    ball.h = G - R - (this.carY + this.carScale * ((d.y0 + d.y1) / 2));
     ball.vy = 430;
     ball.v = along;
     ball.air = true;
@@ -989,13 +1034,15 @@ export class TucknrollMini extends Mini {
     for (const l of due) l.run();
 
     // the car
+    if (this.drift) this.slide();
     if (this.spinning) {
       for (const w of this.wheels) w.rotation += 34 * dt;
       const smoke = this.scene.textures.exists('puff') ? 'puff' : 'tucknroll_drop', sliding = this.beat !== 'screech';
-      for (const [i, [wx]] of this.sub.wheels.entries()) {
-        if (i > 0 && !sliding) continue;
-        if (Math.random() < 0.6) this.puff(smoke, this.carX + wx * this.car.scaleX - 10, G - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
-      }
+      this.sub.wheels.forEach((_, i) => {
+        if (i > 0 && !sliding) return;
+        const at = this.wheelOnRoad(i);
+        if (Math.random() < 0.6) this.puff(smoke, at.x - 10, at.y - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
+      });
     }
     if (this.carV !== 0) {
       this.carV = Math.sign(this.carV) * Math.min(2000, Math.abs(this.carV) + 1900 * dt);
@@ -1091,7 +1138,7 @@ export class TucknrollMini extends Mini {
       else st.ts.setX(-BLEED).setTilePosition((-BLEED - s0) * st.d, 0);
     }
     for (const p of this.props) p.im.setX(p.x - this.camX);
-    this.car.setPosition(this.carX - this.camX, G);
+    this.car.setPosition(this.carX - this.camX, this.carY).setScale(this.carScale * this.facing, this.carScale);
     for (const ball of [this.c, this.b]) {
       const y = G - R - ball.h - ball.lift + (ball.who === 'branson' ? NEARER : 0);
       ball.box.setPosition(ball.x - this.camX, y).setRotation(ball.spin);

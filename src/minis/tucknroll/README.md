@@ -62,13 +62,17 @@ with its second hand on its way round to the bell (the red is what is left).
 wheel, the two of them in the back. "WE'RE LATE AGAIN!" "HOLD ON, BOYS. I'M
 GONNA PEEL OUT AND OPEN THE DOOR..." and, as she peels out, "TUCK 'N ROLL,
 TUCK 'N ROLL!": the back wheels spin and smoke (SCREEEECH!), and she whips it
-round in a snapping U-turn, sliding (side on, the Suburban swings round to
-face us, thinner and thinner, and on round to face the other way, its back
-end kicking up). The back door flies open in the swing of it, and the swing
-throws them out, rolled up into balls, one and then the other, towards the
-school and faster than they can roll (they slow down to rolling speed); and
-she roars off back the way she came, laughing. (The owner's wish, 30
-November 2026: a U-turn drift, so that the swing of it is what throws them.)
+round in a snapping U-turn, sliding. Seen from the side, the Suburban slides
+forward and over into the far lane in half a circle (further off as it goes,
+so higher up the page and smaller), swinging round as it goes from side on,
+to facing away, to side on the other way, its back end coming round ahead of
+it and leaning; and its wheels leave curved black rubber on the road all the
+way round. The back door flies open in the swing of it, and the swing throws
+them out, rolled up into balls, one and then the other, towards the school
+and faster than they can roll (they slow down to rolling speed); and she
+roars off back the way she came, in the far lane, laughing. (The owner's
+wish, 30 November 2026: a U-turn drift that slides in an arc, so that the
+swing of it is what throws them.)
 
 **The roll.** From the road to the classroom, seen from the side, one long
 way: the road (with a crosswalk), the kerb, the school's front walk past the
@@ -115,6 +119,8 @@ Tuning, at the top of `TucknrollMini.ts`: how fast they roll and get back up
 to speed (`SPEED`, `ACCEL`), the hop (`HOP`, `GRAV`), how long a knock and
 the stars last (`KNOCKED`, `DAZED`), the puddle (`SPLASHED`), how fast the
 swing throws them out and how quickly they slow from it (`THROWN`, `SLOWS`),
+the U-turn (`ARC`: how far it slides forward and over, how long it takes,
+how far round its back end is ahead of it, and when they are thrown out),
 when the bell goes (`BELL`, from the moment they are out of the car), and
 how big Mom's Suburban is in the window at the end and how long she stops
 there (`PASS_SIZE`, `PASS_HOLD`). What is in the
