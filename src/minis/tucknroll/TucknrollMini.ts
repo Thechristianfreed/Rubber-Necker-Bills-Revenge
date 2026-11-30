@@ -41,11 +41,19 @@ const BUFFER = 0.12;
 /** Run into something: he is knocked back for this long, then sees stars for this long. */
 const KNOCKED = 0.22;
 const DAZED = 0.75;
+/** Thrown out of the car by the swing of it: this fast along (they slow to SPEED as they roll). */
+const THROWN = [760, 690];
+const SLOWS = 520;
+/** Mom going by outside the classroom window at the end: how big the Suburban is drawn, and how long
+ *  she stops in the window with her face in it, laughing. */
+const PASS_SIZE = 0.75;
+const PASS_HOLD = 1.3;
 /** Through the puddle: this much of his speed is left. */
 const SPLASHED = 0.5;
 /** From the moment they are out of the car to the bell. A careful run gets to the classroom door
- *  with about three and a half seconds to spare, which is two things run into, and a little over. */
-const BELL = 17.2;
+ *  with about three and a half seconds to spare, which is two things run into, and a little over
+ *  (the careless bot, three things and the puddle, is half a second late). */
+const BELL = 16.5;
 
 /** What is in the way, and what it does: hopped over (a block, as tall as `h`), rolled under (a
  *  bar, its underside `lo` above the ground: a hop runs into it), a puddle (slows him down), or
@@ -204,8 +212,6 @@ export class TucknrollMini extends Mini {
   private inWindow = false;
   private sills: Partial<Record<Boy, Image>> = {};
   private spinning = 0;
-  private skid?: Image;
-  private skidFrom = 0;
   private talker?: { who: Who; im: Image; looks: [string, string]; left: number };
 
   // ---- the boys
@@ -227,7 +233,12 @@ export class TucknrollMini extends Mini {
   private guard!: Image;
   private teacher!: Image;
   private window!: { x: number; y: number; w: number; h: number };
-  private passer?: Image;
+  private passer?: Box;
+  private passerParts: Image[] = [];
+  private passFace?: Image;
+  /** Where the Suburban going by is (world x of its anchor), and whether it has stopped in the window. */
+  passX = 0;
+  passHeld = false;
   private seats: Partial<Record<Boy, Box>> = {};
 
   // ---- the clock
@@ -480,53 +491,66 @@ export class TucknrollMini extends Mini {
   /** Where somebody's mouth is in the car, on the page. */
   private mouth(who: Who): Point {
     const [x, y] = this.sub.windows[who === 'stephanie' ? 'mom' : who];
-    return { x: this.carX - this.camX + x, y: G + y - this.sub.head * 0.27 };
+    return { x: this.carX - this.camX + x * this.car.scaleX, y: G + y - this.sub.head * 0.27 };
   }
 
-  /** She peels out: the back wheels spin and smoke, the back door flies open, and out they come. */
+  /** She peels out: the back wheels spin and smoke, and she whips it round in a U-turn, sliding.
+   *  The back door flies open in the swing of it, and the swing throws them out, rolled up already,
+   *  towards the school; and she roars off back the way she came, laughing. */
   private peelOut(): void {
-    const s = this.scene;
+    const s = this.scene, car = this.car;
     this.beat = 'screech';
     this.face('stephanie', 'laugh');
     this.spinning = 1;
-    SOUNDS.screech(1.0);
+    SOUNDS.screech(1.3);
     const rear = this.carX + this.sub.wheels[0][0];
     this.host.word('tucknroll_screech', rear - this.camX - 30, G - 150);
-    this.skid = this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(0, 1 / TEX), rear);
-    this.skidFrom = rear;
-    s.tweens.add({ targets: this.car, angle: -1.6, duration: 160, yoyo: true, repeat: 2 });
-    this.after(0.28, () => {
+    this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(1.2 / TEX, 1 / TEX), rear);
+    s.tweens.add({ targets: car, angle: -2, duration: 110, yoyo: true });
+    this.after(0.24, () => {
+      // the snap: round she goes. Side on, the Suburban swings to face us (thinner and thinner),
+      // and round to face the other way; its back end kicks up as it slides
+      this.beat = 'drift';
+      SOUNDS.screech(0.8);
+      s.tweens.add({
+        targets: car, scaleX: 0.28, angle: -8, duration: 260, ease: 'Quad.in',
+        onComplete: () => s.tweens.add({ targets: car, scaleX: -1, angle: 0, duration: 320, ease: 'Back.out' }),
+      });
+      s.tweens.add({ targets: this, carX: this.carX + 90, duration: 560, ease: 'Sine.inOut' });
+      this.prop(img(s, 0, G - 2, 'tucknroll_skid').setDepth(2.4).setScale(-1.4 / TEX, 1 / TEX).setRotation(0.03), this.carX + this.sub.wheels[1][0]);
+    });
+    this.after(0.36, () => {
       // the door, and Christian
       this.beat = 'tuck';
       SOUNDS.door();
-      s.tweens.add({ targets: this.door, scaleX: 0.3 / TEX, duration: 140, ease: 'Back.out' });
-      this.popOut(this.c);
+      s.tweens.add({ targets: this.door, scaleX: 0.3 / TEX, duration: 120, ease: 'Back.out' });
+      this.popOut(this.c, THROWN[0]);
       this.stage = 'roll';
     });
-    this.after(0.55, () => this.popOut(this.b));
-    this.after(0.95, () => {
-      // and away she goes
+    this.after(0.48, () => this.popOut(this.b, THROWN[1]));
+    this.after(0.9, () => {
+      // and away she goes, back the way she came
       this.beat = 'away';
       this.spinning = 0;
-      this.carV = 200;
+      this.carV = -260;
       SOUNDS.roar();
       SOUNDS.haha();
       this.face('stephanie', 'laugh');
-      const m = this.mouth('stephanie'), box = bubble(s, Phaser.Math.Clamp(m.x + 120, 130, this.W - 130), Math.max(110, m.y - 92), HAHA, m, 20);
+      const m = this.mouth('stephanie'), box = bubble(s, Phaser.Math.Clamp(m.x + 40, 130, this.W - 130), Math.max(110, m.y - 92), HAHA, m, 20);
       box.setDepth(120);
-      this.said.push({ box, left: 1.4, follow: () => this.mouth('stephanie') });
+      this.said.push({ box, left: 1.3, follow: () => this.mouth('stephanie') });
     });
   }
 
-  /** One of them, out of the back door, rolled up already. */
-  private popOut(ball: Ball): void {
+  /** One of them, out of the back door, rolled up already, and thrown clear by the swing of the car. */
+  private popOut(ball: Ball, along: number): void {
     const d = this.sub.door;
     this.faces[ball.who]?.setVisible(false);
     this.sills[ball.who]?.setVisible(false);
-    ball.x = this.carX + (d.x0 + d.x1) / 2;
+    ball.x = this.carX + this.car.scaleX * ((d.x0 + d.x1) / 2);
     ball.h = -(d.y0 + d.y1) / 2 - R;
-    ball.vy = 420;
-    ball.v = 300;
+    ball.vy = 430;
+    ball.v = along;
     ball.air = true;
     ball.box.setVisible(true);
     ball.set('yell', 0.6);
@@ -569,7 +593,7 @@ export class TucknrollMini extends Mini {
       ball.daze -= dt;
       if (ball.daze <= 0) this.recover(ball);
     } else if (ball.out && (ball === this.c || !ball.air)) {
-      ball.v = Math.min(SPEED, ball.v + ACCEL * dt);
+      ball.v = ball.v > SPEED ? Math.max(SPEED, ball.v - SLOWS * dt) : Math.min(SPEED, ball.v + ACCEL * dt);
       if (ball === this.c || this.stage === 'car') ball.x += ball.v * dt;
     } else ball.x += ball.v * dt;
     if (ball.air) {
@@ -867,7 +891,7 @@ export class TucknrollMini extends Mini {
         this.seatLook('branson', 'smile');
       }],
       [0.6, () => this.driveBy()],
-      [2.6, () => {
+      [0.9 + PASS_HOLD + 0.9, () => {
         this.stage = 'done';
         this.host.finish(true);
       }],
@@ -878,19 +902,41 @@ export class TucknrollMini extends Mini {
     return { x: WAY.wall2 + ROOM.teacher - this.camX - 2, y: G - 2 - ART[this.teacher.texture.key].h * 0.84 };
   }
 
-  /** Outside the window, the Suburban goes by, and Mom is still laughing. */
+  /** Outside the window, the Suburban goes by, its back door shut again, and stops with Mom in the
+   *  window: she honks, and she is still laughing. */
   private driveBy(): void {
-    const s = this.scene;
+    const s = this.scene, at = this.sub, win = this.window;
     this.beat = 'honk';
-    this.passer = img(s, 0, 0, 'tucknroll_sub').setDepth(6.7).setScale(0.42 / TEX);
-    this.passer.setData('x', this.window.x - 90);
-    s.tweens.add({ targets: this.passer.data.values, x: this.window.x + this.window.w + 90, duration: 1500, ease: 'Linear' });
-    SOUNDS.honk();
-    this.after(0.4, () => {
-      SOUNDS.haha();
-      const at = { x: this.window.x + this.window.w / 2 - this.camX, y: this.window.y + 120 };
-      this.say(at, HAHA, 1.6, -150, -50, 20);
-      this.host.word('tucknroll_honk', at.x + 20, this.window.y + 30);
+    const wheels = at.wheels.map(([x, y]) => img(s, x, y, 'tucknroll_wheel'));
+    const body = img(s, 0, 0, 'tucknroll_sub');
+    const d = at.door;
+    const door = img(s, d.x1, (d.y0 + d.y1) / 2, 'tucknroll_sub_door');
+    const [mx, my] = at.windows.mom;
+    this.passFace = img(s, mx, my, faceKey(s, 'stephanie', 'laugh')).setScale(at.head / FACE / TEX);
+    const parts = [...wheels, body, door, this.passFace];
+    if (!this.inWindow) parts.push(img(s, mx, my + 4, 'tucknroll_sill'));
+    this.passerParts = parts;
+    this.passer = s.add.container(0, win.y + win.h - 8, parts).setScale(PASS_SIZE).setDepth(6.7);
+    // in from the left, until her face is in the right-hand pane; a stop; and away
+    const half = (at.w / 2) * PASS_SIZE;
+    this.passX = win.x - half - 20;
+    const stop = win.x + win.w * 0.73 - mx * PASS_SIZE;
+    s.tweens.add({
+      targets: this, passX: stop, duration: 900, ease: 'Sine.out',
+      onComplete: () => {
+        this.passHeld = true;
+        SOUNDS.honk();
+        this.host.word('tucknroll_honk', win.x - this.camX + 30, win.y + 26);
+        this.after(0.3, () => {
+          SOUNDS.haha();
+          const face = { x: stop + mx * PASS_SIZE - this.camX, y: win.y + win.h - 8 + (my - at.head * 0.45) * PASS_SIZE };
+          this.say(face, HAHA, PASS_HOLD, -128, -34, 20);
+        });
+        this.after(PASS_HOLD, () => {
+          this.passHeld = false;
+          s.tweens.add({ targets: this, passX: win.x + win.w + half + 20, duration: 750, ease: 'Sine.in' });
+        });
+      },
     });
   }
 
@@ -945,20 +991,23 @@ export class TucknrollMini extends Mini {
     // the car
     if (this.spinning) {
       for (const w of this.wheels) w.rotation += 34 * dt;
-      if (Math.random() < 0.6) this.puff(this.scene.textures.exists('puff') ? 'puff' : 'tucknroll_drop', this.carX + this.sub.wheels[0][0] - 10, G - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
+      const smoke = this.scene.textures.exists('puff') ? 'puff' : 'tucknroll_drop', sliding = this.beat !== 'screech';
+      for (const [i, [wx]] of this.sub.wheels.entries()) {
+        if (i > 0 && !sliding) continue;
+        if (Math.random() < 0.6) this.puff(smoke, this.carX + wx * this.car.scaleX - 10, G - 14, -120 - Math.random() * 160, -40 - Math.random() * 70, 0.9, -20, 1.6, 17);
+      }
     }
-    if (this.carV > 0) {
-      this.carV = Math.min(2000, this.carV + 1900 * dt);
+    if (this.carV !== 0) {
+      this.carV = Math.sign(this.carV) * Math.min(2000, Math.abs(this.carV) + 1900 * dt);
       this.carX += this.carV * dt;
-      for (const w of this.wheels) w.rotation += (this.carV * dt) / this.sub.tyre;
-      if (this.skid) this.skid.setScale(Math.min(260, this.carX + this.sub.wheels[0][0] - this.skidFrom) / ART.tucknroll_skid.w / TEX, 1 / TEX);
-      if (this.skid) this.props.find((p) => p.im === this.skid)!.x = Math.min(this.carX + this.sub.wheels[0][0], this.skidFrom + 260);
+      for (const w of this.wheels) w.rotation += (Math.abs(this.carV) * dt) / this.sub.tyre;
     } else if (!this.spinning && this.stage === 'car') {
       const prev = this.car.getData('x') as number | undefined;
       if (prev !== undefined) for (const w of this.wheels) w.rotation += (this.carX - prev) / this.sub.tyre;
     }
     this.car.setData('x', this.carX);
-    if (!this.carGone && this.carX - this.camX > this.W + this.sub.w) {
+    const onPage = this.carX - this.camX;
+    if (!this.carGone && (onPage > this.W + this.sub.w || onPage < -this.sub.w)) {
       this.carGone = true;
       this.car.setVisible(false);
     }
@@ -1056,13 +1105,24 @@ export class TucknrollMini extends Mini {
       });
     }
     if (this.passer) {
-      // (seen only through the window)
-      const p = this.passer, x = (p.getData('x') as number) - this.camX, win = this.window;
-      p.setPosition(x, win.y + win.h - 8);
-      const fw = p.frame.width, left = x - p.originX * p.displayWidth, k = p.displayWidth / fw;
-      const a = Math.max(left, win.x - this.camX), b = Math.min(left + p.displayWidth, win.x - this.camX + win.w);
-      if (b <= a) p.setVisible(false);
-      else p.setVisible(true).setCrop((a - left) / k, 0, (b - a) / k, p.frame.height);
+      // (seen only through the window: each piece of it cut to the window, and her face to hers too)
+      const p = this.passer, k = p.scaleX, win = this.window, x0 = win.x - this.camX, x1 = x0 + win.w;
+      p.setX(this.passX - this.camX);
+      if (this.passFace) {
+        applyArt(this.passFace, faceKey(this.scene, 'stephanie', this.passHeld ? ['laugh', 'talking'][Math.floor(this.t * 7) % 2] : 'laugh'));
+        this.passFace.setScale(this.sub.head / FACE / TEX);
+      }
+      for (const im of this.passerParts) {
+        const sx = im.scaleX * k, fw = im.frame.width, fh = im.frame.height, left = p.x + im.x * k - im.originX * fw * sx;
+        const a = Math.max(left, x0), b = Math.min(left + fw * sx, x1);
+        let tall = fh;
+        if (im === this.passFace && this.inWindow) {
+          const top = im.y - im.originY * fh * im.scaleY;
+          tall = Phaser.Math.Clamp((this.sub.windows.mom[1] - 1 - top) / im.scaleY, 0, fh);
+        }
+        if (b <= a) im.setVisible(false);
+        else im.setVisible(true).setCrop((a - left) / sx, 0, (b - a) / sx, tall);
+      }
     }
     this.drawClock();
   }

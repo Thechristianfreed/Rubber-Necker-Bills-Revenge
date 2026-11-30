@@ -61,9 +61,14 @@ with its second hand on its way round to the bell (the red is what is left).
 **The Suburban.** It pulls up on the street from the paper route. Mom at the
 wheel, the two of them in the back. "WE'RE LATE AGAIN!" "HOLD ON, BOYS. I'M
 GONNA PEEL OUT AND OPEN THE DOOR..." and, as she peels out, "TUCK 'N ROLL,
-TUCK 'N ROLL!": the back wheels spin and smoke (SCREEEECH!), the back door
-flies open, out they come rolled up into balls, one and then the other, and
-she roars off laughing.
+TUCK 'N ROLL!": the back wheels spin and smoke (SCREEEECH!), and she whips it
+round in a snapping U-turn, sliding (side on, the Suburban swings round to
+face us, thinner and thinner, and on round to face the other way, its back
+end kicking up). The back door flies open in the swing of it, and the swing
+throws them out, rolled up into balls, one and then the other, towards the
+school and faster than they can roll (they slow down to rolling speed); and
+she roars off back the way she came, laughing. (The owner's wish, 30
+November 2026: a U-turn drift, so that the swing of it is what throws them.)
 
 **The roll.** From the road to the classroom, seen from the side, one long
 way: the road (with a crosswalk), the kerb, the school's front walk past the
@@ -92,7 +97,9 @@ about a second and a quarter, and the puddle about half a second.
 **On time.** They roll in, up and over into their own desks (Branson's is
 nearer the door), and sit there seeing stars. The bell. The teacher points
 at the clock: "RIGHT ON TIME, BOYS." (ON TIME!). Outside the window the
-Suburban goes by, honking, and Mom is still laughing.
+Suburban comes by, its back door shut again, and stops with Mom at the
+wheel in the window: she honks, and she is still laughing (the owner's wish).
+Then she drives on.
 
 **Late.** The bell goes while they are still on their way, and the
 classroom door swings shut. They roll into it (SPLAT), and sit there
@@ -106,8 +113,11 @@ puddle; it gets there just after the bell.
 
 Tuning, at the top of `TucknrollMini.ts`: how fast they roll and get back up
 to speed (`SPEED`, `ACCEL`), the hop (`HOP`, `GRAV`), how long a knock and
-the stars last (`KNOCKED`, `DAZED`), the puddle (`SPLASHED`), and when the
-bell goes (`BELL`, from the moment they are out of the car). What is in the
+the stars last (`KNOCKED`, `DAZED`), the puddle (`SPLASHED`), how fast the
+swing throws them out and how quickly they slow from it (`THROWN`, `SLOWS`),
+when the bell goes (`BELL`, from the moment they are out of the car), and
+how big Mom's Suburban is in the window at the end and how long she stops
+there (`PASS_SIZE`, `PASS_HOLD`). What is in the
 way and how big (`SPECS`, `COURSE`), and where (`WAY` in `layout.ts`).
 
 ## Pictures
