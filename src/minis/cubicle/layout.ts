@@ -21,17 +21,15 @@ export const FEET = 470;
 export const HEAD = 62;
 /** How high the seat of his chair is off the floor. */
 export const SEAT_UP = 100;
-/** The back wall of his cubicle, and the low one in front of Dan. */
+/** The back wall of his cubicle. */
 export const PART = { w: 340, top: 200, foot: 456 };
-export const LOW = { w: 150, top: 330 };
 /** His desk: the top of it, how wide, and how far its picture reaches above that (the monitor). */
 export const DESK = { top: 326, w: 170, above: 100, below: 142 };
 /** The water cooler, and Dan's office door. */
 export const COOLER = { w: 64, h: 172 };
 export const DOOR = { w: 120, h: 256 };
-/** Where the pivot of the dial over his door is, how high Dan's chin is, and the seat of the chair. */
+/** Where the pivot of the dial over his door is, and the seat of the chair. */
 export const DIAL_Y = 142;
-export const DAN_Y = 196;
 export const SEAT_Y = FEET - SEAT_UP;
 /** The dial over Dan's door: how wide, and where its pivot is on it. */
 export const DIAL = { w: 150, h: 100, px: 75, py: 72, r: 62 };
@@ -152,9 +150,10 @@ export const PRONGS: [V, V] = [[-14, -50], [14, -50]];
  *  be near to get him. */
 export const MIDDLE: Record<string, V> = { run: [0, -130], dance: [0, -140], perch: [0, -100], hang: [0, 110] };
 
-/** Dan, standing (paper, until a photo; held at the chin, as the photo of him is). */
+/** Dan, standing (paper, until a photo): held between his feet, as the photo of him is. (The doll is
+ *  drawn from his chin, which is 20 down from the top of his picture.) */
 export const DAN: Body = {
-  w: 130, h: 244, ax: 65, ay: 20, chin: [0, 0], tilt: 0,
+  w: 130, h: 244, ax: 65, ay: 238, chin: [0, -218], tilt: 0,
   doll: {
     hips: [[-17, 100], [17, 100]], knees: [[-20, 162], [20, 162]], feet: [[-22, 218], [22, 218]],
     shoulders: [[-34, 20], [34, 20]], elbows: [[-44, 82], [44, 82]], hands: [[-38, 140], [40, 140]], head: [0, -22], tilt: 0,
@@ -188,7 +187,7 @@ const TIPS: Record<string, number> = { branson_lunge: 0.55 };
 
 /** A body: its picture, where its chin goes, and how far the head tips. */
 export function bodyOf(who: string, pose: string): { key: string; chin: V; tilt: number } {
-  if (who === 'dan') return { key: 'cubicle_dan', chin: [0, 0], tilt: 0 };
+  if (who === 'dan') return { key: 'cubicle_dan', chin: isPhoto('dan') ? ((CUT.dan as { chin: number[] }).chin as V) : DAN.chin, tilt: 0 };
   const key = `cubicle_${who}_${pose}`, row = PIECE[`${who}-${pose}`];
   if (isPhoto(`${who}_${pose}`) && row?.chin) return { key, chin: row.chin as V, tilt: TIPS[`${who}_${pose}`] ?? 0 };
   const b = (who === 'christian' ? CHRISTIAN : BRANSON)[pose];

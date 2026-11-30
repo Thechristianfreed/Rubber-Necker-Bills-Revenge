@@ -8,7 +8,7 @@ import { label, tape } from '../../ui/text';
 import { Mini, Point } from '../Mini';
 import { FACE, face } from '../shared/people';
 import {
-  CEIL, CHRISTIAN, COOLER, DAN_Y, DESK, DIAL_Y, FEET, HEAD, PART, Plan, SEAT_Y, SKIRT, bodyOf, gripOf, mapPlan, middleOf, officePhoto, plan, prongsOf,
+  CEIL, CHRISTIAN, COOLER, DESK, DIAL_Y, FEET, HEAD, PART, Plan, SEAT_Y, SKIRT, bodyOf, gripOf, mapPlan, middleOf, officePhoto, plan, prongsOf,
   walkHand,
 } from './layout';
 import { SOUNDS } from './sounds';
@@ -187,6 +187,8 @@ export class CubicleMini extends Mini {
   christian?: Person;
   branson?: Person;
   danHead?: Image;
+  /** Where Dan's chin is (his head hangs from it). */
+  private danChin: Point = { x: 0, y: 0 };
   private chair?: Image;
   private needle?: Image;
   private shade?: Phaser.GameObjects.Rectangle;
@@ -377,11 +379,12 @@ export class CubicleMini extends Mini {
     this.keep(img(s, P.cx, PART.foot, 'cubicle_partition').setDepth(6));
     this.keep(img(s, P.desk, DESK.top, 'cubicle_desk').setDepth(7));
     this.keep(img(s, P.cooler, FEET, 'cubicle_cooler').setDepth(8));
-    this.keep(img(s, P.dan, DAN_Y, 'cubicle_dan').setDepth(9));
-    this.danHead = this.keep(img(s, P.dan, DAN_Y, 'cubicle_dan_head').setDepth(9.1));
+    // Dan, on the floor by his door (a little further back than the two of them)
+    const danFeet = { x: P.dan, y: FEET - 8 }, [dcx, dcy] = bodyOf('dan', '').chin;
+    this.danChin = { x: danFeet.x + dcx, y: danFeet.y + dcy };
+    this.keep(img(s, danFeet.x, danFeet.y, 'cubicle_dan').setDepth(9));
+    this.danHead = this.keep(img(s, this.danChin.x, this.danChin.y, 'cubicle_dan_head').setDepth(9.1));
     this.danHead.setScale(HEAD / FACE / TEX);
-    // (Dan's photo is turned a little: most of him is to the left of his chin)
-    this.keep(img(s, P.dan - 14, 470, 'cubicle_lowpart').setDepth(10));
     this.chair = this.keep(img(s, P.chair, SEAT_Y, 'cubicle_chair').setDepth(12));
     this.christian = new Person(s, 'christian', 'type', 'calm', P.chair, SEAT_Y);
     this.keep(this.christian.box.setDepth(13));
@@ -763,7 +766,7 @@ export class CubicleMini extends Mini {
   }
 
   private danFace(): Point {
-    return { x: this.P.dan, y: DAN_Y - HEAD * 0.5 };
+    return { x: this.danChin.x, y: this.danChin.y - HEAD * 0.5 };
   }
 
   /** Let go. */
@@ -815,7 +818,7 @@ export class CubicleMini extends Mini {
     sound.bonk(false);
     const d = this.danFace();
     this.host.word('bonk', d.x - 50, d.y - 70);
-    this.say({ x: d.x, y: DAN_Y - 14 }, DAN_HIT, 1.1, -100, -40);
+    this.say({ x: d.x, y: this.danChin.y - 14 }, DAN_HIT, 1.1, -100, -40);
     this.angrier(COST.dan);
     if (this.danHead) this.scene.tweens.add({ targets: this.danHead, angle: -14, duration: 80, yoyo: true });
   }
@@ -859,7 +862,7 @@ export class CubicleMini extends Mini {
     });
     this.after(5.9, () => {
       this.beat = 'good';
-      this.say({ x: P.dan, y: DAN_Y - 14 }, DAN_GOOD, 2.2, -120, -50);
+      this.say({ x: this.danChin.x, y: this.danChin.y - 14 }, DAN_GOOD, 2.2, -120, -50);
       b.set('stand', 'laugh');
     });
     this.after(7.3, () => b.face('smug'));
@@ -871,7 +874,7 @@ export class CubicleMini extends Mini {
 
   /** A printout, off his desk and across to Dan, who keeps hold of it. */
   private handOver(): void {
-    const s = this.scene, from = { x: this.P.desk + 90, y: DESK.top - 70 }, to = { x: this.P.dan + 24, y: DAN_Y + 96 };
+    const s = this.scene, from = { x: this.P.desk + 90, y: DESK.top - 70 }, to = { x: this.danChin.x + 24, y: this.danChin.y + 96 };
     const sheet = this.keep(img(s, from.x, from.y, 'cubicle_sheet').setDepth(9.5));
     sheet.setScale(sheet.scale * 1.6);
     const k = { t: 0 };
@@ -902,7 +905,7 @@ export class CubicleMini extends Mini {
       this.floor++;
       SOUNDS.ding(this.floor);
       const line = DAN_SAYS[this.floor];
-      if (line && this.floor < TOP) this.say({ x: this.P.dan, y: DAN_Y - 14 }, line, 1.5, -110, -40);
+      if (line && this.floor < TOP) this.say({ x: this.danChin.x, y: this.danChin.y - 14 }, line, 1.5, -110, -40);
     }
     if (this.anger >= TOP) this.fired();
   }
@@ -933,7 +936,7 @@ export class CubicleMini extends Mini {
     for (let i = 0; i < 6; i++) this.after(i * 0.18, () => this.steam());
     this.after(0.7, () => {
       this.beat = 'fired';
-      this.say({ x: d.x, y: DAN_Y - 14 }, DAN_FIRED, 1.7, -150, -30, 22);
+      this.say({ x: d.x, y: this.danChin.y - 14 }, DAN_FIRED, 1.7, -150, -30, 22);
     });
     this.after(2.6, () => this.blackout(() => this.dumped()));
   }
@@ -1192,7 +1195,7 @@ export class CubicleMini extends Mini {
     if (this.needle) this.setNeedle();
     if (this.danHead && this.stage !== 'dumped') {
       const k = this.stage === 'fired' ? 1 : Phaser.Math.Clamp((this.anger - 6) / 4, 0, 1);
-      this.danHead.setPosition(this.P.dan + Math.sin(this.clock * 47) * 3 * k, DAN_Y);
+      this.danHead.setPosition(this.danChin.x + Math.sin(this.clock * 47) * 3 * k, this.danChin.y);
       if (this.stage !== 'fired' && this.anger > 7 && Math.random() < dt * 0.8) this.steam();
     }
 

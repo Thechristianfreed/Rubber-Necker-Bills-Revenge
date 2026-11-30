@@ -10,7 +10,7 @@ module.exports = (bot) => [
   ['03-lights', "m.stage === 'office' && m.beat === 'lights' && m.t > 1.2"],
   ['04-cannot', "m.beat === 'cannot' && said('OOH')"],
   ['05-boing', "m.stage === 'chase' && m.hops === 1 && !m.diving && m.christian.box.y < 400"],
-  ...(bot ? [['06-whiff', "m.beat === 'whiff'"]] : [['06-dive', "m.stage === 'chase' && m.diving && m.branson.box.x > 200"]]),
+  ...(bot ? [['06-whiff', "m.beat === 'whiff'"]] : [['06-dive', "m.stage === 'chase' && m.diving"]]),
   ['07-tackle', "m.stage === 'wrestle' && m.taps === 0"],
   ['08-wrestle', "m.stage === 'wrestle' && m.push > 0.5"],
   ['09-sit', "m.beat === 'seated'"],

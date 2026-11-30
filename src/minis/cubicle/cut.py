@@ -20,6 +20,13 @@ whole, and came back as four files beside it:
 His wife was in the game, and the owner had her taken out (29 November 2026): her
 selection is kept with the rest, and nothing is cut from it.
 
+The photo stops below Dan's knees, and he stood behind a low cubicle wall to hide it,
+which the owner said made no sense (30 November 2026). So Adobe extended the photo
+downward ("generative expand", 340 pixels at the bottom), and gave him the rest of his
+legs and a pair of black shoes: DAN-dan-full.jpg, its cutout (-full-cutout.webp, which
+took the dress as well) and "the man in the navy suit and his black shoes"
+(-full-danmask.png), which keeps him alone. His head is cut from the photo as it came.
+
 And the owner's pictures from the prompts in the README, CU1 to CU8 (Nano Banana, in his
 Drive, 30 November 2026). CU1 and CU2 are places, and are kept as they came. The other six
 went to Adobe at twice their size (as JPEGs: not kept), and came back as
@@ -52,6 +59,9 @@ mc.GEN = mc.SRC                                            # ...and the pictures
 mc.OUT = os.path.join(HERE, "assets")                      # where the pieces go
 
 PHOTO = "DAN-dan-and-wife"
+PHOTO_FULL = "DAN-dan-full"
+# How far from his chin to his feet he is drawn: as the brothers are (layout.ts).
+TO_FEET = 204
 # How tall Dan's head is drawn in the game, hair to chin, in the game's own pixels: the same
 # as the brothers' (HEAD in layout.ts). His body is drawn at the size that makes it so.
 HEAD = 62
@@ -74,11 +84,11 @@ def biggest(alpha):
 
 def dan():
     """Dan: his head, from his own photo, hung by the chin like everybody's; and the rest of him
-    (the navy suit), with his head off, held by where his chin was."""
+    (the navy suit, down to his shoes), with his head off, held between his feet and drawn the size
+    the brothers' bodies are, so far from the chin to the feet (TO_FEET)."""
     cut = mc.load(f"{PHOTO}-cutout.png")
     sel = mc.selection(f"{PHOTO}-headmask.png")
     (cx, cy), tall = mc.chin_of(sel)
-    k = HEAD / tall                                         # game pixels for each pixel of the photo
 
     head = mc.head_only(cut, f"{PHOTO}-headmask.png")
     head[..., 3] = biggest(head[..., 3])
@@ -88,13 +98,24 @@ def dan():
     mc.save("dan-head.png", mc.smaller(piece, keep))
     OUT["danHead"] = dict(h=round((y1 - y0) * FACE / tall, 1), chin=[round((cx - x0) / (x1 - x0), 4), round((cy - y0) / (y1 - y0), 4)])
 
-    body = mc.without_heads(cut, [sel])
+    # the rest of him, from the photo as Adobe extended it (the same pixels above, and his legs below)
+    full = mc.load(f"{PHOTO_FULL}-cutout.webp")
+    full[..., 3] = np.minimum(full[..., 3], np.clip(mc.selection(f"{PHOTO_FULL}-danmask.png") * 1.2, 0, 1))
+    pad = np.zeros((full.shape[0], full.shape[1]), np.float32)
+    pad[: sel.shape[0]] = sel
+    body = mc.without_heads(full, [pad])
     body[..., 3] = biggest(body[..., 3])
     x0, x1, y0, y1 = mc.boxed(body)
     piece = body[y0:y1, x0:x1]
+    ys, xs = np.where(piece[..., 3] > 0.5)
+    foot = float(ys.max())
+    low = xs[ys > foot - (foot - ys.min()) * 0.06]
+    at = ((low.min() + low.max()) / 2, foot)
+    k = TO_FEET / (foot - (cy - y0))
     mc.save("dan.png", mc.smaller(piece, min(1.0, k * DETAIL)))
-    OUT["dan"] = dict(h=round((y1 - y0) * k, 1), chin=[round((cx - x0) / (x1 - x0), 4), round((cy - y0) / (y1 - y0), 4)])
-    print(f"  Dan's head is {tall:.0f} pixels tall in the photo: drawn {k:.3f} of a game pixel to each")
+    h, w = piece.shape[:2]
+    OUT["dan"] = dict(h=round(h * k, 1), at=[round(at[0] / w, 4), round(at[1] / h, 4)], chin=[round((cx - x0 - at[0]) * k, 1), round((cy - y0 - at[1]) * k, 1)])
+    print(f"  Dan, chin to feet, is {foot - (cy - y0):.0f} pixels in the photo: drawn {k:.3f} of a game pixel to each")
 
 
 # ---- the places: kept as they came ------------------------------------------------------------
@@ -179,16 +200,15 @@ def row_of(panel, n):
 
 
 def furniture():
-    """CU3: the cubicle wall (one panel, for the low wall in front of Dan, and two of it in a row for
-    the back of his cubicle), the desk, the chair and the cooler."""
+    """CU3: the cubicle wall (two of the one panel in a row, for the back of his cubicle), the desk,
+    the chair and the cooler."""
     cut, found = things_on("CU3-cubicle")
     assert len(found) == 4, f"{len(found)} things in CU3: there should be four"
     (panel, _), (desk, dbox), (chair, cbox), (cooler, _) = [piece_of(cut, m) for m in found]
-    # how tall each is drawn: its height in the game (PART, LOW, DESK, SEAT_UP, COOLER in layout.ts)
+    # how tall each is drawn: its height in the game (PART, DESK, SEAT_UP, COOLER in layout.ts)
     k = 256 / panel.shape[0]
     wall = row_of(panel, 2)
     keep("partition.png", wall, k, (wall.shape[1] / 2, wall.shape[0]))
-    keep("partition-one.png", panel, 140 / panel.shape[0], (panel.shape[1] / 2, panel.shape[0]))
     # the desk is held at the left end of its top: the first row that is nearly as wide as the desk is
     wide = (desk[..., 3] > 0.5).sum(axis=1)
     top = int(np.argmax(wide >= wide.max() * 0.85))

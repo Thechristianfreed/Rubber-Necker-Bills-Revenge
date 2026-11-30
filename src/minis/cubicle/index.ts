@@ -10,12 +10,13 @@ import { OFFICE_TALL, PIECE } from './layout';
 /** The photos of this game: each takes the place of the paper stand-in with the same key. The files
  *  are in ./assets (cut by ./cut.py). Every key starts with "cubicle_".
  *
- *  Dan, from the photo the owner sent: his suit (his head off, held where his chin was), and his head
+ *  Dan, from the photo the owner sent (extended down to his shoes): his suit (his head off, held between
+ *  his feet), and his head
  *  (hung by the chin, the same size as everybody's faces). And CU3 to CU8, from the prompts in the
  *  README: the furniture, the brothers' bodies (their own faces go on them), the chain, the slingshot,
  *  the pills, Dan's door and the poster of a window. Each is drawn the size cut.py says, and held where
  *  it says (both in cut.ts). */
-const KEYS: Record<string, string> = { 'partition-one': 'cubicle_lowpart' };
+const KEYS: Record<string, string> = {};
 const keyOf = (name: string): string => KEYS[name] ?? `cubicle_${name.replace(/-/g, '_')}`;
 
 /** What is written on three of them: his name on his bottle, Dan's on his door, WINDOW under the window. */
@@ -45,7 +46,7 @@ function writing(name: string): ((c: Ctx, w: number, h: number) => void) | undef
 }
 
 const PIECES: Piece[] = [
-  { key: 'cubicle_dan', file: 'dan.png', h: CUT.dan.h, border: 2.4, anchor: CUT.dan.chin as [number, number] },
+  { key: 'cubicle_dan', file: 'dan.png', h: CUT.dan.h, border: 2.4, anchor: CUT.dan.at as [number, number] },
   { key: 'cubicle_dan_head', file: 'dan-head.png', h: CUT.danHead.h, border: 2.4, anchor: CUT.danHead.chin as [number, number] },
   ...Object.entries(PIECE).map(([name, row]): Piece => ({
     key: keyOf(name), file: `${name}.png`, h: row.h, anchor: row.at as [number, number], decorate: writing(name),

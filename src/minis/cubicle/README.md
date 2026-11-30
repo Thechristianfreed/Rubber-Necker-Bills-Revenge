@@ -86,7 +86,7 @@ DUMP. ON THREE SIDES." (a tag on each). Down onto the pin, and in.
 
 **The office.** The lights come on the way fluorescent lights do, and do not
 stop buzzing, pulsing and now and then flickering. Christian at his desk,
-typing; Branson by the water cooler; Dan behind the low wall by his door.
+typing; Branson by the water cooler; Dan by his door.
 "CHRISTIAN CANNOT STAY IN HIS SEAT." A fly.
 "OOH!" BOING: he is out of his chair.
 
@@ -136,12 +136,16 @@ on the page, and how each paper body is posed, is `layout.ts`.
 
 ## Pictures
 
-**Dan is a photo already**: the owner's photo went to Adobe once (the
-background off, Dan selected, Dan's head selected, and the panel in the dress
-beside him, which is no longer used), and `cut.py` cuts two pieces from it:
-`cubicle_dan` (his suit, head off, held at the chin) and `cubicle_dan_head` (cut
-to the size of everybody's faces, and hung the same way). Dan's legs are out
-of the photo below the knee: he stands behind a low cubicle wall.
+**Dan is a photo already**: the owner's photo went to Adobe (the background
+off, Dan selected, Dan's head selected, and the panel in the dress beside him,
+which is no longer used), and `cut.py` cuts two pieces from it: `cubicle_dan`
+(his suit, head off, held between his feet) and `cubicle_dan_head` (cut to the
+size of everybody's faces, and hung the same way). The photo stops below his
+knees, and at first he stood behind a low cubicle wall to hide it; the owner
+said that made no sense (30 November 2026), so Adobe extended the photo down
+to his shoes ("generative expand": `DAN-dan-full.jpg`), and he stands on the
+floor by his door. He is drawn so far from the chin to the feet as the
+brothers are, so that his face is as big on him as theirs on them.
 
 Christian and Branson have their own faces, from everybody's set: Christian's
 calm, worried2 (the nervous grin), shocked, laugh, yell2, smile, talking,
@@ -168,7 +172,7 @@ nowhere.
 | --- | --- |
 | CU1 | `cubicle_aerial`: the map, held at its middle; the pin, the tags and where the two of them land are written by `cut.py` (`AERIAL`) |
 | CU2 | `cubicle_office`: the whole office, put so that its floor line is where the paper one has it (`officePhoto` in `layout.ts`); its three lights flicker by a shadow put over each |
-| CU3 | `cubicle_partition` (the panel twice, in a row), `cubicle_lowpart` (the panel once, in front of Dan), `cubicle_desk`, `cubicle_chair` (held at its seat), `cubicle_cooler` |
+| CU3 | `cubicle_partition` (the panel twice, in a row), `cubicle_desk`, `cubicle_chair` (held at its seat), `cubicle_cooler` |
 | CU4 | Christian in his chair: `cubicle_christian_sit`, `_type`, `_wriggle`, heads off, held at the seat |
 | CU5 | Christian loose: `cubicle_christian_run` (turned round, to face right), `_dance`, `_perch`, held by the feet, and `_hang`, held by the hands |
 | CU6 | Branson: `cubicle_branson_stand`, `_smug`, `_walk`, `_aim`, held by the feet, and `_lunge`, held by the middle |

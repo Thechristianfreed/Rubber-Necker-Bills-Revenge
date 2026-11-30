@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Doll, Look, doll } from '../../art/fight';
 import { Paper, cutText, fillPaper, glued, makePaperArt, makeWord, strokePaper } from '../../art/paper';
 import { Ctx, circle, ellipse, makeArt, poly, rr } from '../../art/sticker';
-import { BRANSON, Body, CHRISTIAN, COOLER, DAN, DESK, DIAL, DOOR, LOW, MAP, PART } from './layout';
+import { BRANSON, Body, CHRISTIAN, COOLER, DAN, DESK, DIAL, DOOR, MAP, PART } from './layout';
 
 /** The paper stand-ins for "Cubicle prison": what is on the page until there is a
  *  photo (a photo registered under the same key in index.ts takes its place).
@@ -118,7 +118,6 @@ function office(scene: Phaser.Scene): void {
     for (let i = 0; i < 6; i++) c.fillRect(w - 98, 64 + i * 8, 56 - (i % 3) * 9, 2.4);
   }, { border: 2, ax: w / 2, ay: h });
   part('cubicle_partition', PART.w, PART.foot - PART.top, true);
-  part('cubicle_lowpart', LOW.w, 470 - LOW.top, false);
 
   // his desk: the monitor (a spreadsheet), the keyboard and a mug on top; drawers below.
   // Held at the left end of the top of it.
@@ -348,9 +347,9 @@ function paperHead(scene: Phaser.Scene, key: string, hair: string, beard: string
 function people(scene: Phaser.Scene): void {
   bodies(scene, 'christian', CHRISTIAN, CHRIS_LOOK, 1.8);
   bodies(scene, 'branson', BRANSON, BRAN_LOOK, 0.6);
-  // Dan, in a suit and tie (his photo takes this one's place), held at the chin
+  // Dan, in a suit and tie (his photo takes this one's place), held between his feet
   makePaperArt(scene, 'cubicle_dan', DAN.w, DAN.h, (c) => {
-    c.translate(DAN.ax, DAN.ay);
+    c.translate(DAN.ax, DAN.ay + DAN.chin[1]);
     dressed(c, DAN.doll!, DAN_LOOK, 1.8);
     glued(c, () => { poly(c, [-11, 14, 11, 14, 0, 50]); fillPaper(c, 'white'); });
     strokePaper(c, [0, 20, 0, 76], 'black', 6);
